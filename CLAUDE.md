@@ -232,6 +232,7 @@ Sunum akışı: `demo` ile gir, bir görevi işaretle (11/14, %75 geçildi), "So
 - Herkes yalnızca kendi dalında çalışır. Bir parça bitip denendiğinde GitHub'da Pull Request açılır ve `main`e birleştirilir.
 - Başkasının işine ihtiyaç duyulursa, o iş `main`e birleştikten sonra kendi dala `main` çekilir (`git pull origin main`).
 - Commit'ler küçük olsun, mesajı ne yapıldığını anlatsın. Commit ve push'tan önce bize sor.
+- Commit mesajları İngilizce yazılır. Örnek: `Add server skeleton with Express and SQLite`.
 - Commit'ler bu bilgisayarda ayarlı Git kullanıcısıyla atılır. `user.name`, `user.email`, commit yazarı veya tarihi değiştirilmez.
 - Başkasının bölümündeki bir dosyayı değiştirmen gerekiyorsa önce söyle.
 
