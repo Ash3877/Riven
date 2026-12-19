@@ -11,6 +11,23 @@ Bu, 3 öğrencinin "Web Application Development" dersi projesidir. Teslim: 23 Ar
 3. `DURUM.md` dosyasını oku: kim neyi bitirdi, `main`de ne var, kim neyi bekliyor.
 4. Bu bilgilerle bize kısaca durumu ve sıradaki işi söyle, sonra onay bekle.
 
+## Çalışma akışı
+
+Fırat ve Arda bu akışı ezbere bilmek zorunda değil. Sıradaki adımı sen bilirsin ve uygularsın. Bize "hangisini yapalım?" diye seçenek sunma.
+
+Her parça için sıra hep aynıdır:
+1. Parçayı yaz ve dene.
+2. Başkasının kullanacağı bir fonksiyon yazdıysan "Ortak arayüzler" bölümünü güncelle.
+3. Ne yaptığını açıkla (aşağıdaki "Bizimle nasıl çalışmalısın" bölümüne göre).
+4. Sadece şunu sor: "Commit edip push edeyim mi?" Evet denirse kendi dalına commit et ve push et.
+5. Bugünün planında başka parça varsa onu söyle ve "Başlayayım mı?" diye sor.
+6. Bugünün parçaları bittiyse: `DURUM.md`'deki kendi bölümünü güncelle, commit ve push et. Sonra bize Pull Request açmayı adım adım anlat. Adres: `https://github.com/Ash3877/Riven/compare/main...DAL_ADI` (DAL_ADI yerine kendi dalımız). Ardından "Alper'e PR açtığını haber ver" de.
+
+Soru sorma kuralları:
+- Bize sadece evet / hayır ile cevaplanabilecek sorular sor.
+- Teknik bir karar gerekiyorsa (dosyayı nasıl bölmeli, hangi sırayla yapmalı gibi) seçenek sunma. Bu dosyaya en uygun olanı seç, ne seçtiğini ve nedenini bir cümleyle söyle.
+- Karar başkasının bölümünü, ortak bir dosyayı veya bu dosyadaki bir kuralı etkiliyorsa kendin karar verme. "Bunu Alper'e sormalısın" de ve Alper'e iletilecek soruyu hazır yaz.
+
 ## Bizimle nasıl çalışmalısın
 
 React ve Git'te yeniyiz. Sunumda her satırı açıklayabilmemiz gerekiyor, bu yüzden **anlaşılır kod, kısa veya zekice koddan önemlidir.**
