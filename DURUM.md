@@ -17,12 +17,15 @@ Son güncelleme: 19 Aralık
 - Sunum için tek adres: Express `client/dist` klasörünü sunuyor, README'de kurulum ve çalıştırma adımları var
 - `server/package.json`'da `npm run seed` komutu hazır (`node seed.js`), sadece `seed.js` yazılacak
 - Var olmayan `/api` adresleri JSON 404 dönüyor
+- Kayıt, giriş, çıkış, beni hatırla: `POST /api/register`, `/api/login`, `/api/logout`, `GET /api/me`
+- Giriş ve Kayıt sayfaları
 
 **Üzerinde çalışılan**
-- Kayıt, giriş, beni hatırla (`routes/account.js`). Hedef: 20 Aralık sabahı
+- Yok
 
 **Sırada**
-- Profil (20 Aralık), tutorial (21 Aralık)
+- Giriş yapmamış kullanıcıyı giriş sayfasına yönlendirme, profil (20 Aralık)
+- Tutorial (21 Aralık)
 
 **Beklediği**
 - Yok

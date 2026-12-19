@@ -61,7 +61,7 @@ npm run demo
 Tarayıcıda http://localhost:3000 açılır.
 
 - `npm run build`: React kodunu `client/dist` klasörüne derler. Express bu klasörü sunar.
-- `npm run seed`: veritabanını sıfırlar ve örnek verileri doldurur. Server kapalıyken çalıştırılmalıdır, çünkü Windows açık veritabanı dosyasının silinmesine izin vermez.
+- `npm run seed`: veritabanındaki bütün kayıtları siler ve örnek verileri doldurur. Tarayıcıdaki eski oturumlar da silindiği için seed'den sonra yeniden giriş yapılır.
 - `npm run demo`: server'ı demo modunda açar, Bugün sayfasında "Sonraki güne geç" butonu görünür. Demo modu olmadan açmak için `npm start`.
 
 Demo hesabı: kullanıcı adı `demo`, şifre `riven123`.
