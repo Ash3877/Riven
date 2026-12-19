@@ -4,6 +4,13 @@ Riven, oyunlaştırılmış bir kişisel gelişim sitesidir. Kullanıcı kendine
 
 Bu, 3 öğrencinin "Web Application Development" dersi projesidir. Teslim: 23 Aralık 2026 Çarşamba.
 
+## Her oturumun başında
+
+1. Kendi dalında olduğunu kontrol et (`git branch`). Değilsen kendi dalına geç.
+2. `git pull origin main` ile `main`deki yenilikleri kendi dalına çek.
+3. `DURUM.md` dosyasını oku: kim neyi bitirdi, `main`de ne var, kim neyi bekliyor.
+4. Bu bilgilerle bize kısaca durumu ve sıradaki işi söyle, sonra onay bekle.
+
 ## Bizimle nasıl çalışmalısın
 
 React ve Git'te yeniyiz. Sunumda her satırı açıklayabilmemiz gerekiyor, bu yüzden **anlaşılır kod, kısa veya zekice koddan önemlidir.**
@@ -42,6 +49,7 @@ Kod kuralları:
 riven/
   AGENTS.md            proje kuralları (bu dosya), bütün AI araçları okur
   CLAUDE.md            sadece "@AGENTS.md" satırı: Claude Code'un bu dosyayı okuması için
+  DURUM.md             kim neyi bitirdi, neyi bekliyor
   README.md            kurulum ve çalıştırma adımları
   .gitignore           node_modules, dist, *.db
   server/
@@ -186,6 +194,36 @@ Kontroller:
 - Kendine istek gönderilemez. İki kişi arasında yönü ne olursa olsun tek kayıt olabilir.
 - Leaderboard sırası: önce seviye, eşitlikte toplam tik, sonra kullanıcı adı.
 
+## Ortak arayüzler
+
+Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başkasının kullanacağı yeni bir şey yazan kişi buraya ekler. Buradaki bir şeyi değiştirmek gerekirse önce ekibe sorulur.
+
+**`server/db.js`** (hazır)
+- `export default db`: açık veritabanı. `db.prepare(sql).get(...)` tek satır, `.all(...)` bütün satırlar, `.run(...)` INSERT / UPDATE / DELETE.
+
+**`server/auth.js`** (hazır)
+- `requireLogin`: route'un önüne konan middleware. `router.get("/api/today", requireLogin, (req, res) => { ... })`
+- Geçerli oturumda `req.user` şu alanları taşır: `id, username, level, period_start, period_result, tutorial_done, created_at`. `password_hash` yoktur.
+- Oturum yoksa veya süresi dolmuşsa `401 { error }` döner, route çalışmaz.
+
+**Oturum biçimi** (Alper yazar, `requireLogin` okur)
+- Token, `token` adlı cookie'de durur.
+- `sessions.expires_at`, `new Date(...).toISOString()` biçiminde yazılır.
+
+**`server/dates.js`** (hazır)
+- `getToday()`: bugün, İstanbul saatine göre, `"YYYY-MM-DD"`.
+- `addDays(date, days)`: `"YYYY-MM-DD"` alır, `"YYYY-MM-DD"` döner. `days` negatif olabilir.
+
+**`server/levels.js`** (Fırat, henüz yok)
+- Seviye tablosu export edilir. Görev sınırı başka dosyalarda da kullanılır.
+- `updatePeriod(user)`: `req.user` nesnesini alır, dönem bittiyse veritabanını günceller ve güncel kullanıcıyı döner. Kullanımı: `const user = updatePeriod(req.user);`
+
+**Demo modu bilgisi** (karar verilmedi)
+- Şu an sadece `server/index.js` içinde `isDemo` değişkeni var. Başka bir dosyada gerekirse `index.js` değiştirilmeden önce ekibe sorulur.
+
+**`client/src/api.js`** (Alper, henüz yok)
+- Sayfaların API'ye istek atmak için kullanacağı tek yardımcı fonksiyon. Hazır olunca biçimi buraya yazılır.
+
 ## Giriş ve "beni hatırla"
 
 - Şifre `bcryptjs` ile hash'lenir, düz metin olarak saklanmaz ve hiçbir cevapta dönmez.
@@ -231,6 +269,8 @@ Sunum akışı: `demo` ile gir, bir görevi işaretle (11/14, %75 geçildi), "So
 - Dallar: `main` ve kişi başı bir dal: `alper`, `firat`, `arda`. Başka dal açılmaz.
 - `main` her zaman çalışır durumda kalır, doğrudan `main`e commit atılmaz. Tek istisna projenin ilk iskeletidir.
 - Herkes yalnızca kendi dalında çalışır. Bir parça bitip denendiğinde GitHub'da Pull Request açılır ve `main`e birleştirilir.
+- Pull Request açmadan önce `DURUM.md`'deki kendi bölümün güncellenir, böylece durum kodla birlikte `main`e gelir. Herkes sadece kendi bölümünü değiştirir.
+- Başkasının kullanacağı yeni bir fonksiyon yazıldıysa "Ortak arayüzler" bölümüne de eklenir.
 - Başkasının işine ihtiyaç duyulursa, o iş `main`e birleştikten sonra kendi dala `main` çekilir (`git pull origin main`).
 - Commit'ler küçük olsun, mesajı ne yapıldığını anlatsın. Commit ve push'tan önce bize sor.
 - Commit mesajları İngilizce yazılır. Örnek: `Add server skeleton with Express and SQLite`.
