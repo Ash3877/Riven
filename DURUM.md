@@ -12,9 +12,10 @@ Son güncelleme: 19 Aralık
 - `auth.js` içinde `requireLogin`
 - `dates.js` içinde `getToday`, `addDays`
 - Boş route dosyaları, `index.js`'e bağlı: `account.js`, `tasks.js`, `friends.js`, `demo.js`
+- Client iskeleti: Vite, React Router, Tailwind, `api.js`, `App.jsx` içinde sayfa yolları, `pages/` içinde boş sayfalar
 
 **Üzerinde çalışılan**
-- Client iskeleti (Vite, React Router, Tailwind, `api.js`). Hedef: 19 Aralık
+- Sunum için tek komut: Express'in `client/dist` klasörünü sunması, README kurulum adımları
 
 **Sırada**
 - Kayıt, giriş, beni hatırla (`routes/account.js`). Hedef: 20 Aralık sabahı
@@ -52,4 +53,4 @@ Son güncelleme: 19 Aralık
 - Ortak tasarım ve menü (`client/src/components/`)
 
 **Beklediği**
-- Alper'in client iskeleti
+- Yok. Client iskeleti `main`de, başlanabilir.

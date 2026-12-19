@@ -221,8 +221,15 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 **Demo modu bilgisi** (karar verilmedi)
 - Şu an sadece `server/index.js` içinde `isDemo` değişkeni var. Başka bir dosyada gerekirse `index.js` değiştirilmeden önce ekibe sorulur.
 
-**`client/src/api.js`** (Alper, henüz yok)
-- Sayfaların API'ye istek atmak için kullanacağı tek yardımcı fonksiyon. Hazır olunca biçimi buraya yazılır.
+**`client/src/api.js`** (hazır)
+- `api(path, options)`: `path` başında `/api` olmadan yazılır. Cevabın JSON'unu döner.
+  - `const data = await api("/today");`
+  - `await api("/login", { method: "POST", body: { username, password } });`
+- Hata kodunda (400, 401, 404...) sunucunun `error` mesajıyla `Error` fırlatır. Sayfada `try/catch` ile yakalanıp `err.message` gösterilir.
+- Cookie'ler tarayıcı tarafından kendiliğinden gönderilir, ayrıca bir şey yapmak gerekmez.
+
+**Sayfa yolları** (`client/src/App.jsx`, hazır)
+- `/` Bugün, `/login`, `/register`, `/tutorial`, `/friends`, `/profile`. Her sayfa `client/src/pages/` içinde kendi dosyasındadır.
 
 ## Giriş ve "beni hatırla"
 
