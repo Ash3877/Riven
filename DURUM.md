@@ -32,16 +32,18 @@ Son güncelleme: 19 Aralık
 Son güncelleme: 19 Aralık
 
 **`main`de olanlar**
-- Yok
+- `levels.js`: seviye tablosu (`LEVELS`) ve `updatePeriod`
+- `seed.js`: veritabanını sıfırlayan ve demo kullanıcısı + arkadaşlarını oluşturan betik
 
 **Üzerinde çalışılan**
-- `levels.js`: seviye tablosu ve `updatePeriod`
+- Yok
 
 **Sırada**
-- `seed.js`
+- Görev ekleme, listeleme ve tik atma (`routes/tasks.js`). Hedef: 20 Aralık
 
 **Beklediği**
 - Alper'in giriş kodu: görev ve tik endpoint'lerini tarayıcıdan denemek için
+- `server/package.json` içine `"seed": "node seed.js"` script'inin eklenmesi (Alper'e sorulacak)
 
 ## Arda
 

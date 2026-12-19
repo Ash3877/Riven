@@ -231,8 +231,8 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - `getToday()`: bugün, İstanbul saatine göre, `"YYYY-MM-DD"`.
 - `addDays(date, days)`: `"YYYY-MM-DD"` alır, `"YYYY-MM-DD"` döner. `days` negatif olabilir.
 
-**`server/levels.js`** (Fırat, henüz yok)
-- Seviye tablosu export edilir. Görev sınırı başka dosyalarda da kullanılır.
+**`server/levels.js`** (hazır)
+- `LEVELS`: 1–10 arası seviye tablosu. Her seviye `{ taskCount, days, requiredRate }` taşır (10. seviyede `days` ve `requiredRate` `null`). Kullanımı: `LEVELS[user.level].taskCount`
 - `updatePeriod(user)`: `req.user` nesnesini alır, dönem bittiyse veritabanını günceller ve güncel kullanıcıyı döner. Kullanımı: `const user = updatePeriod(req.user);`
 
 **Demo modu bilgisi** (karar verilmedi)
