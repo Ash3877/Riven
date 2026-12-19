@@ -1,5 +1,6 @@
 import express from "express";
 import cookieParser from "cookie-parser";
+import { join } from "node:path";
 import db from "./db.js";
 import accountRoutes from "./routes/account.js";
 import tasksRoutes from "./routes/tasks.js";
@@ -32,6 +33,22 @@ app.use(friendsRoutes);
 if (isDemo) {
   app.use(demoRoutes);
 }
+
+// Yukarıdaki route'ların hiçbirine uymayan /api istekleri. HTML yerine JSON hata dönsün.
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: "Böyle bir adres yok" });
+});
+
+// Sunum için: build edilmiş React dosyaları (client/dist) de buradan sunulur.
+// Böylece tek komut ve tek adres (localhost:3000) yeter.
+const distPath = join(import.meta.dirname, "..", "client", "dist");
+app.use(express.static(distPath));
+
+// /friends gibi React sayfaları sunucuda dosya olarak yok. Hepsi için index.html
+// gönderilir, hangi sayfanın görüneceğine tarayıcıda React Router karar verir.
+app.get("/{*path}", (req, res) => {
+  res.sendFile(join(distPath, "index.html"));
+});
 
 app.listen(PORT, () => {
   console.log(`Server çalışıyor: http://localhost:${PORT}`);
