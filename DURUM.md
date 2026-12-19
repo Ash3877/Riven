@@ -14,11 +14,15 @@ Son güncelleme: 19 Aralık
 - Boş route dosyaları, `index.js`'e bağlı: `account.js`, `tasks.js`, `friends.js`, `demo.js`
 - Client iskeleti: Vite, React Router, Tailwind, `api.js`, `App.jsx` içinde sayfa yolları, `pages/` içinde boş sayfalar
 
+- Sunum için tek adres: Express `client/dist` klasörünü sunuyor, README'de kurulum ve çalıştırma adımları var
+- `server/package.json`'da `npm run seed` komutu hazır (`node seed.js`), sadece `seed.js` yazılacak
+- Var olmayan `/api` adresleri JSON 404 dönüyor
+
 **Üzerinde çalışılan**
-- Sunum için tek komut: Express'in `client/dist` klasörünü sunması, README kurulum adımları
+- Kayıt, giriş, beni hatırla (`routes/account.js`). Hedef: 20 Aralık sabahı
 
 **Sırada**
-- Kayıt, giriş, beni hatırla (`routes/account.js`). Hedef: 20 Aralık sabahı
+- Profil (20 Aralık), tutorial (21 Aralık)
 
 **Beklediği**
 - Yok
