@@ -1,0 +1,127 @@
+import bcrypt from "bcryptjs";
+import db from "./db.js";
+import { getToday, addDays } from "./dates.js";
+
+// Veritabanını temizle. Foreign key kuralları açık olduğu için
+// önce alt tablolar, en son users tablosu silinir.
+db.exec(`
+  DELETE FROM completions;
+  DELETE FROM tasks;
+  DELETE FROM sessions;
+  DELETE FROM friendships;
+  DELETE FROM users;
+`);
+
+const today = getToday();
+// Sunumda bütün örnek hesapların şifresi aynı: riven123
+const passwordHash = bcrypt.hashSync("riven123", 10);
+
+const insertUser = db.prepare(
+  `INSERT INTO users (username, password_hash, level, period_start, period_result, tutorial_done, created_at)
+   VALUES (?, ?, ?, ?, NULL, 1, ?)`
+);
+const insertTask = db.prepare(
+  "INSERT INTO tasks (user_id, title) VALUES (?, ?)"
+);
+const insertCompletion = db.prepare(
+  "INSERT INTO completions (task_id, date) VALUES (?, ?)"
+);
+const insertFriendship = db.prepare(
+  "INSERT INTO friendships (requester_id, receiver_id, status) VALUES (?, ?, ?)"
+);
+
+// Bir kullanıcıyı, görevlerini ve geçmiş günlere yayılan tiklerini oluşturur.
+function createUserWithData({ username, level, periodStart, createdAt, taskTitles, tickCount }) {
+  const userResult = insertUser.run(username, passwordHash, level, periodStart, createdAt);
+  const userId = userResult.lastInsertRowid;
+
+  const taskIds = [];
+  for (const title of taskTitles) {
+    const taskResult = insertTask.run(userId, title);
+    taskIds.push(taskResult.lastInsertRowid);
+  }
+
+  // Tikleri dönem başlangıcından başlayarak gün gün dağıt; bugüne tik koyma.
+  let added = 0;
+  let dayOffset = 0;
+  while (added < tickCount) {
+    const date = addDays(periodStart, dayOffset);
+    if (date >= today) {
+      break;
+    }
+    for (const taskId of taskIds) {
+      if (added >= tickCount) {
+        break;
+      }
+      insertCompletion.run(taskId, date);
+      added++;
+    }
+    dayOffset++;
+  }
+
+  return userId;
+}
+
+// 1. demo kullanıcısı: 2. seviye, dönemin 7. ve son günü (period_start = bugün - 6).
+// Bugüne kadar 10 tik var, bugün henüz tik yok. Bir görev işaretlenince 11/14 (%75+) olur.
+const demoId = createUserWithData({
+  username: "demo",
+  level: 2,
+  periodStart: addDays(today, -6),
+  createdAt: addDays(today, -14),
+  taskTitles: ["1 saat ders çalış", "30 dk hareket et"],
+  tickCount: 10,
+});
+
+// 2. Farklı seviyelerde 3 arkadaş (5., 3. ve 1. seviye)
+const zeynepId = createUserWithData({
+  username: "zeynep",
+  level: 5,
+  periodStart: addDays(today, -5),
+  createdAt: addDays(today, -45),
+  taskTitles: [
+    "1 saat ders çalış",
+    "30 dk yürüyüş",
+    "20 sayfa kitap oku",
+    "2 litre su iç",
+    "Erken uyu",
+  ],
+  tickCount: 25,
+});
+
+const keremId = createUserWithData({
+  username: "kerem",
+  level: 3,
+  periodStart: addDays(today, -4),
+  createdAt: addDays(today, -25),
+  taskTitles: ["Algoritma sorusu çöz", "30 dk spor yap", "İngilizce pratik"],
+  tickCount: 12,
+});
+
+const elifId = createUserWithData({
+  username: "elif",
+  level: 1,
+  periodStart: addDays(today, -3),
+  createdAt: addDays(today, -5),
+  taskTitles: ["Notları tekrar et", "15 dk esneme"],
+  tickCount: 6,
+});
+
+// 3. demo kullanıcısına bekleyen arkadaşlık isteği göndermiş kullanıcı
+const mertId = createUserWithData({
+  username: "mert",
+  level: 2,
+  periodStart: addDays(today, -3),
+  createdAt: addDays(today, -12),
+  taskTitles: ["Kod pratiği yap", "Kitap oku"],
+  tickCount: 5,
+});
+
+// Arkadaşlık kayıtları: iki yönlü sorguları da test edebilmek için yönler karışık
+insertFriendship.run(demoId, zeynepId, "accepted");
+insertFriendship.run(keremId, demoId, "accepted");
+insertFriendship.run(demoId, elifId, "accepted");
+insertFriendship.run(mertId, demoId, "pending");
+
+console.log("Veritabanı sıfırlandı ve örnek veriler yüklendi.");
+console.log("Demo hesap: demo / riven123");
