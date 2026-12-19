@@ -215,6 +215,13 @@ Kontroller:
 
 Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başkasının kullanacağı yeni bir şey yazan kişi buraya ekler. Buradaki bir şeyi değiştirmek gerekirse önce ekibe sorulur.
 
+**JSON alan adları**
+- Cevaplardaki alan adları veritabanı sütun adlarıyla aynıdır (snake_case): `created_at`, `tutorial_done`, `period_start` gibi. Hesaplanan alanlar da aynı biçimde yazılır: `total_ticks`.
+
+**`GET /api/me`** (Alper, hazır)
+- Cevap: `{ username, level, total_ticks, created_at, tutorial_done }`. `tutorial_done` 0 veya 1'dir.
+- Giriş yoksa 401 döner. React tarafı "kullanıcı giriş yapmış mı?" sorusunu bununla öğrenir.
+
 **`server/db.js`** (hazır)
 - `export default db`: açık veritabanı. `db.prepare(sql).get(...)` tek satır, `.all(...)` bütün satırlar, `.run(...)` INSERT / UPDATE / DELETE.
 
