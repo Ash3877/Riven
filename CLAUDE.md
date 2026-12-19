@@ -233,6 +233,7 @@ Sunum akışı: `demo` ile gir, bir görevi işaretle (11/14, %75 geçildi), "So
 - Başkasının işine ihtiyaç duyulursa, o iş `main`e birleştikten sonra kendi dala `main` çekilir (`git pull origin main`).
 - Commit'ler küçük olsun, mesajı ne yapıldığını anlatsın. Commit ve push'tan önce bize sor.
 - Commit mesajları İngilizce yazılır. Örnek: `Add server skeleton with Express and SQLite`.
+- Commit mesajlarına `Co-Authored-By` gibi AI imza satırları eklenmez.
 - Commit'ler bu bilgisayarda ayarlı Git kullanıcısıyla atılır. `user.name`, `user.email`, commit yazarı veya tarihi değiştirilmez.
 - Başkasının bölümündeki bir dosyayı değiştirmen gerekiyorsa önce söyle.
 
