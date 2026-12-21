@@ -53,14 +53,15 @@ Son güncelleme: 21 Aralık
 
 **`main`de olanlar**
 - Ortak tasarım ve menü (`client/src/components/`): `Layout.jsx`, `Button.jsx`, `Input.jsx`, `ErrorMessage.jsx`
-- `Friends.jsx` iskeleti `Layout`'a bağlandı
+- Arkadaşlık API'si (`server/routes/friends.js`): `GET /api/friends`, `POST /api/friends`, `PATCH /api/friends/:id`, `DELETE /api/friends/:id`
+- Leaderboard API'si (`server/routes/friends.js`): `GET /api/leaderboard`
+- Arkadaşlar sayfası (`client/src/pages/Friends.jsx`): sıralama tablosu, kullanıcı adıyla arkadaş ekleme, gelen/gönderilen istekler ve arkadaşlar listesi
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Arkadaş ekleme ve istekler (`server/routes/friends.js`, `client/src/pages/Friends.jsx`)
-- Leaderboard (`GET /api/leaderboard`)
+- Birleştirme, hata düzeltme ve sunum provası (22-23 Aralık)
 
 **Beklediği**
 - Yok
