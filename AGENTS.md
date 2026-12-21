@@ -259,6 +259,19 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi ve üst menüsü (`Bugün`, `Arkadaşlar`, `Profil`).
 - Kullanımı: `<Layout title="Profil">...içerik...</Layout>` (`title` isteğe bağlıdır; verilmezse `<h1>` çizilmez).
 
+**`client/src/components/Button.jsx`** (Arda, hazır)
+- Siyah dolgulu ana buton (`variant="primary"`, varsayılan) veya beyaz zeminli siyah çerçeveli ikincil buton (`variant="secondary"`).
+- Varsayılan `type="button"`'dır; form gönderen butonlarda `type="submit"` verilir.
+- Kullanımı: `<Button type="submit" disabled={loading}>Kaydet</Button>` veya `<Button variant="secondary" onClick={...}>İptal</Button>`.
+
+**`client/src/components/Input.jsx`** (Arda, hazır)
+- Etiketli (`label`), ince gri çerçeveli metin kutusu ve isteğe bağlı alt açıklama (`hint`).
+- Kullanımı: `<Input label="Kullanıcı adı" value={username} onChange={(e) => setUsername(e.target.value)} hint="3-20 karakter" />`.
+
+**`client/src/components/ErrorMessage.jsx`** (Arda, hazır)
+- Kalın yazılı, siyah çerçeveli hata kutusu. `message` boşsa hiçbir şey çizmez.
+- Kullanımı: `<ErrorMessage message={error} />`.
+
 ## Giriş ve "beni hatırla"
 
 - Şifre `bcryptjs` ile hash'lenir, düz metin olarak saklanmaz ve hiçbir cevapta dönmez.
