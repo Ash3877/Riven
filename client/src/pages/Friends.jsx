@@ -1,4 +1,10 @@
-// Şimdilik sadece başlık var, içi sonra doldurulacak.
+import Layout from "../components/Layout.jsx";
+
+// Şimdilik sadece iskelet var, arkadaşlar ve leaderboard bölümleri sonra doldurulacak.
 export default function Friends() {
-  return <h1 className="text-2xl font-bold p-6">Arkadaşlar</h1>;
+  return (
+    <Layout title="Arkadaşlar">
+      <p className="text-gray-600">Arkadaşlar sayfası hazırlanıyor.</p>
+    </Layout>
+  );
 }
