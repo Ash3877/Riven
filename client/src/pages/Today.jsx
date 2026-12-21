@@ -1,7 +1,18 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 import { api } from "../api.js";
 import Layout from "../components/Layout.jsx";
+import Button from "../components/Button.jsx";
+import Input from "../components/Input.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+
+// "2026-12-21" -> "21 Aralık 2026"
+function formatDate(date) {
+  return new Date(date + "T00:00:00").toLocaleDateString("tr-TR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 export default function Today() {
   const [data, setData] = useState(null);
@@ -141,24 +152,8 @@ export default function Today() {
     return (
       <Layout title="Bugün">
         <div className="space-y-4">
-          <p className="border-2 border-black p-3 font-bold">
-            {error || "Veriler yüklenemedi"}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={loadToday}
-              className="bg-black px-4 py-2 text-sm font-bold text-white"
-            >
-              Tekrar dene
-            </button>
-            <Link
-              to="/login"
-              className="border border-black px-4 py-2 text-sm font-bold text-black"
-            >
-              Giriş sayfasına git
-            </Link>
-          </div>
+          <ErrorMessage message={error || "Veriler yüklenemedi"} />
+          <Button onClick={loadToday}>Tekrar dene</Button>
         </div>
       </Layout>
     );
@@ -181,27 +176,20 @@ export default function Today() {
                 ? `Tebrikler! Dönemi geçtin ve ${data.level}. seviyeye çıktın.`
                 : `Bu dönemde gereken %${data.required_rate} oranına ulaşılamadı. Seviyen korundu, yeni dönem başladı.`}
             </p>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleDismissResult}
-              className="border border-black px-3 py-1 text-sm font-bold disabled:opacity-50"
-            >
+            <Button variant="secondary" disabled={busy} onClick={handleDismissResult}>
               Kapat
-            </button>
+            </Button>
           </div>
         )}
 
         {/* İşlem hatası (tik, görev ekleme, düzenleme vb.) */}
-        {actionError && (
-          <p className="border-2 border-black p-3 font-bold">{actionError}</p>
-        )}
+        <ErrorMessage message={actionError} />
 
         {/* Seviye ve dönem ilerleme özeti */}
         <section className="space-y-4 border border-gray-200 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-xl font-bold">Seviye {data.level}</h2>
-            <span className="text-sm text-gray-600">{data.today}</span>
+            <span className="text-sm text-gray-600">{formatDate(data.today)}</span>
           </div>
 
           {data.period_days === null ? (
@@ -255,22 +243,21 @@ export default function Today() {
               yeni dönem hemen başlar.
             </p>
 
-            <form onSubmit={handleAddTask} className="flex flex-col gap-3 sm:flex-row">
-              <input
-                type="text"
+            <form
+              onSubmit={handleAddTask}
+              className="flex flex-col gap-3 sm:flex-row sm:items-end"
+            >
+              <Input
                 value={newTitle}
                 onChange={(event) => setNewTitle(event.target.value)}
                 maxLength={60}
                 placeholder="Örn: 1 saat ders çalış"
-                className="flex-1 border border-gray-300 px-3 py-2 text-sm"
-              />
-              <button
-                type="submit"
                 disabled={busy}
-                className="bg-black px-5 py-2 text-sm font-bold text-white disabled:opacity-50"
-              >
+                className="flex-1"
+              />
+              <Button type="submit" disabled={busy}>
                 Görev ekle
-              </button>
+              </Button>
             </form>
           </section>
         )}
@@ -293,30 +280,26 @@ export default function Today() {
                     {isEditing ? (
                       <form
                         onSubmit={(event) => handleSaveTitle(event, task.id)}
-                        className="flex flex-col gap-2 sm:flex-row"
+                        className="flex flex-col gap-2 sm:flex-row sm:items-end"
                       >
-                        <input
-                          type="text"
+                        <Input
                           value={editingTitle}
                           onChange={(event) => setEditingTitle(event.target.value)}
                           maxLength={60}
-                          className="flex-1 border border-gray-300 px-3 py-1.5 text-sm"
+                          disabled={busy}
+                          className="flex-1"
                         />
                         <div className="flex gap-2">
-                          <button
-                            type="submit"
-                            disabled={busy}
-                            className="bg-black px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50"
-                          >
+                          <Button type="submit" disabled={busy}>
                             Kaydet
-                          </button>
-                          <button
-                            type="button"
+                          </Button>
+                          <Button
+                            variant="secondary"
+                            disabled={busy}
                             onClick={cancelEditing}
-                            className="border border-gray-300 px-3 py-1.5 text-sm text-gray-700"
                           >
                             İptal
-                          </button>
+                          </Button>
                         </div>
                       </form>
                     ) : (
@@ -325,7 +308,7 @@ export default function Today() {
                           type="button"
                           disabled={busy || !data.period_start}
                           onClick={() => handleToggleTask(task)}
-                          className="flex flex-1 items-center gap-3 text-left disabled:cursor-not-allowed disabled:opacity-60"
+                          className="flex flex-1 cursor-pointer items-center gap-3 text-left disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {/* Tamamlanan görev siyah dolgulu kutu, tamamlanmayan beyaz kutu */}
                           <span
@@ -351,14 +334,14 @@ export default function Today() {
                         </button>
 
                         {data.can_edit_tasks && (
-                          <button
-                            type="button"
+                          <Button
+                            variant="secondary"
                             disabled={busy}
                             onClick={() => startEditing(task)}
-                            className="border border-gray-300 px-2.5 py-1 text-xs text-gray-700 hover:border-black hover:text-black disabled:opacity-50"
+                            className="px-2.5 py-1 text-xs"
                           >
                             Düzenle
-                          </button>
+                          </Button>
                         )}
                       </div>
                     )}
@@ -379,16 +362,11 @@ export default function Today() {
         {data.is_demo && (
           <section className="flex flex-wrap items-center justify-between gap-4 border border-gray-300 bg-gray-50 p-4">
             <p className="text-sm text-gray-700">
-              <strong>Demo modu</strong> · Şu anki tarih: {data.today}
+              <strong>Demo modu</strong> · Şu anki tarih: {formatDate(data.today)}
             </p>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleNextDay}
-              className="bg-black px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
-            >
+            <Button disabled={busy} onClick={handleNextDay}>
               Sonraki güne geç
-            </button>
+            </Button>
           </section>
         )}
       </div>
