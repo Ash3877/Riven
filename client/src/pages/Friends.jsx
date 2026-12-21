@@ -9,6 +9,7 @@ export default function Friends() {
   const [friends, setFriends] = useState([]);
   const [incoming, setIncoming] = useState([]);
   const [outgoing, setOutgoing] = useState([]);
+  const [leaderboard, setLeaderboard] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -20,12 +21,17 @@ export default function Friends() {
   // İşlem süren kaydın butonlarını devre dışı bırakmak için ID'si tutulur.
   const [busyId, setBusyId] = useState(null);
 
-  async function loadFriends() {
+  // Arkadaş listeleri ve sıralama birlikte yenilenir; böylece kabul/çıkarma sonrası tablo güncel kalır.
+  async function loadData() {
     try {
-      const data = await api("/friends");
-      setFriends(data.friends);
-      setIncoming(data.incoming);
-      setOutgoing(data.outgoing);
+      const [friendsData, leaderboardData] = await Promise.all([
+        api("/friends"),
+        api("/leaderboard"),
+      ]);
+      setFriends(friendsData.friends);
+      setIncoming(friendsData.incoming);
+      setOutgoing(friendsData.outgoing);
+      setLeaderboard(leaderboardData.leaderboard);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -34,7 +40,7 @@ export default function Friends() {
   }
 
   useEffect(() => {
-    loadFriends();
+    loadData();
   }, []);
 
   async function handleSendRequest(event) {
@@ -50,7 +56,7 @@ export default function Friends() {
       });
       setUsername("");
       setNotice(`${created.username} kullanıcısına arkadaşlık isteği gönderildi.`);
-      await loadFriends();
+      await loadData();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -65,7 +71,7 @@ export default function Friends() {
 
     try {
       await api(`/friends/${id}`, { method: "PATCH" });
-      await loadFriends();
+      await loadData();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -81,7 +87,7 @@ export default function Friends() {
 
     try {
       await api(`/friends/${id}`, { method: "DELETE" });
-      await loadFriends();
+      await loadData();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -92,39 +98,83 @@ export default function Friends() {
   return (
     <Layout title="Arkadaşlar">
       <div className="space-y-10">
-        <section>
-          <h2 className="mb-3 text-lg font-bold">Arkadaş ekle</h2>
-          <form
-            onSubmit={handleSendRequest}
-            className="flex flex-col gap-3 sm:flex-row sm:items-end"
-          >
-            <Input
-              label="Kullanıcı adı"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
-              placeholder="Kullanıcı adı yaz"
-              maxLength={20}
-              disabled={sending}
-              className="flex-1"
-            />
-            <Button type="submit" disabled={sending || username.trim() === ""}>
-              {sending ? "Gönderiliyor..." : "İstek gönder"}
-            </Button>
-          </form>
-
-          {notice && (
-            <p className="mt-3 border border-gray-300 bg-gray-50 p-3 text-sm text-black">
-              {notice}
-            </p>
-          )}
-        </section>
-
         <ErrorMessage message={error} />
 
         {loading ? (
           <p className="text-gray-500">Yükleniyor...</p>
         ) : (
           <>
+            <section>
+              <h2 className="mb-3 text-lg font-bold">Sıralama</h2>
+              {leaderboard.length === 0 ? (
+                <p className="text-sm text-gray-500">Sıralama bilgisi bulunamadı.</p>
+              ) : (
+                <>
+                  <div className="overflow-x-auto border-y border-gray-200">
+                    <table className="w-full text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-gray-200 text-gray-500">
+                          <th className="py-2 pr-3 font-medium">#</th>
+                          <th className="py-2 pr-3 font-medium">Kullanıcı</th>
+                          <th className="py-2 pr-3 text-right font-medium">Seviye</th>
+                          <th className="py-2 text-right font-medium">Toplam tik</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200">
+                        {leaderboard.map((row, index) => (
+                          <tr key={row.id} className={row.is_me ? "bg-gray-100 font-bold" : ""}>
+                            <td className="py-3 pr-3 tabular-nums">{index + 1}</td>
+                            <td className="py-3 pr-3">
+                              {row.username}
+                              {row.is_me && (
+                                <span className="ml-2 text-xs font-normal text-gray-600">
+                                  (Sen)
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-3 pr-3 text-right tabular-nums">{row.level}</td>
+                            <td className="py-3 text-right tabular-nums">{row.total_ticks}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {leaderboard.length === 1 && (
+                    <p className="mt-2 text-sm text-gray-500">
+                      Henüz arkadaşın olmadığı için sıralamada sadece sen varsın.
+                    </p>
+                  )}
+                </>
+              )}
+            </section>
+
+            <section>
+              <h2 className="mb-3 text-lg font-bold">Arkadaş ekle</h2>
+              <form
+                onSubmit={handleSendRequest}
+                className="flex flex-col gap-3 sm:flex-row sm:items-end"
+              >
+                <Input
+                  label="Kullanıcı adı"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  placeholder="Kullanıcı adı yaz"
+                  maxLength={20}
+                  disabled={sending}
+                  className="flex-1"
+                />
+                <Button type="submit" disabled={sending || username.trim() === ""}>
+                  {sending ? "Gönderiliyor..." : "İstek gönder"}
+                </Button>
+              </form>
+
+              {notice && (
+                <p className="mt-3 border border-gray-300 bg-gray-50 p-3 text-sm text-black">
+                  {notice}
+                </p>
+              )}
+            </section>
+
             <section>
               <h2 className="mb-3 text-lg font-bold">Gelen istekler</h2>
               {incoming.length === 0 ? (

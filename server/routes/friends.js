@@ -169,4 +169,43 @@ router.delete("/api/friends/:id", requireLogin, (req, res) => {
   res.json({ ok: true });
 });
 
+// Ben ve kabul edilmiş arkadaşlarımın sıralaması.
+// Toplam tik kaydedilmez, completions tablosundan hesaplanır.
+router.get("/api/leaderboard", requireLogin, (req, res) => {
+  const userId = req.user.id;
+
+  // LEFT JOIN kullanıyoruz ki hiç görevi veya tiki olmayan kullanıcılar da 0 tikle gelsin.
+  // COUNT(c.id) sadece eşleşen tik satırlarını sayar (boş satırları saymaz).
+  const rows = db
+    .prepare(
+      `SELECT
+         u.id,
+         u.username,
+         u.level,
+         COUNT(c.id) AS total_ticks
+       FROM users u
+       LEFT JOIN tasks t ON t.user_id = u.id
+       LEFT JOIN completions c ON c.task_id = t.id
+       WHERE u.id = ?
+          OR u.id IN (
+            SELECT receiver_id FROM friendships WHERE requester_id = ? AND status = 'accepted'
+            UNION
+            SELECT requester_id FROM friendships WHERE receiver_id = ? AND status = 'accepted'
+          )
+       GROUP BY u.id
+       ORDER BY u.level DESC, total_ticks DESC, u.username COLLATE NOCASE ASC`
+    )
+    .all(userId, userId, userId);
+
+  const leaderboard = rows.map((row) => ({
+    id: row.id,
+    username: row.username,
+    level: row.level,
+    total_ticks: row.total_ticks,
+    is_me: row.id === userId,
+  }));
+
+  res.json({ leaderboard });
+});
+
 export default router;
