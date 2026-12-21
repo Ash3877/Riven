@@ -242,6 +242,11 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - `LEVELS`: 1–10 arası seviye tablosu. Her seviye `{ taskCount, days, requiredRate }` taşır (10. seviyede `days` ve `requiredRate` `null`). Kullanımı: `LEVELS[user.level].taskCount`
 - `updatePeriod(user)`: `req.user` nesnesini alır, dönem bittiyse veritabanını günceller ve güncel kullanıcıyı döner. Kullanımı: `const user = updatePeriod(req.user);`
 
+**`POST /api/tasks`** (Fırat, hazır)
+- İstek: `{ title }` (1–60 karakter). Giriş gerektirir.
+- Cevap (`201`): `{ id, title, period_start }`. Seviyenin görev sayısına ulaşıldığında `period_start` bugünün tarihi olur, eksikse `null` döner.
+- Görev sınırı doluysa veya başlık geçersizse `400 { error }` döner.
+
 **Demo modu bilgisi** (karar verilmedi)
 - Şu an sadece `server/index.js` içinde `isDemo` değişkeni var. Başka bir dosyada gerekirse `index.js` değiştirilmeden önce ekibe sorulur.
 
