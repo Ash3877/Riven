@@ -4,28 +4,24 @@ Herkes sadece kendi bölümünü günceller. Güncelleme Pull Request açmadan �
 
 ## Alper
 
-Son güncelleme: 19 Aralık
+Son güncelleme: 21 Aralık
 
 **`main`de olanlar**
 - Repo, `AGENTS.md`, `README.md`, `.gitignore`
-- Server iskeleti: `index.js`, `db.js`, `schema.sql`
-- `auth.js` içinde `requireLogin`
-- `dates.js` içinde `getToday`, `addDays`
-- Boş route dosyaları, `index.js`'e bağlı: `account.js`, `tasks.js`, `friends.js`, `demo.js`
-- Client iskeleti: Vite, React Router, Tailwind, `api.js`, `App.jsx` içinde sayfa yolları, `pages/` içinde boş sayfalar
-
-- Sunum için tek adres: Express `client/dist` klasörünü sunuyor, README'de kurulum ve çalıştırma adımları var
-- `server/package.json`'da `npm run seed` komutu hazır (`node seed.js`), sadece `seed.js` yazılacak
-- Var olmayan `/api` adresleri JSON 404 dönüyor
+- Server iskeleti: `index.js`, `db.js`, `schema.sql`, `auth.js` (`requireLogin`), `dates.js` (`getToday`, `addDays`)
+- Route dosyaları `index.js`'e bağlı, bilinmeyen `/api` adresleri JSON 404 dönüyor
+- Client iskeleti: Vite, React Router, Tailwind, `api.js`, sayfa yolları
+- Sunum için tek adres: Express `client/dist` klasörünü sunuyor, README hazır
 - Kayıt, giriş, çıkış, beni hatırla: `POST /api/register`, `/api/login`, `/api/logout`, `GET /api/me`
 - Giriş ve Kayıt sayfaları
+- Giriş yapmamış kullanıcı `/login`'e yönlendiriliyor (`RequireLogin.jsx`)
+- Profil: `PATCH /api/me` ve Profil sayfası
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Giriş yapmamış kullanıcıyı giriş sayfasına yönlendirme, profil (20 Aralık)
-- Tutorial (21 Aralık)
+- Tutorial (21 Aralık). Fırat'ın `POST /api/tasks` endpoint'ini kullanır, hazır.
 
 **Beklediği**
 - Yok

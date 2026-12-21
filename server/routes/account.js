@@ -110,4 +110,21 @@ router.get("/api/me", requireLogin, (req, res) => {
   });
 });
 
+// Kullanıcı sadece şu iki şeyi değiştirebilir, seviye gibi alanlara buradan dokunulamaz:
+//   { tutorial_done: true }  → tutorial bitti
+//   { period_result: null }  → dönem sonucu mesajı kapatıldı
+router.patch("/api/me", requireLogin, (req, res) => {
+  const body = req.body ?? {};
+
+  if (body.tutorial_done === true) {
+    db.prepare("UPDATE users SET tutorial_done = 1 WHERE id = ?").run(req.user.id);
+  } else if (body.period_result === null) {
+    db.prepare("UPDATE users SET period_result = NULL WHERE id = ?").run(req.user.id);
+  } else {
+    return res.status(400).json({ error: "Geçersiz istek" });
+  }
+
+  res.json({ ok: true });
+});
+
 export default router;

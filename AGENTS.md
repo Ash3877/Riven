@@ -222,6 +222,11 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - Cevap: `{ username, level, total_ticks, created_at, tutorial_done }`. `tutorial_done` 0 veya 1'dir.
 - Giriş yoksa 401 döner. React tarafı "kullanıcı giriş yapmış mı?" sorusunu bununla öğrenir.
 
+**`PATCH /api/me`** (Alper, hazır)
+- Tutorial'ı bitirmek: `api("/me", { method: "PATCH", body: { tutorial_done: true } })`
+- Dönem sonucu mesajını kapatmak (Bugün sayfası): `api("/me", { method: "PATCH", body: { period_result: null } })`
+- Cevap: `{ ok: true }`. Başka bir gövdede `400 { error }` döner.
+
 **`server/db.js`** (hazır)
 - `export default db`: açık veritabanı. `db.prepare(sql).get(...)` tek satır, `.all(...)` bütün satırlar, `.run(...)` INSERT / UPDATE / DELETE.
 
