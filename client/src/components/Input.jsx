@@ -1,0 +1,30 @@
+// Uygulamadaki bütün metin giriş alanlarının ortak görünümü.
+export default function Input({
+  label,
+  type = "text",
+  value,
+  onChange,
+  placeholder,
+  hint,
+  autoComplete,
+  disabled = false,
+  maxLength,
+  className = "",
+}) {
+  return (
+    <label className={`flex flex-col gap-1 ${className}`.trim()}>
+      {label && <span className="text-sm font-medium text-black">{label}</span>}
+      <input
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+        disabled={disabled}
+        maxLength={maxLength}
+        className="w-full border border-gray-300 bg-white px-3 py-2 text-black focus:border-black focus:ring-1 focus:ring-black focus:outline-none disabled:bg-gray-100 disabled:text-gray-500"
+      />
+      {hint && <span className="text-sm text-gray-500">{hint}</span>}
+    </label>
+  );
+}
