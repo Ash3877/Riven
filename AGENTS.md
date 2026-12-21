@@ -255,6 +255,10 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 **Sayfa yolları** (`client/src/App.jsx`, hazır)
 - `/` Bugün, `/login`, `/register`, `/tutorial`, `/friends`, `/profile`. Her sayfa `client/src/pages/` içinde kendi dosyasındadır.
 
+**`client/src/components/Layout.jsx`** (Arda, hazır)
+- Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi ve üst menüsü (`Bugün`, `Arkadaşlar`, `Profil`).
+- Kullanımı: `<Layout title="Profil">...içerik...</Layout>` (`title` isteğe bağlıdır; verilmezse `<h1>` çizilmez).
+
 ## Giriş ve "beni hatırla"
 
 - Şifre `bcryptjs` ile hash'lenir, düz metin olarak saklanmaz ve hiçbir cevapta dönmez.
