@@ -50,16 +50,18 @@ Son güncelleme: 19 Aralık
 
 ## Arda
 
-Son güncelleme: 19 Aralık
+Son güncelleme: 21 Aralık
 
 **`main`de olanlar**
-- Yok
+- Ortak tasarım ve menü (`client/src/components/`): `Layout.jsx`, `Button.jsx`, `Input.jsx`, `ErrorMessage.jsx`
+- `Friends.jsx` iskeleti `Layout`'a bağlandı
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Ortak tasarım ve menü (`client/src/components/`)
+- Arkadaş ekleme ve istekler (`server/routes/friends.js`, `client/src/pages/Friends.jsx`)
+- Leaderboard (`GET /api/leaderboard`)
 
 **Beklediği**
-- Yok. Client iskeleti `main`de, başlanabilir.
+- Yok
