@@ -36,7 +36,7 @@ Son güncelleme: 21 Aralık
 - `seed.js`: veritabanını sıfırlayan ve demo kullanıcısı + arkadaşlarını oluşturan betik
 - `routes/tasks.js`: `GET /api/today`, `POST /api/tasks`, `PUT /api/tasks/:id`, `POST /api/tasks/:id/complete`, `DELETE /api/tasks/:id/complete`
 - `dates.js` ve `routes/demo.js`: demo modu gün ilerletme (`advanceDay` ve `POST /api/demo/next-day`)
-- `client/src/pages/Today.jsx`: Bugün sayfası (seviye, dönem ilerlemesi, görev ekleme/düzenleme, tik atma/kaldırma, dönem sonucu mesajı, demo modu butonu)
+- `client/src/pages/Today.jsx`: Bugün sayfası (Arda'nın `Layout`, `Button`, `Input`, `ErrorMessage` bileşenleriyle; seviye, dönem ilerlemesi, görev ekleme/düzenleme, tik atma/kaldırma, dönem sonucu mesajı, demo modu butonu)
 
 **Üzerinde çalışılan**
 - Yok
@@ -45,7 +45,7 @@ Son güncelleme: 21 Aralık
 - Birleştirme, hata düzeltme ve sunum provası (22-23 Aralık)
 
 **Beklediği**
-- Alper'in `PATCH /api/me` endpoint'i (dönem sonucu mesajını kapatmak için)
+- Yok
 
 ## Arda
 
