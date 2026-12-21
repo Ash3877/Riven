@@ -32,21 +32,21 @@ Son güncelleme: 19 Aralık
 
 ## Fırat
 
-Son güncelleme: 19 Aralık
+Son güncelleme: 21 Aralık
 
 **`main`de olanlar**
 - `levels.js`: seviye tablosu (`LEVELS`) ve `updatePeriod`
 - `seed.js`: veritabanını sıfırlayan ve demo kullanıcısı + arkadaşlarını oluşturan betik
+- `routes/tasks.js`: `GET /api/today`, `POST /api/tasks`, `PUT /api/tasks/:id`, `POST /api/tasks/:id/complete`, `DELETE /api/tasks/:id/complete`
 
 **Üzerinde çalışılan**
-- Yok
+- Demo modu (`dates.js` ve `routes/demo.js`)
 
 **Sırada**
-- Görev ekleme, listeleme ve tik atma (`routes/tasks.js`). Hedef: 20 Aralık
+- Bugün sayfası (`client/src/pages/Today.jsx`)
 
 **Beklediği**
-- Alper'in giriş kodu: görev ve tik endpoint'lerini tarayıcıdan denemek için
-- `server/package.json` içine `"seed": "node seed.js"` script'inin eklenmesi (Alper'e sorulacak)
+- Alper'in `PATCH /api/me` endpoint'i (dönem sonucu mesajını kapatmak için)
 
 ## Arda
 

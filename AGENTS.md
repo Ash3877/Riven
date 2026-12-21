@@ -235,8 +235,9 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - `sessions.expires_at`, `new Date(...).toISOString()` biçiminde yazılır.
 
 **`server/dates.js`** (hazır)
-- `getToday()`: bugün, İstanbul saatine göre, `"YYYY-MM-DD"`.
+- `getToday()`: bugün, İstanbul saatine göre, `"YYYY-MM-DD"` (demo modunda ilerletilen gün farkını ekler).
 - `addDays(date, days)`: `"YYYY-MM-DD"` alır, `"YYYY-MM-DD"` döner. `days` negatif olabilir.
+- `advanceDay()`: demo modunda bugünü 1 gün ileri alır ve yeni tarihi döner.
 
 **`server/levels.js`** (hazır)
 - `LEVELS`: 1–10 arası seviye tablosu. Her seviye `{ taskCount, days, requiredRate }` taşır (10. seviyede `days` ve `requiredRate` `null`). Kullanımı: `LEVELS[user.level].taskCount`
@@ -247,8 +248,8 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - Cevap (`201`): `{ id, title, period_start }`. Seviyenin görev sayısına ulaşıldığında `period_start` bugünün tarihi olur, eksikse `null` döner.
 - Görev sınırı doluysa veya başlık geçersizse `400 { error }` döner.
 
-**Demo modu bilgisi** (karar verilmedi)
-- Şu an sadece `server/index.js` içinde `isDemo` değişkeni var. Başka bir dosyada gerekirse `index.js` değiştirilmeden önce ekibe sorulur.
+**Demo modu bilgisi** (hazır)
+- Her dosya `process.argv.includes("--demo")` ile kendisi okur.
 
 **`client/src/api.js`** (hazır)
 - `api(path, options)`: `path` başında `/api` olmadan yazılır. Cevabın JSON'unu döner.

@@ -1,6 +1,9 @@
 // Tarihler "YYYY-MM-DD" metni olarak tutulur. Bu biçimde metin karşılaştırması
 // tarih karşılaştırmasıyla aynı sonucu verir: "2026-12-09" < "2026-12-10".
 
+// Demo modunda bugünü ileri almak için gün farkı. Server yeniden başlayınca sıfırlanır.
+let dayOffset = 0;
+
 // Bir tarihe gün ekler. days negatifse geriye gider.
 export function addDays(date, days) {
   // Saat farkları karışmasın diye hesabı UTC'de yapıyoruz.
@@ -10,8 +13,18 @@ export function addDays(date, days) {
 }
 
 // Bugünün tarihi, İstanbul saatine göre.
-// Oyunla ilgili bütün kodlar bugünü buradan alır. Demo modu da buraya eklenecek.
+// Oyunla ilgili bütün kodlar bugünü buradan alır; demo modu gün farkını buraya ekler.
 export function getToday() {
   // "en-CA" biçimi tarihi doğrudan YYYY-MM-DD olarak yazar.
-  return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+  const realToday = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+  if (dayOffset === 0) {
+    return realToday;
+  }
+  return addDays(realToday, dayOffset);
+}
+
+// Demo modunda bugünü 1 gün ileri alır ve yeni tarihi döner.
+export function advanceDay() {
+  dayOffset += 1;
+  return getToday();
 }
