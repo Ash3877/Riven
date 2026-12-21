@@ -16,12 +16,13 @@ Son güncelleme: 21 Aralık
 - Giriş ve Kayıt sayfaları
 - Giriş yapmamış kullanıcı `/login`'e yönlendiriliyor (`RequireLogin.jsx`)
 - Profil: `PATCH /api/me` ve Profil sayfası
+- Tutorial: 3 bilgi ekranı ve ilk iki görevin seçilmesi
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Tutorial (21 Aralık). Fırat'ın `POST /api/tasks` endpoint'ini kullanır, hazır.
+- Birleştirme ve hata düzeltme (22 Aralık)
 
 **Beklediği**
 - Yok
