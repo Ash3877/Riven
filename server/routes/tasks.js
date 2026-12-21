@@ -112,4 +112,71 @@ router.put("/api/tasks/:id", requireLogin, (req, res) => {
   });
 });
 
+router.post("/api/tasks/:id/complete", requireLogin, (req, res) => {
+  const user = updatePeriod(req.user);
+
+  const taskId = Number(req.params.id);
+  if (!Number.isInteger(taskId) || taskId <= 0) {
+    return res.status(400).json({ error: "Geçersiz görev" });
+  }
+
+  const task = db.prepare("SELECT id, user_id FROM tasks WHERE id = ?").get(taskId);
+  if (!task) {
+    return res.status(404).json({ error: "Görev bulunamadı" });
+  }
+  if (task.user_id !== user.id) {
+    return res.status(403).json({ error: "Başka bir kullanıcının görevine tik atamazsın" });
+  }
+
+  // Eksik görev varsa dönem henüz başlamamıştır, tik atılamaz.
+  if (!user.period_start) {
+    return res.status(400).json({ error: "Önce bu seviyenin görevlerini tamamlamalısın" });
+  }
+
+  // Tarihi her zaman sunucu belirler; tarayıcıdan tarih alınmaz.
+  const today = getToday();
+
+  // UNIQUE (task_id, date) ve OR IGNORE sayesinde aynı gün ikinci tik oluşmaz.
+  const result = db
+    .prepare("INSERT OR IGNORE INTO completions (task_id, date) VALUES (?, ?)")
+    .run(taskId, today);
+
+  res.status(result.changes > 0 ? 201 : 200).json({
+    task_id: taskId,
+    date: today,
+    completed: true,
+  });
+});
+
+router.delete("/api/tasks/:id/complete", requireLogin, (req, res) => {
+  const user = updatePeriod(req.user);
+
+  const taskId = Number(req.params.id);
+  if (!Number.isInteger(taskId) || taskId <= 0) {
+    return res.status(400).json({ error: "Geçersiz görev" });
+  }
+
+  const task = db.prepare("SELECT id, user_id FROM tasks WHERE id = ?").get(taskId);
+  if (!task) {
+    return res.status(404).json({ error: "Görev bulunamadı" });
+  }
+  if (task.user_id !== user.id) {
+    return res.status(403).json({ error: "Başka bir kullanıcının tikini kaldıramazsın" });
+  }
+
+  if (!user.period_start) {
+    return res.status(400).json({ error: "Önce bu seviyenin görevlerini tamamlamalısın" });
+  }
+
+  // Sadece bugünkü tik silinir; geçmiş günlerin tikleri korunur.
+  const today = getToday();
+  db.prepare("DELETE FROM completions WHERE task_id = ? AND date = ?").run(taskId, today);
+
+  res.json({
+    task_id: taskId,
+    date: today,
+    completed: false,
+  });
+});
+
 export default router;
