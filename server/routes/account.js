@@ -4,9 +4,11 @@ import crypto from "node:crypto";
 import db from "../db.js";
 import { requireLogin } from "../auth.js";
 import { getToday } from "../dates.js";
+import { WEEKLY_TASKS } from "../socialTasks.js";
 
 // Alper: kayıt, giriş, çıkış, profil.
-// POST /api/register, POST /api/login, POST /api/logout, GET /api/me, PATCH /api/me
+// POST /api/register, POST /api/login, POST /api/logout, GET /api/me, PATCH /api/me,
+// GET /api/me/learnings
 const router = Router();
 
 // "Beni hatırla": oturum 30 gün geçerli.
@@ -125,6 +127,30 @@ router.patch("/api/me", requireLogin, (req, res) => {
   }
 
   res.json({ ok: true });
+});
+
+// "What I learned": kullanıcının haftalık afet görevlerine yazdığı cevaplar, en yeni en üstte.
+router.get("/api/me/learnings", requireLogin, (req, res) => {
+  const rows = db
+    .prepare(
+      `SELECT task_key, answer, completed_at
+       FROM social_completions
+       WHERE user_id = ? AND type = 'weekly'
+       ORDER BY completed_at DESC, id DESC`
+    )
+    .all(req.user.id);
+
+  // Tabloda sadece görevin key'i var, başlığı socialTasks.js'ten buluyoruz.
+  const learnings = rows.map((row) => {
+    const task = WEEKLY_TASKS.find((item) => item.key === row.task_key);
+    return {
+      title: task ? task.title : row.task_key,
+      answer: row.answer,
+      completed_at: row.completed_at,
+    };
+  });
+
+  res.json({ learnings });
 });
 
 export default router;
