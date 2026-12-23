@@ -43,7 +43,8 @@ export default function Layout({ title, children }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+      {/* pb-40: demo paneli özellikle telefonda sayfanın altındaki içeriği kapatmasın. */}
+      <main className="mx-auto max-w-2xl px-4 pt-8 pb-40 sm:px-6">
         {title && <h1 className="mb-6 text-2xl font-bold text-text">{title}</h1>}
         {children}
       </main>
