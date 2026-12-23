@@ -58,6 +58,18 @@ export default function DemoPanel() {
     }
   }
 
+  async function handleNextAwarenessDay() {
+    setError("");
+    setBusy(true);
+    try {
+      await api("/demo/next-awareness-day", { method: "POST" });
+      window.location.reload();
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
+  }
+
   async function handleGoToLevel(event) {
     event.preventDefault();
     if (!selectedLevel) return;
@@ -137,6 +149,15 @@ export default function DemoPanel() {
           +7 days
         </Button>
       </div>
+
+      <Button
+        variant="secondary"
+        disabled={busy}
+        onClick={handleNextAwarenessDay}
+        className="mt-2 w-full px-2 py-1.5 text-xs"
+      >
+        Next awareness day
+      </Button>
 
       {availableLevels.length > 0 ? (
         <form onSubmit={handleGoToLevel} className="mt-3 flex items-center gap-2">
