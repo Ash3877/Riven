@@ -4,6 +4,7 @@ import Layout from "../components/Layout.jsx";
 import Button from "../components/Button.jsx";
 import Input from "../components/Input.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
+import LevelBadge from "../components/LevelBadge.jsx";
 
 export default function Friends() {
   const [friends, setFriends] = useState([]);
@@ -97,50 +98,62 @@ export default function Friends() {
 
   return (
     <Layout title="Friends">
-      <div className="space-y-10">
+      <div className="space-y-6">
         <ErrorMessage message={error} />
 
         {loading ? (
-          <p className="text-gray-500">Loading...</p>
+          <p className="text-muted">Loading...</p>
         ) : (
           <>
-            <section>
-              <h2 className="mb-3 text-lg font-bold">Leaderboard</h2>
+            <section className="rounded-lg border border-line bg-surface p-5">
+              <h2 className="mb-4 text-lg font-bold text-text">Leaderboard</h2>
               {leaderboard.length === 0 ? (
-                <p className="text-sm text-gray-500">No leaderboard data found.</p>
+                <p className="text-sm text-muted">No leaderboard data found.</p>
               ) : (
                 <>
-                  <div className="overflow-x-auto border-y border-gray-200">
+                  <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
                       <thead>
-                        <tr className="border-b border-gray-200 text-gray-500">
+                        <tr className="border-b border-line text-muted">
                           <th className="py-2 pr-3 font-medium">#</th>
                           <th className="py-2 pr-3 font-medium">User</th>
                           <th className="py-2 pr-3 text-right font-medium">Level</th>
                           <th className="py-2 text-right font-medium">Total ticks</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-gray-200">
+                      <tbody className="divide-y divide-line">
                         {leaderboard.map((row, index) => (
-                          <tr key={row.id} className={row.is_me ? "bg-gray-100 font-bold" : ""}>
-                            <td className="py-3 pr-3 tabular-nums">{index + 1}</td>
-                            <td className="py-3 pr-3">
+                          <tr
+                            key={row.id}
+                            className={row.is_me ? "bg-surface-2 font-bold" : ""}
+                          >
+                            <td className="py-3 pl-2 pr-3 tabular-nums text-muted">
+                              {index + 1}
+                            </td>
+                            <td className="py-3 pr-3 text-text">
                               {row.username}
                               {row.is_me && (
-                                <span className="ml-2 text-xs font-normal text-gray-600">
+                                <span className="ml-2 text-xs font-normal text-muted">
                                   (You)
                                 </span>
                               )}
                             </td>
-                            <td className="py-3 pr-3 text-right tabular-nums">{row.level}</td>
-                            <td className="py-3 text-right tabular-nums">{row.total_ticks}</td>
+                            <td className="py-3 pr-3 text-right tabular-nums text-text">
+                              <span className="inline-flex items-center justify-end gap-2">
+                                <LevelBadge level={row.level} size={22} />
+                                <span>{row.level}</span>
+                              </span>
+                            </td>
+                            <td className="py-3 pr-2 text-right tabular-nums text-text">
+                              {row.total_ticks}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
                   {leaderboard.length === 1 && (
-                    <p className="mt-2 text-sm text-gray-500">
+                    <p className="mt-3 text-sm text-muted">
                       You have no friends yet, so only you appear on the leaderboard.
                     </p>
                   )}
@@ -148,8 +161,8 @@ export default function Friends() {
               )}
             </section>
 
-            <section>
-              <h2 className="mb-3 text-lg font-bold">Add friend</h2>
+            <section className="rounded-lg border border-line bg-surface p-5">
+              <h2 className="mb-4 text-lg font-bold text-text">Add friend</h2>
               <form
                 onSubmit={handleSendRequest}
                 className="flex flex-col gap-3 sm:flex-row sm:items-end"
@@ -169,26 +182,29 @@ export default function Friends() {
               </form>
 
               {notice && (
-                <p className="mt-3 border border-gray-300 bg-gray-50 p-3 text-sm text-black">
+                <p className="mt-3 rounded-lg border border-success bg-success/10 p-3 text-sm font-medium text-success">
                   {notice}
                 </p>
               )}
             </section>
 
-            <section>
-              <h2 className="mb-3 text-lg font-bold">Incoming requests</h2>
+            <section className="rounded-lg border border-line bg-surface p-5">
+              <h2 className="mb-4 text-lg font-bold text-text">Incoming requests</h2>
               {incoming.length === 0 ? (
-                <p className="text-sm text-gray-500">No pending incoming requests.</p>
+                <p className="text-sm text-muted">No pending incoming requests.</p>
               ) : (
-                <ul className="divide-y divide-gray-200 border-y border-gray-200">
+                <ul className="divide-y divide-line">
                   {incoming.map((item) => (
                     <li
                       key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3"
+                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                     >
-                      <div>
-                        <p className="font-bold">{item.username}</p>
-                        <p className="text-sm text-gray-500">Level {item.level}</p>
+                      <div className="flex items-center gap-3">
+                        <LevelBadge level={item.level} size={28} />
+                        <div>
+                          <p className="font-bold text-text">{item.username}</p>
+                          <p className="text-sm text-muted">Level {item.level}</p>
+                        </div>
                       </div>
                       <div className="flex items-center gap-2">
                         <Button
@@ -211,20 +227,23 @@ export default function Friends() {
               )}
             </section>
 
-            <section>
-              <h2 className="mb-3 text-lg font-bold">Outgoing requests</h2>
+            <section className="rounded-lg border border-line bg-surface p-5">
+              <h2 className="mb-4 text-lg font-bold text-text">Outgoing requests</h2>
               {outgoing.length === 0 ? (
-                <p className="text-sm text-gray-500">No pending outgoing requests.</p>
+                <p className="text-sm text-muted">No pending outgoing requests.</p>
               ) : (
-                <ul className="divide-y divide-gray-200 border-y border-gray-200">
+                <ul className="divide-y divide-line">
                   {outgoing.map((item) => (
                     <li
                       key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3"
+                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                     >
-                      <div>
-                        <p className="font-bold">{item.username}</p>
-                        <p className="text-sm text-gray-500">Level {item.level}</p>
+                      <div className="flex items-center gap-3">
+                        <LevelBadge level={item.level} size={28} />
+                        <div>
+                          <p className="font-bold text-text">{item.username}</p>
+                          <p className="text-sm text-muted">Level {item.level}</p>
+                        </div>
                       </div>
                       <Button
                         variant="secondary"
@@ -239,22 +258,25 @@ export default function Friends() {
               )}
             </section>
 
-            <section>
-              <h2 className="mb-3 text-lg font-bold">My friends</h2>
+            <section className="rounded-lg border border-line bg-surface p-5">
+              <h2 className="mb-4 text-lg font-bold text-text">My friends</h2>
               {friends.length === 0 ? (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted">
                   You have no friends yet. Add one by username above.
                 </p>
               ) : (
-                <ul className="divide-y divide-gray-200 border-y border-gray-200">
+                <ul className="divide-y divide-line">
                   {friends.map((friend) => (
                     <li
                       key={friend.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3"
+                      className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                     >
-                      <div>
-                        <p className="font-bold">{friend.username}</p>
-                        <p className="text-sm text-gray-500">Level {friend.level}</p>
+                      <div className="flex items-center gap-3">
+                        <LevelBadge level={friend.level} size={28} />
+                        <div>
+                          <p className="font-bold text-text">{friend.username}</p>
+                          <p className="text-sm text-muted">Level {friend.level}</p>
+                        </div>
                       </div>
                       <Button
                         variant="secondary"

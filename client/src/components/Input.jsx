@@ -13,7 +13,7 @@ export default function Input({
 }) {
   return (
     <label className={`flex flex-col gap-1 ${className}`.trim()}>
-      {label && <span className="text-sm font-medium text-black">{label}</span>}
+      {label && <span className="text-sm font-medium text-text">{label}</span>}
       <input
         type={type}
         value={value}
@@ -22,9 +22,9 @@ export default function Input({
         autoComplete={autoComplete}
         disabled={disabled}
         maxLength={maxLength}
-        className="w-full border border-gray-300 bg-white px-3 py-2 text-black focus:border-black focus:ring-1 focus:ring-black focus:outline-none disabled:bg-gray-100 disabled:text-gray-500"
+        className="w-full rounded-lg border border-line bg-surface-2 px-3 py-2 text-text placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none disabled:opacity-50"
       />
-      {hint && <span className="text-sm text-gray-500">{hint}</span>}
+      {hint && <span className="text-sm text-muted">{hint}</span>}
     </label>
   );
 }

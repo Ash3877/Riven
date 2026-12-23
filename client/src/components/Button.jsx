@@ -1,5 +1,5 @@
 // Uygulamadaki bütün butonların ortak görünümü.
-// variant: "primary" (siyah dolgulu ana buton) veya "secondary" (beyaz, siyah çerçeveli).
+// variant: "primary" (accent dolgulu ana buton) veya "secondary" (surface-2 zeminli ikincil buton).
 export default function Button({
   children,
   variant = "primary",
@@ -9,12 +9,12 @@ export default function Button({
   className = "",
 }) {
   const baseStyle =
-    "cursor-pointer border px-4 py-2 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+    "cursor-pointer rounded-lg border px-4 py-2 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
   const variantStyle =
     variant === "secondary"
-      ? "border-black bg-white text-black hover:bg-gray-100"
-      : "border-black bg-black text-white hover:bg-gray-800";
+      ? "border-line bg-surface-2 text-text hover:bg-surface"
+      : "border-accent bg-accent text-text hover:border-accent-hover hover:bg-accent-hover";
 
   return (
     <button

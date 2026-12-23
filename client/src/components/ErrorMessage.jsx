@@ -1,4 +1,4 @@
-// Hata mesajını renkle değil, kalın yazı ve siyah çerçeveyle gösterir.
+// Hata mesajını danger renkli çerçeve ve kalın yazıyla gösterir.
 export default function ErrorMessage({ message }) {
   // Hata yoksa ekranda boş kutu çizmemek için null döneriz.
   if (!message) {
@@ -6,7 +6,10 @@ export default function ErrorMessage({ message }) {
   }
 
   return (
-    <p role="alert" className="border-2 border-black bg-white p-3 text-sm font-bold text-black">
+    <p
+      role="alert"
+      className="rounded-lg border-2 border-danger bg-danger/10 p-3 text-sm font-bold text-danger"
+    >
       {message}
     </p>
   );
