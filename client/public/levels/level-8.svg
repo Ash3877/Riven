@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Level 8 badge">
+  <!-- Riven seviye 8 rozeti: Amethyst -->
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5adff"/>
+      <stop offset="1" stop-color="#4752c4"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#a5adff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a5adff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Arkadaki parıltı -->
+  <circle cx="60" cy="62" r="58" fill="url(#glow)"/>
+  <!-- Işınlar -->
+  <g stroke="#a5adff" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <line x1="20.2" y1="39.0" x2="11.5" y2="34.0"/>
+    <line x1="37.0" y1="22.2" x2="32.0" y2="13.5"/>
+    <line x1="83.0" y1="22.2" x2="88.0" y2="13.5"/>
+    <line x1="99.8" y1="39.0" x2="108.5" y2="34.0"/>
+    <line x1="83.0" y1="101.8" x2="88.0" y2="110.5"/>
+    <line x1="37.0" y1="101.8" x2="32.0" y2="110.5"/>
+  </g>
+  <!-- Kanatlar -->
+  <g fill="#4752c4" stroke="#2d3486" stroke-width="2" stroke-linejoin="round">
+    <path d="M24 44 C10 40 4 50 6 62 C14 58 18 60 22 66 C14 68 12 74 14 82 C20 76 24 76 28 78 Z"/>
+    <path d="M96 44 C110 40 116 50 114 62 C106 58 102 60 98 66 C106 68 108 74 106 82 C100 76 96 76 92 78 Z"/>
+  </g>
+  <!-- Kalkan -->
+  <path d="M60 18 L96 30 V60 C96 84 80 98 60 108 C40 98 24 84 24 60 V30 Z" fill="url(#fill)" stroke="#2d3486" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 26 L88 35.5 V60 C88 79 76 90 60 98.5 C44 90 32 79 32 60 V35.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Seviye numarası -->
+  <text x="60" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#ffffff" stroke="#2d3486" stroke-width="1.5" paint-order="stroke">8</text>
+  <!-- Yıldızlar -->
+  <g fill="#ffffff" stroke="#2d3486" stroke-width="1">
+    <polygon points="46.0,81.0 47.3,84.2 50.8,84.5 48.1,86.7 48.9,90.0 46.0,88.2 43.1,90.0 43.9,86.7 41.2,84.5 44.7,84.2"/>
+    <polygon points="60.0,81.0 61.3,84.2 64.8,84.5 62.1,86.7 62.9,90.0 60.0,88.2 57.1,90.0 57.9,86.7 55.2,84.5 58.7,84.2"/>
+    <polygon points="74.0,81.0 75.3,84.2 78.8,84.5 76.1,86.7 76.9,90.0 74.0,88.2 71.1,90.0 71.9,86.7 69.2,84.5 72.7,84.2"/>
+  </g>
+</svg>
