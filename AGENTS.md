@@ -313,10 +313,10 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 
 - **Renk sınıfları** (Arda, `client/src/index.css`): sayfalarda renk kodu yazılmaz, Tasarım bölümündeki sınıflar kullanılır: `bg-bg`, `bg-surface`, `text-muted`, `bg-accent` gibi.
 - **`client/src/components/LevelBadge.jsx`** (Arda): `<LevelBadge level={3} />` seviyenin rozetini çizer. İsteğe bağlı `size` prop'u (piksel).
-- **`server/socialTasks.js`** (Alper, sadece veri): `export const WEEKLY_TASKS = [{ key, title, sourceName, sourceUrl }]`. `key` hiç değişmez, veritabanında bu tutulur.
+- **`server/socialTasks.js`** (Alper, sadece veri): `export const WEEKLY_TASKS = [{ key, title, description, sourceName, sourceUrl }]` (21 görev, kaynaklar: e-Devlet, Ready.gov, WHO). `key` hiç değişmez, veritabanında bu tutulur.
 - **`getWeekStart(date)`** (Fırat, `server/dates.js`): verilen tarihin haftasının pazartesisini `"YYYY-MM-DD"` olarak döner.
 - **Bu haftanın görevi** (Fırat): `2026-01-05` pazartesisinden bu yana geçen hafta sayısı `WEEKLY_TASKS.length`'e bölünür, kalan sıradaki görevdir. Liste bitince başa döner.
-- **`GET /api/social`** (Fırat): `{ weekly: { key, title, source_name, source_url, week_start, week_end, completed, answer } }`
+- **`GET /api/social`** (Fırat): `{ weekly: { key, title, description, source_name, source_url, week_start, week_end, completed, answer } }`
 - **`POST /api/social/weekly`** (Fırat): `{ answer }`. Cevap boşlukları silindikten sonra 10-500 karakter olmalı. Aynı hafta ikinci kez tamamlanamaz (`409`).
 - **`GET /api/me/learnings`** (Alper, `account.js`): `{ learnings: [{ title, answer, completed_at }] }`, en yeni en üstte. Başlık `socialTasks.js`'ten `key` ile bulunur.
 - **`client/src/components/DemoPanel.jsx`** (Fırat): `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
@@ -432,7 +432,7 @@ Sonra, vakit kalırsa: farkındalık günleri, ekstra sosyal görevler, profilde
 
 | Kişi | 2. aşama işleri | Dosyalar |
 |---|---|---|
-| Alper | About sayfası, `socialTasks.js` içerikleri (AFAD kaynaklı), `GET /api/me/learnings` ve Profil'de "What I learned", rozet SVG çizimleri | `pages/About.jsx`, `socialTasks.js`, `account.js`, `pages/Profile.jsx`, `public/levels/` |
+| Alper | About sayfası, `socialTasks.js` içerikleri (resmi kaynaklı), `GET /api/me/learnings` ve Profil'de "What I learned", rozet SVG çizimleri | `pages/About.jsx`, `socialTasks.js`, `account.js`, `pages/Profile.jsx`, `public/levels/` |
 | Fırat | Demo paneli ve demo endpoint'leri, `getWeekStart`, sosyal görev API'si, Bugün sayfasında afet görevi kartı, seed güncellemesi | `components/DemoPanel.jsx`, `routes/demo.js`, `dates.js`, `routes/social.js`, `pages/Today.jsx`, `seed.js` |
 | Arda | Koyu tema renkleri, ortak bileşenlerin ve `Layout`'un yeni temaya geçmesi, `LevelBadge`, menüye About bağlantısı ve `DemoPanel` | `index.css`, `components/` (DemoPanel hariç) |
 | Herkes | Kendi dosyalarındaki bütün yazıları ve hata mesajlarını İngilizceye çevirmek | kendi dosyaları |
