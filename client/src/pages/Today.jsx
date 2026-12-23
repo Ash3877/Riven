@@ -5,9 +5,9 @@ import Button from "../components/Button.jsx";
 import Input from "../components/Input.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 
-// "2026-12-21" -> "21 Aralık 2026"
+// "2026-12-21" -> "21 December 2026"
 function formatDate(date) {
-  return new Date(date + "T00:00:00").toLocaleDateString("tr-TR", {
+  return new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -142,18 +142,18 @@ export default function Today() {
 
   if (loading) {
     return (
-      <Layout title="Bugün">
-        <p className="text-gray-600">Yükleniyor...</p>
+      <Layout title="Today">
+        <p className="text-gray-600">Loading...</p>
       </Layout>
     );
   }
 
   if (error || !data) {
     return (
-      <Layout title="Bugün">
+      <Layout title="Today">
         <div className="space-y-4">
-          <ErrorMessage message={error || "Veriler yüklenemedi"} />
-          <Button onClick={loadToday}>Tekrar dene</Button>
+          <ErrorMessage message={error || "Failed to load data"} />
+          <Button onClick={loadToday}>Try again</Button>
         </div>
       </Layout>
     );
@@ -166,18 +166,18 @@ export default function Today() {
       : 0;
 
   return (
-    <Layout title="Bugün">
+    <Layout title="Today">
       <div className="space-y-8">
         {/* Dönem sonucu mesajı (geçti / kaldı) */}
         {data.period_result && (
           <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-black p-4">
             <p className="font-bold">
               {data.period_result === "passed"
-                ? `Tebrikler! Dönemi geçtin ve ${data.level}. seviyeye çıktın.`
-                : `Bu dönemde gereken %${data.required_rate} oranına ulaşılamadı. Seviyen korundu, yeni dönem başladı.`}
+                ? `Congratulations! You completed the period and reached level ${data.level}.`
+                : `You did not reach the required ${data.required_rate}% rate this period. Your level was kept and a new period has started.`}
             </p>
             <Button variant="secondary" disabled={busy} onClick={handleDismissResult}>
-              Kapat
+              Dismiss
             </Button>
           </div>
         )}
@@ -188,32 +188,33 @@ export default function Today() {
         {/* Seviye ve dönem ilerleme özeti */}
         <section className="space-y-4 border border-gray-200 p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-bold">Seviye {data.level}</h2>
+            <h2 className="text-xl font-bold">Level {data.level}</h2>
             <span className="text-sm text-gray-600">{formatDate(data.today)}</span>
           </div>
 
           {data.period_days === null ? (
             <p className="text-sm text-gray-600">
-              Son seviyedesin. Günlük görevlerine tik atmaya devam edebilirsin.
+              You have reached the final level. Keep checking in on your daily tasks.
             </p>
           ) : data.period_start === null ? (
             <p className="text-sm text-gray-600">
-              Yeni dönemin başlaması için {missingTaskCount} görev daha eklemelisin.
+              Add {missingTaskCount} more {missingTaskCount === 1 ? "task" : "tasks"} to start the
+              new period.
             </p>
           ) : (
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span>
-                  Dönem ilerlemesi:{" "}
+                  Period progress:{" "}
                   <strong>
-                    {data.period_ticks} / {data.max_ticks} tik
+                    {data.period_ticks} / {data.max_ticks} check-ins
                   </strong>{" "}
-                  (%{progressPercent})
+                  ({progressPercent}%)
                 </span>
                 <span className="text-gray-600">
                   {data.days_left === 1
-                    ? "Son gün (1 gün kaldı)"
-                    : `${data.days_left} gün kaldı`}
+                    ? "Last day (1 day left)"
+                    : `${data.days_left} days left`}
                 </span>
               </div>
 
@@ -226,8 +227,8 @@ export default function Today() {
               </div>
 
               <p className="text-xs text-gray-600">
-                Seviye atlamak için gereken oran: %{data.required_rate} (en az{" "}
-                {data.min_ticks} / {data.max_ticks} tik)
+                Required to level up: {data.required_rate}% (at least {data.min_ticks} /{" "}
+                {data.max_ticks} check-ins)
               </p>
             </div>
           )}
@@ -236,11 +237,10 @@ export default function Today() {
         {/* Eksik görev varsa görev ekleme formu */}
         {missingTaskCount > 0 && (
           <section className="space-y-3 border border-black p-5">
-            <h2 className="text-lg font-bold">Yeni görev ekle</h2>
+            <h2 className="text-lg font-bold">Add new task</h2>
             <p className="text-sm text-gray-600">
-              {data.level}. seviye için toplam {data.required_tasks} görev gerekiyor
-              ({data.tasks.length} / {data.required_tasks}). Görevler tamamlanınca
-              yeni dönem hemen başlar.
+              Level {data.level} requires {data.required_tasks} tasks ({data.tasks.length} /{" "}
+              {data.required_tasks}). The new period starts as soon as all tasks are added.
             </p>
 
             <form
@@ -251,12 +251,12 @@ export default function Today() {
                 value={newTitle}
                 onChange={(event) => setNewTitle(event.target.value)}
                 maxLength={60}
-                placeholder="Örn: 1 saat ders çalış"
+                placeholder="e.g. Study for 1 hour"
                 disabled={busy}
                 className="flex-1"
               />
               <Button type="submit" disabled={busy}>
-                Görev ekle
+                Add task
               </Button>
             </form>
           </section>
@@ -264,11 +264,11 @@ export default function Today() {
 
         {/* Günlük görev listesi */}
         <section className="space-y-3">
-          <h2 className="text-lg font-bold">Günlük görevler</h2>
+          <h2 className="text-lg font-bold">Daily tasks</h2>
 
           {data.tasks.length === 0 ? (
             <p className="border border-gray-200 p-4 text-sm text-gray-600">
-              Henüz hiç görevin yok. Yukarıdan ilk görevini ekleyebilirsin.
+              You have no tasks yet. Add your first task above.
             </p>
           ) : (
             <ul className="divide-y divide-gray-200 border border-gray-200">
@@ -291,14 +291,14 @@ export default function Today() {
                         />
                         <div className="flex gap-2">
                           <Button type="submit" disabled={busy}>
-                            Kaydet
+                            Save
                           </Button>
                           <Button
                             variant="secondary"
                             disabled={busy}
                             onClick={cancelEditing}
                           >
-                            İptal
+                            Cancel
                           </Button>
                         </div>
                       </form>
@@ -340,7 +340,7 @@ export default function Today() {
                             onClick={() => startEditing(task)}
                             className="px-2.5 py-1 text-xs"
                           >
-                            Düzenle
+                            Edit
                           </Button>
                         )}
                       </div>
@@ -353,7 +353,7 @@ export default function Today() {
 
           {data.period_start === null && data.tasks.length > 0 && (
             <p className="text-xs text-gray-600">
-              Eksik görevler tamamlanana kadar tik atılamaz.
+              You cannot check in until all required tasks are added.
             </p>
           )}
         </section>
@@ -362,10 +362,10 @@ export default function Today() {
         {data.is_demo && (
           <section className="flex flex-wrap items-center justify-between gap-4 border border-gray-300 bg-gray-50 p-4">
             <p className="text-sm text-gray-700">
-              <strong>Demo modu</strong> · Şu anki tarih: {formatDate(data.today)}
+              <strong>Demo mode</strong> · Current date: {formatDate(data.today)}
             </p>
             <Button disabled={busy} onClick={handleNextDay}>
-              Sonraki güne geç
+              Next day
             </Button>
           </section>
         )}

@@ -119,7 +119,7 @@ router.post("/api/tasks", requireLogin, (req, res) => {
   const cleanTitle = parseTitle(title);
 
   if (!cleanTitle) {
-    return res.status(400).json({ error: "Görev adı 1-60 karakter olmalı" });
+    return res.status(400).json({ error: "Task title must be 1-60 characters" });
   }
 
   const requiredCount = LEVELS[user.level].taskCount;
@@ -128,7 +128,7 @@ router.post("/api/tasks", requireLogin, (req, res) => {
     .get(user.id);
 
   if (count >= requiredCount) {
-    return res.status(400).json({ error: "Bu seviyedeki görev sınırına ulaştın" });
+    return res.status(400).json({ error: "You have reached the task limit for this level" });
   }
 
   const result = db
@@ -155,14 +155,14 @@ router.put("/api/tasks/:id", requireLogin, (req, res) => {
   const taskId = Number(req.params.id);
 
   if (!Number.isInteger(taskId) || taskId <= 0) {
-    return res.status(400).json({ error: "Geçersiz görev" });
+    return res.status(400).json({ error: "Invalid task" });
   }
 
   const { title } = req.body ?? {};
   const cleanTitle = parseTitle(title);
 
   if (!cleanTitle) {
-    return res.status(400).json({ error: "Görev adı 1-60 karakter olmalı" });
+    return res.status(400).json({ error: "Task title must be 1-60 characters" });
   }
 
   const task = db
@@ -170,12 +170,12 @@ router.put("/api/tasks/:id", requireLogin, (req, res) => {
     .get(taskId);
 
   if (!task) {
-    return res.status(404).json({ error: "Görev bulunamadı" });
+    return res.status(404).json({ error: "Task not found" });
   }
 
   // Bir kullanıcı başka bir kullanıcının görevini değiştiremez.
   if (task.user_id !== user.id) {
-    return res.status(403).json({ error: "Başka bir kullanıcının görevini değiştiremezsin" });
+    return res.status(403).json({ error: "You cannot edit another user's task" });
   }
 
   // Aktif dönem başlamış ve bu dönemde en az bir tik atılmışsa görev adı kilitlenir.
@@ -192,7 +192,7 @@ router.put("/api/tasks/:id", requireLogin, (req, res) => {
     if (count > 0) {
       return res
         .status(400)
-        .json({ error: "Bu dönemde tik atıldığı için görev adı değiştirilemez" });
+        .json({ error: "Task titles cannot be edited after a check-in in this period" });
     }
   }
 
@@ -209,20 +209,20 @@ router.post("/api/tasks/:id/complete", requireLogin, (req, res) => {
 
   const taskId = Number(req.params.id);
   if (!Number.isInteger(taskId) || taskId <= 0) {
-    return res.status(400).json({ error: "Geçersiz görev" });
+    return res.status(400).json({ error: "Invalid task" });
   }
 
   const task = db.prepare("SELECT id, user_id FROM tasks WHERE id = ?").get(taskId);
   if (!task) {
-    return res.status(404).json({ error: "Görev bulunamadı" });
+    return res.status(404).json({ error: "Task not found" });
   }
   if (task.user_id !== user.id) {
-    return res.status(403).json({ error: "Başka bir kullanıcının görevine tik atamazsın" });
+    return res.status(403).json({ error: "You cannot check in another user's task" });
   }
 
   // Eksik görev varsa dönem henüz başlamamıştır, tik atılamaz.
   if (!user.period_start) {
-    return res.status(400).json({ error: "Önce bu seviyenin görevlerini tamamlamalısın" });
+    return res.status(400).json({ error: "Add all tasks for this level before checking in" });
   }
 
   // Tarihi her zaman sunucu belirler; tarayıcıdan tarih alınmaz.
@@ -245,19 +245,19 @@ router.delete("/api/tasks/:id/complete", requireLogin, (req, res) => {
 
   const taskId = Number(req.params.id);
   if (!Number.isInteger(taskId) || taskId <= 0) {
-    return res.status(400).json({ error: "Geçersiz görev" });
+    return res.status(400).json({ error: "Invalid task" });
   }
 
   const task = db.prepare("SELECT id, user_id FROM tasks WHERE id = ?").get(taskId);
   if (!task) {
-    return res.status(404).json({ error: "Görev bulunamadı" });
+    return res.status(404).json({ error: "Task not found" });
   }
   if (task.user_id !== user.id) {
-    return res.status(403).json({ error: "Başka bir kullanıcının tikini kaldıramazsın" });
+    return res.status(403).json({ error: "You cannot remove another user's check-in" });
   }
 
   if (!user.period_start) {
-    return res.status(400).json({ error: "Önce bu seviyenin görevlerini tamamlamalısın" });
+    return res.status(400).json({ error: "Add all tasks for this level before checking in" });
   }
 
   // Sadece bugünkü tik silinir; geçmiş günlerin tikleri korunur.

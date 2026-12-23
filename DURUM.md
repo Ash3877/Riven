@@ -33,7 +33,7 @@ Son güncelleme: 23 Aralık
 
 ## Fırat
 
-Son güncelleme: 21 Aralık
+Son güncelleme: 23 Aralık
 
 **`main`de olanlar**
 - `levels.js`: seviye tablosu (`LEVELS`) ve `updatePeriod`
@@ -41,15 +41,16 @@ Son güncelleme: 21 Aralık
 - `routes/tasks.js`: `GET /api/today`, `POST /api/tasks`, `PUT /api/tasks/:id`, `POST /api/tasks/:id/complete`, `DELETE /api/tasks/:id/complete`
 - `dates.js` ve `routes/demo.js`: demo modu gün ilerletme (`advanceDay` ve `POST /api/demo/next-day`)
 - `client/src/pages/Today.jsx`: Bugün sayfası (Arda'nın `Layout`, `Button`, `Input`, `ErrorMessage` bileşenleriyle; seviye, dönem ilerlemesi, görev ekleme/düzenleme, tik atma/kaldırma, dönem sonucu mesajı, demo modu butonu)
+- 2. aşama: `routes/tasks.js`, `seed.js` ve `Today.jsx` dosyalarındaki tüm arayüz yazıları, örnek görevler ve hata mesajları İngilizceye çevrildi
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Birleştirme, hata düzeltme ve sunum provası (22-23 Aralık)
+- 2. aşama: `DemoPanel.jsx` ve yeni demo endpoint'leri (`routes/demo.js`), `getWeekStart` (`dates.js`), sosyal görev API'si (`routes/social.js`), `Today.jsx` afet görevi kartı ve `seed.js` güncellemesi (24 Aralık)
 
 **Beklediği**
-- Yok
+- Koyu tema renk sınıfları ve `LevelBadge` (Arda) — `Today.jsx` koyu temaya geçirmek için; demo paneli ve sosyal görev API'sine bunları beklemeden başlanabilir
 
 ## Arda
 
