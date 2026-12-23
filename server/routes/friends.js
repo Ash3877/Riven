@@ -65,7 +65,7 @@ router.get("/api/friends", requireLogin, (req, res) => {
 router.post("/api/friends", requireLogin, (req, res) => {
   const rawUsername = req.body?.username;
   if (typeof rawUsername !== "string" || rawUsername.trim() === "") {
-    return res.status(400).json({ error: "Kullanıcı adı gerekli" });
+    return res.status(400).json({ error: "Username is required" });
   }
 
   const username = rawUsername.trim();
@@ -74,11 +74,11 @@ router.post("/api/friends", requireLogin, (req, res) => {
     .get(username);
 
   if (!targetUser) {
-    return res.status(404).json({ error: "Böyle bir kullanıcı bulunamadı" });
+    return res.status(404).json({ error: "User not found" });
   }
 
   if (targetUser.id === req.user.id) {
-    return res.status(400).json({ error: "Kendine arkadaşlık isteği gönderemezsin" });
+    return res.status(400).json({ error: "You cannot send a friend request to yourself" });
   }
 
   // İki kişi arasında yönü ne olursa olsun sadece tek kayıt olabilir.
@@ -93,14 +93,16 @@ router.post("/api/friends", requireLogin, (req, res) => {
 
   if (existing) {
     if (existing.status === "accepted") {
-      return res.status(409).json({ error: "Bu kullanıcıyla zaten arkadaşsınız" });
+      return res.status(409).json({ error: "You are already friends with this user" });
     }
     if (existing.requester_id === req.user.id) {
-      return res.status(409).json({ error: "Bu kullanıcıya zaten istek gönderdin" });
+      return res.status(409).json({ error: "Friend request already sent" });
     }
     return res
       .status(409)
-      .json({ error: "Bu kullanıcı sana zaten istek göndermiş, gelen isteklerden kabul edebilirsin" });
+      .json({
+        error: "This user already sent you a friend request; accept it from incoming requests",
+      });
   }
 
   const result = db
@@ -119,7 +121,7 @@ router.post("/api/friends", requireLogin, (req, res) => {
 router.patch("/api/friends/:id", requireLogin, (req, res) => {
   const friendshipId = parseId(req.params.id);
   if (!friendshipId) {
-    return res.status(400).json({ error: "Geçersiz arkadaşlık kaydı" });
+    return res.status(400).json({ error: "Invalid friendship ID" });
   }
 
   const friendship = db
@@ -127,16 +129,16 @@ router.patch("/api/friends/:id", requireLogin, (req, res) => {
     .get(friendshipId);
 
   if (!friendship) {
-    return res.status(404).json({ error: "Arkadaşlık isteği bulunamadı" });
+    return res.status(404).json({ error: "Friend request not found" });
   }
 
   // Başkasının kaydına veya kendi gönderdiği isteğe onay veremez.
   if (friendship.receiver_id !== req.user.id) {
-    return res.status(403).json({ error: "Bu isteği sadece alan kişi kabul edebilir" });
+    return res.status(403).json({ error: "Only the recipient can accept this request" });
   }
 
   if (friendship.status !== "pending") {
-    return res.status(400).json({ error: "Bu istek zaten kabul edilmiş" });
+    return res.status(400).json({ error: "This request has already been accepted" });
   }
 
   db.prepare("UPDATE friendships SET status = 'accepted' WHERE id = ?").run(friendshipId);
@@ -148,7 +150,7 @@ router.patch("/api/friends/:id", requireLogin, (req, res) => {
 router.delete("/api/friends/:id", requireLogin, (req, res) => {
   const friendshipId = parseId(req.params.id);
   if (!friendshipId) {
-    return res.status(400).json({ error: "Geçersiz arkadaşlık kaydı" });
+    return res.status(400).json({ error: "Invalid friendship ID" });
   }
 
   const friendship = db
@@ -156,12 +158,12 @@ router.delete("/api/friends/:id", requireLogin, (req, res) => {
     .get(friendshipId);
 
   if (!friendship) {
-    return res.status(404).json({ error: "Arkadaşlık kaydı bulunamadı" });
+    return res.status(404).json({ error: "Friendship not found" });
   }
 
   // Sadece bu arkadaşlığın iki tarafından biri silebilir.
   if (friendship.requester_id !== req.user.id && friendship.receiver_id !== req.user.id) {
-    return res.status(403).json({ error: "Bu arkadaşlık kaydına dokunamazsın" });
+    return res.status(403).json({ error: "You are not allowed to modify this friendship" });
   }
 
   db.prepare("DELETE FROM friendships WHERE id = ?").run(friendshipId);

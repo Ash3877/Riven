@@ -2,9 +2,9 @@ import { Link, useLocation } from "react-router";
 
 // Üst menüdeki sayfalar tek bir listede tutulur, yeni link eklemek kolay olur.
 const NAV_LINKS = [
-  { to: "/", label: "Bugün" },
-  { to: "/friends", label: "Arkadaşlar" },
-  { to: "/profile", label: "Profil" },
+  { to: "/", label: "Today" },
+  { to: "/friends", label: "Friends" },
+  { to: "/profile", label: "Profile" },
 ];
 
 // Giriş yapılmış sayfaların (Bugün, Arkadaşlar, Profil) ortak çerçevesi ve üst menüsü.
@@ -20,7 +20,7 @@ export default function Layout({ title, children }) {
             Riven
           </Link>
 
-          <nav aria-label="Ana menü" className="flex items-center gap-6 text-sm">
+          <nav aria-label="Main navigation" className="flex items-center gap-6 text-sm">
             {NAV_LINKS.map((link) => {
               const isActive = location.pathname === link.to;
               return (

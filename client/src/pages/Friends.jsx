@@ -55,7 +55,7 @@ export default function Friends() {
         body: { username },
       });
       setUsername("");
-      setNotice(`${created.username} kullanıcısına arkadaşlık isteği gönderildi.`);
+      setNotice(`Friend request sent to ${created.username}.`);
       await loadData();
     } catch (err) {
       setError(err.message);
@@ -96,18 +96,18 @@ export default function Friends() {
   }
 
   return (
-    <Layout title="Arkadaşlar">
+    <Layout title="Friends">
       <div className="space-y-10">
         <ErrorMessage message={error} />
 
         {loading ? (
-          <p className="text-gray-500">Yükleniyor...</p>
+          <p className="text-gray-500">Loading...</p>
         ) : (
           <>
             <section>
-              <h2 className="mb-3 text-lg font-bold">Sıralama</h2>
+              <h2 className="mb-3 text-lg font-bold">Leaderboard</h2>
               {leaderboard.length === 0 ? (
-                <p className="text-sm text-gray-500">Sıralama bilgisi bulunamadı.</p>
+                <p className="text-sm text-gray-500">No leaderboard data found.</p>
               ) : (
                 <>
                   <div className="overflow-x-auto border-y border-gray-200">
@@ -115,9 +115,9 @@ export default function Friends() {
                       <thead>
                         <tr className="border-b border-gray-200 text-gray-500">
                           <th className="py-2 pr-3 font-medium">#</th>
-                          <th className="py-2 pr-3 font-medium">Kullanıcı</th>
-                          <th className="py-2 pr-3 text-right font-medium">Seviye</th>
-                          <th className="py-2 text-right font-medium">Toplam tik</th>
+                          <th className="py-2 pr-3 font-medium">User</th>
+                          <th className="py-2 pr-3 text-right font-medium">Level</th>
+                          <th className="py-2 text-right font-medium">Total ticks</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-200">
@@ -128,7 +128,7 @@ export default function Friends() {
                               {row.username}
                               {row.is_me && (
                                 <span className="ml-2 text-xs font-normal text-gray-600">
-                                  (Sen)
+                                  (You)
                                 </span>
                               )}
                             </td>
@@ -141,7 +141,7 @@ export default function Friends() {
                   </div>
                   {leaderboard.length === 1 && (
                     <p className="mt-2 text-sm text-gray-500">
-                      Henüz arkadaşın olmadığı için sıralamada sadece sen varsın.
+                      You have no friends yet, so only you appear on the leaderboard.
                     </p>
                   )}
                 </>
@@ -149,22 +149,22 @@ export default function Friends() {
             </section>
 
             <section>
-              <h2 className="mb-3 text-lg font-bold">Arkadaş ekle</h2>
+              <h2 className="mb-3 text-lg font-bold">Add friend</h2>
               <form
                 onSubmit={handleSendRequest}
                 className="flex flex-col gap-3 sm:flex-row sm:items-end"
               >
                 <Input
-                  label="Kullanıcı adı"
+                  label="Username"
                   value={username}
                   onChange={(event) => setUsername(event.target.value)}
-                  placeholder="Kullanıcı adı yaz"
+                  placeholder="Enter username"
                   maxLength={20}
                   disabled={sending}
                   className="flex-1"
                 />
                 <Button type="submit" disabled={sending || username.trim() === ""}>
-                  {sending ? "Gönderiliyor..." : "İstek gönder"}
+                  {sending ? "Sending..." : "Send request"}
                 </Button>
               </form>
 
@@ -176,9 +176,9 @@ export default function Friends() {
             </section>
 
             <section>
-              <h2 className="mb-3 text-lg font-bold">Gelen istekler</h2>
+              <h2 className="mb-3 text-lg font-bold">Incoming requests</h2>
               {incoming.length === 0 ? (
-                <p className="text-sm text-gray-500">Bekleyen gelen istek yok.</p>
+                <p className="text-sm text-gray-500">No pending incoming requests.</p>
               ) : (
                 <ul className="divide-y divide-gray-200 border-y border-gray-200">
                   {incoming.map((item) => (
@@ -188,21 +188,21 @@ export default function Friends() {
                     >
                       <div>
                         <p className="font-bold">{item.username}</p>
-                        <p className="text-sm text-gray-500">Seviye {item.level}</p>
+                        <p className="text-sm text-gray-500">Level {item.level}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <Button
                           onClick={() => handleAccept(item.id)}
                           disabled={busyId === item.id}
                         >
-                          Kabul et
+                          Accept
                         </Button>
                         <Button
                           variant="secondary"
                           onClick={() => handleRemove(item.id)}
                           disabled={busyId === item.id}
                         >
-                          Reddet
+                          Decline
                         </Button>
                       </div>
                     </li>
@@ -212,9 +212,9 @@ export default function Friends() {
             </section>
 
             <section>
-              <h2 className="mb-3 text-lg font-bold">Gönderilen istekler</h2>
+              <h2 className="mb-3 text-lg font-bold">Outgoing requests</h2>
               {outgoing.length === 0 ? (
-                <p className="text-sm text-gray-500">Bekleyen gönderilen istek yok.</p>
+                <p className="text-sm text-gray-500">No pending outgoing requests.</p>
               ) : (
                 <ul className="divide-y divide-gray-200 border-y border-gray-200">
                   {outgoing.map((item) => (
@@ -224,14 +224,14 @@ export default function Friends() {
                     >
                       <div>
                         <p className="font-bold">{item.username}</p>
-                        <p className="text-sm text-gray-500">Seviye {item.level}</p>
+                        <p className="text-sm text-gray-500">Level {item.level}</p>
                       </div>
                       <Button
                         variant="secondary"
                         onClick={() => handleRemove(item.id)}
                         disabled={busyId === item.id}
                       >
-                        Geri çek
+                        Cancel
                       </Button>
                     </li>
                   ))}
@@ -240,10 +240,10 @@ export default function Friends() {
             </section>
 
             <section>
-              <h2 className="mb-3 text-lg font-bold">Arkadaşlarım</h2>
+              <h2 className="mb-3 text-lg font-bold">My friends</h2>
               {friends.length === 0 ? (
                 <p className="text-sm text-gray-500">
-                  Henüz arkadaşın yok. Yukarıdan kullanıcı adıyla ekleyebilirsin.
+                  You have no friends yet. Add one by username above.
                 </p>
               ) : (
                 <ul className="divide-y divide-gray-200 border-y border-gray-200">
@@ -254,14 +254,14 @@ export default function Friends() {
                     >
                       <div>
                         <p className="font-bold">{friend.username}</p>
-                        <p className="text-sm text-gray-500">Seviye {friend.level}</p>
+                        <p className="text-sm text-gray-500">Level {friend.level}</p>
                       </div>
                       <Button
                         variant="secondary"
                         onClick={() => handleRemove(friend.id)}
                         disabled={busyId === friend.id}
                       >
-                        Çıkar
+                        Remove
                       </Button>
                     </li>
                   ))}
