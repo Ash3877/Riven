@@ -269,7 +269,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 **`server/dates.js`** (hazır)
 - `getToday()`: bugün, İstanbul saatine göre, `"YYYY-MM-DD"` (demo modunda ilerletilen gün farkını ekler).
 - `addDays(date, days)`: `"YYYY-MM-DD"` alır, `"YYYY-MM-DD"` döner. `days` negatif olabilir.
-- `advanceDay()`: demo modunda bugünü 1 gün ileri alır ve yeni tarihi döner.
+- `advanceDay(days = 1)`: demo modunda bugünü verilen gün sayısı kadar ileri alır ve yeni tarihi döner.
 
 **`server/levels.js`** (hazır)
 - `LEVELS`: 1–10 arası seviye tablosu. Her seviye `{ taskCount, days, requiredRate }` taşır (10. seviyede `days` ve `requiredRate` `null`). Kullanımı: `LEVELS[user.level].taskCount`
@@ -315,12 +315,12 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - **Renk sınıfları** (Arda, `client/src/index.css`, hazır): `@theme` içinde tanımlı; sayfalarda renk kodu yazılmaz, Tasarım bölümündeki sınıflar kullanılır: `bg-bg`, `bg-surface`, `bg-surface-2`, `border-line`, `text-text`, `text-muted`, `bg-accent`, `hover:bg-accent-hover`, `border-danger`, `text-danger`, `text-success` gibi.
 - **`client/src/components/LevelBadge.jsx`** (Arda, hazır): `<LevelBadge level={3} />` seviyenin rozetini (`/levels/level-N.svg`) çizer. İsteğe bağlı `size` (piksel, varsayılan `24`) ve `className` prop'ları alır.
 - **`server/socialTasks.js`** (Alper, sadece veri): `export const WEEKLY_TASKS = [{ key, title, description, sourceName, sourceUrl }]` (21 görev, kaynaklar: e-Devlet, Ready.gov, WHO). `key` hiç değişmez, veritabanında bu tutulur.
-- **`getWeekStart(date)`** (Fırat, `server/dates.js`): verilen tarihin haftasının pazartesisini `"YYYY-MM-DD"` olarak döner.
-- **Bu haftanın görevi** (Fırat): `2026-01-05` pazartesisinden bu yana geçen hafta sayısı `WEEKLY_TASKS.length`'e bölünür, kalan sıradaki görevdir. Liste bitince başa döner.
-- **`GET /api/social`** (Fırat): `{ weekly: { key, title, description, source_name, source_url, week_start, week_end, completed, answer } }`
-- **`POST /api/social/weekly`** (Fırat): `{ answer }`. Cevap boşlukları silindikten sonra 10-500 karakter olmalı. Aynı hafta ikinci kez tamamlanamaz (`409`).
+- **`getWeekStart(date)`** (Fırat, `server/dates.js`, hazır): verilen tarihin haftasının pazartesisini `"YYYY-MM-DD"` olarak döner.
+- **Bu haftanın görevi** (Fırat, hazır): `2026-01-05` pazartesisinden bu yana geçen hafta sayısı `WEEKLY_TASKS.length`'e bölünür, kalan sıradaki görevdir. Liste bitince başa döner.
+- **`GET /api/social`** (Fırat, hazır): `{ weekly: { key, title, description, source_name, source_url, week_start, week_end, completed, answer } }`
+- **`POST /api/social/weekly`** (Fırat, hazır): `{ answer }`. Cevap boşlukları silindikten sonra 10-500 karakter olmalı. Aynı hafta ikinci kez tamamlanamaz (`409`).
 - **`GET /api/me/learnings`** (Alper, `account.js`, hazır): `{ learnings: [{ title, answer, completed_at }] }`, en yeni en üstte. Başlık `socialTasks.js`'ten `key` ile bulunur.
-- **`client/src/components/DemoPanel.jsx`** (Fırat): `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
+- **`client/src/components/DemoPanel.jsx`** (Fırat, hazır): `<DemoPanel />` prop almaz; `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
 
 ## Giriş ve "beni hatırla"
 

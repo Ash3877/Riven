@@ -23,8 +23,17 @@ export function getToday() {
   return addDays(realToday, dayOffset);
 }
 
-// Demo modunda bugünü 1 gün ileri alır ve yeni tarihi döner.
-export function advanceDay() {
-  dayOffset += 1;
+// Demo modunda bugünü verilen gün sayısı kadar (varsayılan 1) ileri alır ve yeni tarihi döner.
+export function advanceDay(days = 1) {
+  dayOffset += days;
   return getToday();
+}
+
+// Verilen tarihin içinde bulunduğu haftanın pazartesisini "YYYY-MM-DD" olarak döner.
+export function getWeekStart(date) {
+  const d = new Date(date + "T00:00:00Z");
+  // getUTCDay(): Pazar = 0, Pazartesi = 1 ... Cumartesi = 6.
+  // Pazartesi'yi 0, Pazar'ı 6 yapmak için (gün + 6) % 7 hesaplıyoruz.
+  const daysSinceMonday = (d.getUTCDay() + 6) % 7;
+  return addDays(date, -daysSinceMonday);
 }
