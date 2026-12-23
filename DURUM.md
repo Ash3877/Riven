@@ -10,13 +10,14 @@ Son güncelleme: 23 Aralık
 - Repo, `AGENTS.md`, `README.md`, `.gitignore`
 - Server ve client iskeleti, `requireLogin`, `dates.js`, `api.js`, sunum modu
 - Kayıt, giriş, çıkış, beni hatırla, Profil, Tutorial
+- 2. aşama, ikinci kısım: `AWARENESS_DAYS` ve `EXTRA_TASKS` içerikleri, `GET /api/me/stats`, Profil'de Stats ve Achievements, İngilizce README
 - 2. aşama: plan, `social_completions` tablosu, 21 haftalık afet görevi (`socialTasks.js`), İngilizce çeviri ve terim sözlüğü, 10 seviye rozeti (`public/levels/`), About sayfası, `GET /api/me/learnings` ve Profil'de "What I learned", sayfalarımın koyu teması
 
 **Üzerinde çalışılan**
-- 2. aşama, ikinci kısım: `AGENTS.md`'de ayrıntılar, `socialTasks.js`'e `AWARENESS_DAYS` (6) ve `EXTRA_TASKS` (10)
+- Yok
 
 **Sırada**
-- `GET /api/me/stats`, Profil'de Stats ve Achievements (24 Aralık)
+- Son test (test listesi, 96 madde) ve sunum provası (25-26 Aralık)
 
 **Beklediği**
 - Yok
