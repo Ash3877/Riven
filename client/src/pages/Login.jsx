@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { api } from "../api.js";
+import Button from "../components/Button.jsx";
+import Input from "../components/Input.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -31,54 +34,44 @@ export default function Login() {
   return (
     <main className="mx-auto max-w-sm px-6 py-16">
       <h1 className="text-3xl font-bold">Riven</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-muted">
         Set your daily tasks, check them off every day, stay consistent and level up.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-4">
         <h2 className="text-xl font-bold">Log in</h2>
 
-        {error && <p className="border-2 border-black p-3 font-bold">{error}</p>}
+        <ErrorMessage message={error} />
 
-        <label className="flex flex-col gap-1">
-          Username
-          <input
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            autoComplete="username"
-            className="border border-gray-300 px-3 py-2"
-          />
-        </label>
+        <Input
+          label="Username"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+          autoComplete="username"
+        />
 
-        <label className="flex flex-col gap-1">
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            autoComplete="current-password"
-            className="border border-gray-300 px-3 py-2"
-          />
-        </label>
+        <Input
+          label="Password"
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          autoComplete="current-password"
+        />
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-black py-2 font-bold text-white disabled:opacity-50"
-        >
+        <Button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
-        </button>
+        </Button>
       </form>
 
-      <p className="mt-6 text-sm">
+      <p className="mt-6 text-sm text-muted">
         Don't have an account?{" "}
-        <Link to="/register" className="font-bold underline">
+        <Link to="/register" className="font-bold text-accent hover:underline">
           Sign up
         </Link>
       </p>
 
       <p className="mt-2 text-sm">
-        <Link to="/about" className="underline">
+        <Link to="/about" className="text-muted underline hover:text-text">
           What is Riven?
         </Link>
       </p>

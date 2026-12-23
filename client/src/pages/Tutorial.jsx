@@ -60,11 +60,11 @@ export default function Tutorial() {
     const current = STEPS[step];
     return (
       <main className="mx-auto max-w-sm px-6 py-16">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted">
           {step + 1} / {STEPS.length}
         </p>
         <h1 className="mt-2 text-3xl font-bold">{current.title}</h1>
-        <p className="mt-4 text-gray-600">{current.text}</p>
+        <p className="mt-4 text-muted">{current.text}</p>
 
         <div className="mt-10 flex gap-3">
           {step > 0 && (
@@ -84,7 +84,7 @@ export default function Tutorial() {
   return (
     <main className="mx-auto max-w-sm px-6 py-16">
       <h1 className="text-3xl font-bold">Your first two tasks</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-muted">
         Write two tasks you will do every day. Once both are saved, your first period starts today.
       </p>
 
