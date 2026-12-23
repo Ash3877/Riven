@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router";
+import DemoPanel from "./DemoPanel.jsx";
 
 // Üst menüdeki sayfalar tek bir listede tutulur, yeni link eklemek kolay olur.
 const NAV_LINKS = [
@@ -46,6 +47,9 @@ export default function Layout({ title, children }) {
         {title && <h1 className="mb-6 text-2xl font-bold text-text">{title}</h1>}
         {children}
       </main>
+
+      {/* Demo modunda sağ alt köşede görünür; normal modda hiçbir şey çizmez. */}
+      <DemoPanel />
     </div>
   );
 }

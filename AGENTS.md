@@ -294,7 +294,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - `/` Bugün, `/login`, `/register`, `/about` (giriş istemez), `/tutorial`, `/friends`, `/profile`. Her sayfa `client/src/pages/` içinde kendi dosyasındadır.
 
 **`client/src/components/Layout.jsx`** (Arda, hazır — 2. aşama koyu tema)
-- Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi ve koyu temalı üst menüsü (`Today`, `Friends`, `Profile`, `About`).
+- Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi, koyu temalı üst menüsü (`Today`, `Friends`, `Profile`, `About`) ve demo modunda sağ altta görünen `DemoPanel`.
 - Kullanımı: `<Layout title="Profile">...içerik...</Layout>` (`title` isteğe bağlıdır; verilmezse `<h1>` çizilmez).
 
 **`client/src/components/Button.jsx`** (Arda, hazır — 2. aşama koyu tema)
@@ -320,7 +320,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - **`GET /api/social`** (Fırat, hazır): `{ weekly: { key, title, description, source_name, source_url, week_start, week_end, completed, answer } }`
 - **`POST /api/social/weekly`** (Fırat, hazır): `{ answer }`. Cevap boşlukları silindikten sonra 10-500 karakter olmalı. Aynı hafta ikinci kez tamamlanamaz (`409`).
 - **`GET /api/me/learnings`** (Alper, `account.js`, hazır): `{ learnings: [{ title, answer, completed_at }] }`, en yeni en üstte. Başlık `socialTasks.js`'ten `key` ile bulunur.
-- **`client/src/components/DemoPanel.jsx`** (Fırat, hazır): `<DemoPanel />` prop almaz; `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
+- **`client/src/components/DemoPanel.jsx`** (Fırat, hazır): `<DemoPanel />` prop almaz; `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (eklendi).
 
 ## Giriş ve "beni hatırla"
 

@@ -65,14 +65,13 @@ Son güncelleme: 23 Aralık
 - Arkadaşlar sayfası (`client/src/pages/Friends.jsx`): sıralama tablosu, kullanıcı adıyla arkadaş ekleme, gelen/gönderilen istekler ve arkadaşlar listesi
 - 2. aşama: `friends.js`, `Layout.jsx` ve `Friends.jsx` dosyalarındaki tüm arayüz yazıları ve hata mesajları İngilizceye çevrildi
 - 2. aşama: koyu tema renk sınıfları (`client/src/index.css`), ortak bileşenlerin (`Layout`, `Button`, `Input`, `ErrorMessage`) ve `Friends.jsx`'in koyu temaya geçmesi, üst menüye `About` bağlantısı ve `LevelBadge.jsx` (leaderboard ve arkadaş listelerinde rozetler)
+- 2. aşama: `DemoPanel.jsx` bileşeni `Layout.jsx` içine eklendi
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Fırat'ın `DemoPanel.jsx` bileşeni `main`'e gelince `Layout.jsx`'e eklemek
 - Test listesi, hata düzeltme ve sunum provası (25-26 Aralık)
 
 **Beklediği**
-- `client/src/components/DemoPanel.jsx` (Fırat): `Layout.jsx`'e eklemek için
-- `client/public/levels/` rozet SVG'leri (Alper): rozetleri görsel olarak kontrol etmek için
+- Yok
