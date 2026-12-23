@@ -312,7 +312,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 **2. aşama arayüzleri** (henüz yok, yazan kişi "hazır" yapar)
 
 - **Renk sınıfları** (Arda, `client/src/index.css`, hazır): `@theme` içinde tanımlı; sayfalarda renk kodu yazılmaz, Tasarım bölümündeki sınıflar kullanılır: `bg-bg`, `bg-surface`, `bg-surface-2`, `border-line`, `text-text`, `text-muted`, `bg-accent`, `hover:bg-accent-hover`, `border-danger`, `text-danger`, `text-success` gibi.
-- **`client/src/components/LevelBadge.jsx`** (Arda): `<LevelBadge level={3} />` seviyenin rozetini çizer. İsteğe bağlı `size` prop'u (piksel).
+- **`client/src/components/LevelBadge.jsx`** (Arda, hazır): `<LevelBadge level={3} />` seviyenin rozetini (`/levels/level-N.svg`) çizer. İsteğe bağlı `size` (piksel, varsayılan `24`) ve `className` prop'ları alır.
 - **`server/socialTasks.js`** (Alper, sadece veri): `export const WEEKLY_TASKS = [{ key, title, description, sourceName, sourceUrl }]` (21 görev, kaynaklar: e-Devlet, Ready.gov, WHO). `key` hiç değişmez, veritabanında bu tutulur.
 - **`getWeekStart(date)`** (Fırat, `server/dates.js`): verilen tarihin haftasının pazartesisini `"YYYY-MM-DD"` olarak döner.
 - **Bu haftanın görevi** (Fırat): `2026-01-05` pazartesisinden bu yana geçen hafta sayısı `WEEKLY_TASKS.length`'e bölünür, kalan sıradaki görevdir. Liste bitince başa döner.
