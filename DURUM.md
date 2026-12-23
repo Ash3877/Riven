@@ -56,6 +56,7 @@ Son güncelleme: 23 Aralık
 - 2. aşama: `friends.js`, `Layout.jsx` ve `Friends.jsx` dosyalarındaki tüm arayüz yazıları ve hata mesajları İngilizceye çevrildi
 - 2. aşama: koyu tema renk sınıfları (`client/src/index.css`), ortak bileşenlerin (`Layout`, `Button`, `Input`, `ErrorMessage`) ve `Friends.jsx`'in koyu temaya geçmesi, üst menüye `About` bağlantısı ve `LevelBadge.jsx` (leaderboard ve arkadaş listelerinde rozetler)
 - 2. aşama: `DemoPanel.jsx` bileşeni `Layout.jsx` içine eklendi
+- 2. aşama, ikinci kısım: `Celebration.jsx` ve saf CSS kutlama animasyonları (`index.css`), `Layout.jsx` içinde `<main>` için `pb-40` alt boşluğu eklendi
 
 **Üzerinde çalışılan**
 - Yok

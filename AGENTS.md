@@ -336,10 +336,10 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
   - `extras`: `[{ key, title, description, source_name, source_url, completed }]` (bugünün 2 görevi).
 - **`POST /api/social/extra/:key`** (Fırat, hazır): `:key` bugünün ekstra görevlerinden biri değilse `400`, bugün zaten tamamlandıysa `409`. Kayıt `social_completions`'a `type = 'extra'`, `period = bugün`, `answer = NULL` ile yazılır. Cevap (`201`): `{ key, completed_at }`. Geri alma yoktur.
 - **`POST /api/demo/next-awareness-day`** (Fırat, `routes/demo.js`, hazır): `AWARENESS_DAYS` içinden bugünden **sonraki** en yakın tarihi bulur, gün farkı kadar `advanceDay(fark)` çağırır. Cevap: `{ today }`. (`next-day`'deki 1-30 sınırı burada yoktur.)
-- **`GET /api/me/stats`** (Alper, `account.js`): `{ total_ticks, current_streak, longest_streak, weekly_done, extra_done, achievements: [{ key, title, description, unlocked }] }`
+- **`GET /api/me/stats`** (Alper, `account.js`, hazır): `{ total_ticks, current_streak, longest_streak, weekly_done, extra_done, achievements: [{ key, title, description, unlocked }] }`
   - Seri (streak): en az bir check-in yapılan gün sayılır. `current_streak` bugünden (bugün henüz check-in yoksa dünden) geriye kesintisiz gün sayısıdır.
   - Başarılar kaydedilmez, her istekte bu sayılardan ve `level`'dan hesaplanır.
-- **`client/src/components/Celebration.jsx`** (Arda): `<Celebration show={celebrate} onDone={() => setCelebrate(false)} />`. `show` true olunca yaklaşık 2 saniyelik bir kutlama efekti çizer (sadece CSS animasyonu, paket yok), bitince `onDone`'u çağırır. Animasyonun `@keyframes`'i `index.css`'te durur.
+- **`client/src/components/Celebration.jsx`** (Arda, hazır): `<Celebration show={celebrate} onDone={() => setCelebrate(false)} />`. `show` true olunca yaklaşık 2 saniyelik bir kutlama efekti çizer (sadece CSS animasyonu, paket yok), bitince `onDone`'u çağırır. Animasyonun `@keyframes`'i `index.css`'te durur.
 - **Kutlamanın tetiklenmesi** (Fırat, `Today.jsx`): bir check-in'den sonra bugünün **bütün** görevleri tamamlanmışsa `setCelebrate(true)`. Sayfa ilk açıldığında zaten hepsi tamamsa kutlama çıkmaz.
 
 ## Giriş ve "beni hatırla"
