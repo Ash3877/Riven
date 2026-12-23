@@ -291,7 +291,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - Cookie'ler tarayıcı tarafından kendiliğinden gönderilir, ayrıca bir şey yapmak gerekmez.
 
 **Sayfa yolları** (`client/src/App.jsx`, hazır)
-- `/` Bugün, `/login`, `/register`, `/tutorial`, `/friends`, `/profile`. Her sayfa `client/src/pages/` içinde kendi dosyasındadır.
+- `/` Bugün, `/login`, `/register`, `/about` (giriş istemez), `/tutorial`, `/friends`, `/profile`. Her sayfa `client/src/pages/` içinde kendi dosyasındadır.
 
 **`client/src/components/Layout.jsx`** (Arda, hazır)
 - Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi ve üst menüsü (`Bugün`, `Arkadaşlar`, `Profil`).
