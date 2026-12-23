@@ -1,13 +1,156 @@
 // Sosyal görevlerin içerikleri. Bu dosyada sadece veri var, kod yok.
-// Bilgiler uydurulmaz: her görevin altında resmi bir kaynak (AFAD, e-Devlet) gösterilir.
+// Bilgiler uydurulmaz: her görev resmi bir kaynağa dayanır ve kaynak görevin altında gösterilir.
 // key hiç değiştirilmez, çünkü veritabanında (social_completions.task_key) bu tutulur.
+
+const READY = "Ready.gov (FEMA)";
 
 // Haftalık afet görevleri. Her pazartesi sıradaki görev gelir, liste bitince başa döner.
 export const WEEKLY_TASKS = [
   {
     key: "assembly-area",
     title: "Find your nearest emergency assembly area",
+    description: "Look up the safe gathering areas closest to your home and walk the route once.",
     sourceName: "e-Devlet: AFAD Emergency Assembly Area Lookup",
     sourceUrl: "https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama",
+  },
+  {
+    key: "emergency-kit",
+    title: "Build an emergency supply kit",
+    description: "Gather water, non-perishable food, a flashlight, a radio and a first aid kit for several days.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/kit",
+  },
+  {
+    key: "family-plan",
+    title: "Make a family emergency plan",
+    description: "Agree with your household on how you will get alerts, where you will shelter and how you will contact each other.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/plan",
+  },
+  {
+    key: "drop-cover-hold",
+    title: "Practice Drop, Cover, Hold On",
+    description: "Drop to your hands and knees, cover your head and neck, and hold on until the shaking stops.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/earthquakes",
+  },
+  {
+    key: "secure-furniture",
+    title: "Secure heavy furniture at home",
+    description: "Find tall or heavy items like bookcases that could fall in an earthquake and fix them to the wall.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/earthquakes",
+  },
+  {
+    key: "fire-escape",
+    title: "Plan two ways out of every room",
+    description: "Make a home fire escape plan with two exits from each room and practice it with your household.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/home-fires",
+  },
+  {
+    key: "smoke-alarm",
+    title: "Check your smoke alarms",
+    description: "Make sure there is a working smoke alarm on every level of your home and test its battery.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/home-fires",
+  },
+  {
+    key: "shut-off-utilities",
+    title: "Learn how to shut off gas, water and electricity",
+    description: "Find the main gas valve, water valve and electrical panel at home and learn how to turn them off.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/safety-skills",
+  },
+  {
+    key: "fire-extinguisher",
+    title: "Find your fire extinguisher",
+    description: "Check where the fire extinguisher is at home, school or work, and make sure it is up to date.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/safety-skills",
+  },
+  {
+    key: "first-aid",
+    title: "Learn about first aid and CPR courses",
+    description: "Find a first aid and CPR class you could join and learn what it teaches.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/safety-skills",
+  },
+  {
+    key: "important-documents",
+    title: "Protect your important documents",
+    description: "Make secure digital copies of your ID and other important records and keep them in a safe place.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/financial-preparedness",
+  },
+  {
+    key: "emergency-alerts",
+    title: "Check emergency alerts on your phone",
+    description: "Open your phone settings and make sure emergency alerts are turned on.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/alerts",
+  },
+  {
+    key: "flood-safety",
+    title: "Learn how to stay safe in a flood",
+    description: "Learn why you should never walk, swim or drive through flood water and where you would shelter.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/floods",
+  },
+  {
+    key: "power-outage",
+    title: "Prepare for a power outage",
+    description: "Learn how to keep food safe and why generators and gas stoves must never be used to heat indoors.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/power-outages",
+  },
+  {
+    key: "extreme-heat",
+    title: "Learn the signs of heat illness",
+    description: "Learn how heat illness looks, find cool places nearby and check on older neighbors in hot weather.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/heat",
+  },
+  {
+    key: "pets",
+    title: "Include your pets in your plan",
+    description: "Prepare food, water, medicine and a carrier for your pet, and make sure it can be identified.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/pets",
+  },
+  {
+    key: "landslides",
+    title: "Learn the warning signs of a landslide",
+    description: "Learn signs like new cracks, sticking doors and leaning trees, and what to do if a slide starts.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/landslides-debris-flow",
+  },
+  {
+    key: "tsunamis",
+    title: "Learn what to do in a tsunami",
+    description: "Learn why you should move to high ground right after a strong earthquake near the coast.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/tsunamis",
+  },
+  {
+    key: "wildfires",
+    title: "Learn how to prepare for wildfires",
+    description: "Learn how to keep the area around a home clear and what to do when smoke reaches your area.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/wildfires",
+  },
+  {
+    key: "water-safety",
+    title: "Learn how drowning can be prevented",
+    description: "Learn the simple steps that protect children and adults around water.",
+    sourceName: "World Health Organization",
+    sourceUrl: "https://www.who.int/news-room/fact-sheets/detail/drowning",
+  },
+  {
+    key: "get-involved",
+    title: "Find a way to help your community",
+    description: "Learn how you can volunteer, donate to recognized relief organizations or join a response team.",
+    sourceName: READY,
+    sourceUrl: "https://www.ready.gov/volunteer",
   },
 ];
