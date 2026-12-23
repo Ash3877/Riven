@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import db from "./db.js";
 import { getToday, addDays, getWeekStart } from "./dates.js";
-import { getWeeklyTask } from "./routes/social.js";
+import { getWeeklyTask, getDailyExtraTasks } from "./routes/social.js";
 
 // Veritabanını temizle. Foreign key kuralları açık olduğu için
 // önce alt tablolar, en son users tablosu silinir.
@@ -157,6 +157,19 @@ for (const weeksAgo of [1, 2]) {
     answer,
     addDays(pastWeekStart, 3)
   );
+}
+
+// 5. demo kullanıcısına geçmiş 3 günden 3 ekstra görev kaydı ekle (Profil istatistikleri için).
+// Bugünün ekstra görevleri boş bırakılır ki Bugün sayfasında "Done" butonu denenebilsin.
+const insertExtraCompletion = db.prepare(
+  `INSERT INTO social_completions (user_id, type, task_key, period, answer, completed_at)
+   VALUES (?, 'extra', ?, ?, NULL, ?)`
+);
+
+for (const daysAgo of [1, 2, 3]) {
+  const pastDate = addDays(today, -daysAgo);
+  const [firstExtra] = getDailyExtraTasks(pastDate);
+  insertExtraCompletion.run(demoId, firstExtra.key, pastDate, pastDate);
 }
 
 console.log("Database reset and sample data loaded.");
