@@ -2,7 +2,9 @@
 
 Riven, oyunlaştırılmış bir kişisel gelişim sitesidir. Kullanıcı kendine günlük görevler koyar ("1 saat ders çalış", "30 dk hareket et"), her gün tik atar ve yeterince istikrarlı olursa seviye atlar. Seviye arttıkça görev sayısı ve gereken istikrar artar.
 
-Bu, 3 öğrencinin "Web Application Development" dersi projesidir. Teslim: 23 Aralık 2026 Çarşamba.
+Bu, 3 öğrencinin "Web Application Development" dersi projesidir. Teslim: 26 Aralık 2026 Cumartesi (23 Aralık'tan ertelendi).
+
+Proje iki aşamada geliştirilir. 1. aşama (temel uygulama) bitti ve `main`de. 2. aşamanın kapsamı ve iş bölümü "İş bölümü ve sıra" içindeki "2. aşama" başlığındadır.
 
 ## Her oturumun başında
 
@@ -57,7 +59,9 @@ Kod kuralları:
 - Sadece JavaScript, ES modules (`import` / `export`).
 - React'te fonksiyon bileşenleri, `useState` ve `useEffect` yeterli. API çağrıları `fetch` ile.
 - SQL sorguları elle yazılır ve kullanıcıdan gelen değerler her zaman `?` ile verilir.
-- Değişken ve fonksiyon adları İngilizce, ekrandaki yazılar ve yorumlar Türkçe.
+- Değişken ve fonksiyon adları İngilizce.
+- Ekrandaki bütün yazılar ve sunucunun hata mesajları İngilizce.
+- Kod yorumları Türkçe, çünkü kodu bizim anlatabilmemiz gerekiyor.
 - Yorumlar kısa olsun ve kodun neden öyle olduğunu anlatsın.
 
 ## Klasör yapısı
@@ -78,21 +82,24 @@ riven/
     auth.js            requireLogin: oturumu kontrol eder
     dates.js           getToday, addDays
     levels.js          seviye tablosu ve updatePeriod
+    socialTasks.js     sosyal görevlerin içerikleri (sadece veri, kod yok)
     routes/
       account.js       kayıt, giriş, çıkış, profil
       tasks.js         bugün, görevler, tikler
       friends.js       arkadaşlar, leaderboard
       demo.js          sadece demo modunda
+      social.js        haftalık afet görevi (sonra: farkındalık günleri, ekstra görevler)
   client/
     package.json
+    public/levels/     seviye rozetleri: level-1.svg ... level-10.svg
     vite.config.js     /api isteklerini Express'e yönlendirir
     src/
       main.jsx
       App.jsx          sayfa yolları
       api.js           fetch için tek küçük yardımcı fonksiyon
       index.css
-      pages/           Login, Register, Tutorial, Today, Friends, Profile
-      components/      Button, Input, Layout gibi ortak parçalar
+      pages/           Login, Register, Tutorial, Today, Friends, Profile, About
+      components/      Button, Input, Layout, LevelBadge, DemoPanel gibi ortak parçalar
 ```
 
 Geliştirirken iki terminal açılır: `server` içinde `npm run dev`, `client` içinde `npm run dev`.
@@ -178,13 +185,27 @@ CREATE TABLE IF NOT EXISTS friendships (
   status       TEXT NOT NULL DEFAULT 'pending',   -- pending veya accepted
   UNIQUE (requester_id, receiver_id)
 );
+
+-- 2. aşama: kullanıcının tamamladığı sosyal görevler
+CREATE TABLE IF NOT EXISTS social_completions (
+  id           INTEGER PRIMARY KEY,
+  user_id      INTEGER NOT NULL REFERENCES users(id),
+  type         TEXT NOT NULL,      -- weekly (sonra: awareness, extra)
+  task_key     TEXT NOT NULL,      -- socialTasks.js içindeki görevin key'i
+  period       TEXT NOT NULL,      -- weekly: o haftanın pazartesisi
+  answer       TEXT,               -- weekly: "What did you learn?" cevabı
+  completed_at TEXT NOT NULL,      -- getToday() tarihi
+  UNIQUE (user_id, type, task_key, period)
+);
 ```
+
+Sosyal görevlerin kendisi (başlık, kaynak) veritabanında değil, `server/socialTasks.js` içinde sabit listelerdir. Tabloda sadece kullanıcının neyi tamamladığı tutulur.
 
 Yüzde, toplam tik ve sıralama kaydedilmez, `completions` tablosundan hesaplanır.
 
 ## REST API
 
-Bütün cevaplar JSON'dur. Hatalar uygun HTTP koduyla `{ "error": "Türkçe mesaj" }` şeklinde döner. Kayıt ve giriş dışındaki her endpoint giriş ister.
+Bütün cevaplar JSON'dur. Hatalar uygun HTTP koduyla `{ "error": "English message" }` şeklinde döner. Kayıt ve giriş dışındaki her endpoint giriş ister.
 
 | Endpoint | İş |
 |---|---|
@@ -203,7 +224,12 @@ Bütün cevaplar JSON'dur. Hatalar uygun HTTP koduyla `{ "error": "Türkçe mesa
 | `PATCH /api/friends/:id` | İsteği kabul eder, sadece isteği alan kişi yapabilir |
 | `DELETE /api/friends/:id` | Reddeder, geri çeker veya arkadaşlıktan çıkarır |
 | `GET /api/leaderboard` | Ben ve kabul edilmiş arkadaşlarım |
-| `POST /api/demo/next-day` | Sadece demo modunda vardır, bugünü bir gün ileri alır |
+| `POST /api/demo/next-day` | Sadece demo modunda vardır, bugünü bir gün ileri alır. 2. aşamada `{ days }` alır (1-30, verilmezse 1) |
+| `GET /api/demo/status` | 2. aşama, sadece demo modunda vardır: `{ today }` |
+| `POST /api/demo/set-level` | 2. aşama, sadece demo modunda: `{ level }` ile giriş yapan kullanıcıyı o seviyeye taşır |
+| `GET /api/social` | 2. aşama: bu haftanın afet görevi ve tamamlanıp tamamlanmadığı |
+| `POST /api/social/weekly` | 2. aşama: `{ answer }` ile bu haftanın afet görevini tamamlar |
+| `GET /api/me/learnings` | 2. aşama: kullanıcının afet görevlerine yazdığı cevaplar, en yeni en üstte |
 
 Kontroller:
 - Kullanıcı adı 3-20 karakter, sadece harf, rakam ve `_` içerir. Şifre en az 8 karakter, görev adı 1-60 karakter.
@@ -283,6 +309,18 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - Kalın yazılı, siyah çerçeveli hata kutusu. `message` boşsa hiçbir şey çizmez.
 - Kullanımı: `<ErrorMessage message={error} />`.
 
+**2. aşama arayüzleri** (henüz yok, yazan kişi "hazır" yapar)
+
+- **Renk sınıfları** (Arda, `client/src/index.css`): sayfalarda renk kodu yazılmaz, Tasarım bölümündeki sınıflar kullanılır: `bg-bg`, `bg-surface`, `text-muted`, `bg-accent` gibi.
+- **`client/src/components/LevelBadge.jsx`** (Arda): `<LevelBadge level={3} />` seviyenin rozetini çizer. İsteğe bağlı `size` prop'u (piksel).
+- **`server/socialTasks.js`** (Alper, sadece veri): `export const WEEKLY_TASKS = [{ key, title, sourceName, sourceUrl }]`. `key` hiç değişmez, veritabanında bu tutulur.
+- **`getWeekStart(date)`** (Fırat, `server/dates.js`): verilen tarihin haftasının pazartesisini `"YYYY-MM-DD"` olarak döner.
+- **Bu haftanın görevi** (Fırat): `2026-01-05` pazartesisinden bu yana geçen hafta sayısı `WEEKLY_TASKS.length`'e bölünür, kalan sıradaki görevdir. Liste bitince başa döner.
+- **`GET /api/social`** (Fırat): `{ weekly: { key, title, source_name, source_url, week_start, week_end, completed, answer } }`
+- **`POST /api/social/weekly`** (Fırat): `{ answer }`. Cevap boşlukları silindikten sonra 10-500 karakter olmalı. Aynı hafta ikinci kez tamamlanamaz (`409`).
+- **`GET /api/me/learnings`** (Alper, `account.js`): `{ learnings: [{ title, answer, completed_at }] }`, en yeni en üstte. Başlık `socialTasks.js`'ten `key` ile bulunur.
+- **`client/src/components/DemoPanel.jsx`** (Fırat): `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
+
 ## Giriş ve "beni hatırla"
 
 - Şifre `bcryptjs` ile hash'lenir, düz metin olarak saklanmaz ve hiçbir cevapta dönmez.
@@ -297,16 +335,35 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 2. **Tutorial:** ilk girişte 3 kısa ekran. (1) Görevlerini seç. (2) Her gün tik at. (3) İstikrarlı ol, seviye atla. Ardından ilk iki görev seçilir.
 3. **Bugün (ana sayfa):** seviye, görev listesi, dönem ilerleme çubuğu, gereken oran, kalan gün. Dönem bittiyse sonuç mesajı, eksik görev varsa görev ekleme formu.
 4. **Arkadaşlar:** kullanıcı adıyla ekleme, gelen ve gönderilen istekler, leaderboard.
-5. **Profil:** kullanıcı adı, seviye, toplam tik, katılma tarihi, çıkış butonu.
+5. **Profil:** kullanıcı adı, seviye, toplam tik, katılma tarihi, çıkış butonu. 2. aşamada "What I learned" (Öğrendiklerim) bölümü eklenir.
+6. **About (2. aşama):** `/about`, giriş yapmadan da açılır. Riven'ın ne olduğu, amacı, nasıl kullanıldığı ve özellikleri. Giriş sayfasından ve üst menüden bağlantı verilir.
 
 Her sayfada yükleniyor, hata ve boş liste durumları görünmeli.
 
 ## Tasarım
 
-- Tek tema: siyah, beyaz ve gri tonları. Başka renk yok, koyu mod düğmesi yok.
-- Beyaz zemin, siyah yazı, siyah dolgulu ana buton, ince gri çizgiler, bol boşluk.
-- Tamamlanan görev siyah dolgulu kutu ve üstü çizili yazıyla gösterilir.
-- Hata mesajı renkle değil, kalın yazı ve siyah çerçeveyle belli edilir.
+2. aşamada tasarım değişti: Discord'dan esinlenen, hafif premium hissettiren **tek bir koyu tema**. Açık tema ve tema düğmesi yok.
+
+Renkler `client/src/index.css` içinde Tailwind'in `@theme` bloğunda tek yerde tanımlanır. Sayfalarda renk kodu (`#...`) yazılmaz, bu sınıflar kullanılır:
+
+| Ad | Renk | Nerede |
+|---|---|---|
+| `bg` | `#1e1f22` | sayfa zemini |
+| `surface` | `#2b2d31` | kartlar, menü |
+| `surface-2` | `#313338` | kart içindeki alanlar, input zemini |
+| `line` | `#3f4147` | ince çizgiler, çerçeveler |
+| `text` | `#f2f3f5` | ana yazı |
+| `muted` | `#b5bac1` | ikincil yazı |
+| `accent` | `#5865f2` | ana buton, vurgu, tamamlanan görev |
+| `accent-hover` | `#4752c4` | ana butonun üzerine gelince |
+| `danger` | `#f23f43` | hata mesajı |
+| `success` | `#23a55a` | başarı mesajı |
+
+- Kartlar hafif yuvarlatılmış köşeli (`rounded-lg`), bol boşluk.
+- Ana buton `accent` dolgulu, ikincil buton `surface-2` zeminli.
+- Tamamlanan görev `accent` dolgulu kutu ve üstü çizili `muted` yazıyla gösterilir.
+- Hata mesajı `danger` renkli çerçeve ve kalın yazıyla gösterilir.
+- Her seviyenin bir rozeti vardır (`client/public/levels/level-N.svg`). Rozetler seviye arttıkça daha gösterişli olur. Bugün, Profil ve leaderboard'da görünür.
 - Telefonda ve bilgisayarda düzgün görünmeli.
 
 ## Demo modu (sunum için)
@@ -316,9 +373,13 @@ Seviye atlamak en az 7 gün sürdüğü için sunumda zamanı ilerletmemiz gerek
 - Server `node index.js --demo` ile açılırsa demo modu çalışır. Normal modda `/api/demo/next-day` endpoint'i hiç yoktur.
 - `dates.js` içinde bir gün farkı değişkeni tutulur, `getToday()` bunu ekler. Server yeniden başlayınca sıfırlanır.
 - Demo modunda Bugün sayfasında "Sonraki güne geç" butonu görünür.
+- 2. aşamada bu buton, giriş yapılmış her sayfada sağ alt köşede duran küçük bir **demo paneline** (`DemoPanel`) taşınır. Panelde: "+1 day", "+7 days" ve "Go to level" (1-10).
+- "Go to level": kullanıcının seviyesini seçilen seviye yapar, görev sayısı eksikse "Demo task 1", "Demo task 2" gibi görevler ekler, `period_result` NULL ve `period_start` bugün olur. Sadece mevcut seviyeden yükseğe gidilebilir (görev silme olmadığı için). Geri dönmek için `npm run seed`.
+- Panelde bir işlem yapılınca sayfa yenilenir (`window.location.reload()`), böylece her sayfa yeni tarihi ve seviyeyi gösterir.
 
 `npm run seed` veritabanını sıfırlar ve şunları oluşturur:
 - `demo` kullanıcısı (şifre: `riven123`): 2. seviye, dönemin 7. ve son günü, bugüne kadar 10 tik, bugün henüz tik yok, tutorial tamamlanmış.
+- 2. aşamada seed `social_completions` tablosunu da temizler (yoksa `users` silinemez) ve `demo` için geçmiş haftalardan 1-2 "What I learned" kaydı ekler.
 - Farklı seviyelerde 3 arkadaş ve `demo` kullanıcısına gelmiş 1 bekleyen istek.
 
 Sunum akışı: `demo` ile gir, bir görevi işaretle (11/14, %75 geçildi), "Sonraki güne geç", 3. seviyeye çıkış ve yeni görev ekranı.
@@ -358,7 +419,41 @@ Herkes kendi bölümünü kendi bilgisayarında yapar.
 | Sal 22 | Birleştirme, hata düzeltme | Birleştirme, hata düzeltme | Birleştirme, hata düzeltme |
 | Çar 23 | Prova, teslim | Prova, teslim | Prova, teslim |
 
-Bağımlılıklar:
+### 2. aşama
+
+Kapsam (önce bunlar):
+1. Bütün sitenin İngilizceye çevrilmesi
+2. Koyu tema ve seviye rozetleri
+3. Demo paneli
+4. About sayfası
+5. Haftalık afet görevi ve Profil'de "What I learned"
+
+Sonra, vakit kalırsa: farkındalık günleri, ekstra sosyal görevler, profilde başarı istatistikleri, günün bütün görevleri tamamlanınca kısa bir kutlama animasyonu. Bunlar kapsama alınınca bu dosyaya ayrıntılarıyla yazılır.
+
+| Kişi | 2. aşama işleri | Dosyalar |
+|---|---|---|
+| Alper | About sayfası, `socialTasks.js` içerikleri (AFAD kaynaklı), `GET /api/me/learnings` ve Profil'de "What I learned", rozet SVG çizimleri | `pages/About.jsx`, `socialTasks.js`, `account.js`, `pages/Profile.jsx`, `public/levels/` |
+| Fırat | Demo paneli ve demo endpoint'leri, `getWeekStart`, sosyal görev API'si, Bugün sayfasında afet görevi kartı, seed güncellemesi | `components/DemoPanel.jsx`, `routes/demo.js`, `dates.js`, `routes/social.js`, `pages/Today.jsx`, `seed.js` |
+| Arda | Koyu tema renkleri, ortak bileşenlerin ve `Layout`'un yeni temaya geçmesi, `LevelBadge`, menüye About bağlantısı ve `DemoPanel` | `index.css`, `components/` (DemoPanel hariç) |
+| Herkes | Kendi dosyalarındaki bütün yazıları ve hata mesajlarını İngilizceye çevirmek | kendi dosyaları |
+
+| Gün | Alper | Fırat | Arda |
+|---|---|---|---|
+| Çar 23 | Bu dosyanın güncellenmesi, İngilizceye çeviri | İngilizceye çeviri | İngilizceye çeviri |
+| Per 24 | About, afet görevi içerikleri, rozetler, What I learned | Demo paneli, sosyal görev API'si, afet görevi kartı | Koyu tema, LevelBadge |
+| Cum 25 | Öğlene kadar bitirme, sonra test listesi | aynı | aynı |
+| Cmt 26 | Prova, teslim | Prova, teslim | Prova, teslim |
+
+Sıra önemli: önce İngilizceye çeviri birleştirilir, sonra yeni özellikler İngilizce olarak yazılır. Böylece aynı satırlar iki kez değişmez ve çakışma çıkmaz.
+
+Güvenlik kuralı: Cuma öğleden sonraya kadar bitmeyen bir özelliğin Pull Request'i birleştirilmez. Çalışan proje her zaman `main`de güvende kalır.
+
+Bağımlılıklar (2. aşama):
+- Sayfaların yeni temaya geçmesi Arda'nın renk sınıflarına bağlıdır. Arda'nınki birleşene kadar sayfalar eski renklerle kalır, sonra herkes kendi sayfasını yeni sınıflara geçirir.
+- Fırat'ın afet görevi kartı, Alper'in `socialTasks.js` dosyasına bağlıdır. Dosya iskelette en az bir görevle hazırdır, içerik sonra çoğalır.
+- Alper'in "What I learned" bölümü, Fırat'ın `social_completions`'a yazdığı kayıtlara bağlıdır. Tablo iskelette hazırdır, Alper deneme için kaydı elle ekleyebilir.
+
+Bağımlılıklar (1. aşama):
 - Tutorial'daki görev seçimi, Fırat'ın görev ekleme endpoint'ine (`POST /api/tasks`) bağlıdır.
 - Sayfalar Arda'nın ortak bileşenlerini kullanır. Bileşenler hazır olana kadar düz HTML elemanlarıyla yazılır, sonra değiştirilir.
 
@@ -373,3 +468,11 @@ Bağımlılıklar:
 - [ ] Başka kullanıcının görevi API üzerinden değiştirilemiyor.
 - [ ] Leaderboard'da sadece ben ve kabul edilmiş arkadaşlarım var.
 - [ ] Sunum akışı baştan sona sorunsuz çalışıyor.
+
+2. aşama:
+- [ ] Ekranda hiçbir Türkçe yazı veya hata mesajı kalmadı.
+- [ ] Bütün sayfalar koyu temada ve telefonda düzgün görünüyor.
+- [ ] Demo panelinden 6. seviyeye gidilip o seviyenin ekranı ve rozeti gösterilebiliyor.
+- [ ] Bu haftanın afet görevi Bugün sayfasında görünüyor, kaynağı tıklanabiliyor. Boş veya çok kısa cevapla tamamlanamıyor.
+- [ ] Tamamlanan afet görevinin cevabı Profil'deki "What I learned" bölümünde görünüyor.
+- [ ] About sayfası giriş yapmadan açılıyor.
