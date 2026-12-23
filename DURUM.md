@@ -53,19 +53,20 @@ Son güncelleme: 21 Aralık
 
 ## Arda
 
-Son güncelleme: 21 Aralık
+Son güncelleme: 23 Aralık
 
 **`main`de olanlar**
 - Ortak tasarım ve menü (`client/src/components/`): `Layout.jsx`, `Button.jsx`, `Input.jsx`, `ErrorMessage.jsx`
 - Arkadaşlık API'si (`server/routes/friends.js`): `GET /api/friends`, `POST /api/friends`, `PATCH /api/friends/:id`, `DELETE /api/friends/:id`
 - Leaderboard API'si (`server/routes/friends.js`): `GET /api/leaderboard`
 - Arkadaşlar sayfası (`client/src/pages/Friends.jsx`): sıralama tablosu, kullanıcı adıyla arkadaş ekleme, gelen/gönderilen istekler ve arkadaşlar listesi
+- 2. aşama: `friends.js`, `Layout.jsx` ve `Friends.jsx` dosyalarındaki tüm arayüz yazıları ve hata mesajları İngilizceye çevrildi
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Birleştirme, hata düzeltme ve sunum provası (22-23 Aralık)
+- 2. aşama: koyu tema renk sınıfları (`client/src/index.css`), ortak bileşenler ve `Friends.jsx` koyu tema geçişi, `LevelBadge`, menüye `About` ve `DemoPanel` eklenmesi (24 Aralık)
 
 **Beklediği**
-- Yok
+- Rozet SVG'leri (`client/public/levels/`, Alper) ve `DemoPanel.jsx` (Fırat) — renk sınıfları ve koyu temaya bunları beklemeden başlanabilir
