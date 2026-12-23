@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Level 1 badge">
+  <!-- Riven seviye 1 rozeti: Bronze -->
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0a370"/>
+      <stop offset="1" stop-color="#8a5530"/>
+    </linearGradient>
+  </defs>
+  <!-- Kalkan -->
+  <path d="M60 18 L96 30 V60 C96 84 80 98 60 108 C40 98 24 84 24 60 V30 Z" fill="url(#fill)" stroke="#5c3a20" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 26 L88 35.5 V60 C88 79 76 90 60 98.5 C44 90 32 79 32 60 V35.5 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Seviye numarası -->
+  <text x="60" y="73" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#ffffff" stroke="#5c3a20" stroke-width="1.5" paint-order="stroke">1</text>
+</svg>
