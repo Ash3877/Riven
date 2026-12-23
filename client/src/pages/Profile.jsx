@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import Layout from "../components/Layout.jsx";
+import Button from "../components/Button.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+import LevelBadge from "../components/LevelBadge.jsx";
 import { api } from "../api.js";
 
 // "2026-12-05" → "5 December 2026"
@@ -13,11 +16,11 @@ function formatDate(date) {
 }
 
 // Profildeki tek bir satır: solda başlık, sağda değer.
-function ProfileRow({ label, value }) {
+function ProfileRow({ label, children }) {
   return (
-    <div className="flex justify-between py-3">
-      <dt className="text-gray-600">{label}</dt>
-      <dd className="font-bold">{value}</dd>
+    <div className="flex items-center justify-between px-4 py-3">
+      <dt className="text-muted">{label}</dt>
+      <dd className="flex items-center gap-2 font-bold">{children}</dd>
     </div>
   );
 }
@@ -25,14 +28,18 @@ function ProfileRow({ label, value }) {
 export default function Profile() {
   const navigate = useNavigate();
 
-  // profile null iken bilgiler henüz gelmemiştir (yükleniyor).
+  // profile ve learnings null iken bilgiler henüz gelmemiştir (yükleniyor).
   const [profile, setProfile] = useState(null);
+  const [learnings, setLearnings] = useState(null);
   const [error, setError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     api("/me")
       .then((data) => setProfile(data))
+      .catch((err) => setError(err.message));
+    api("/me/learnings")
+      .then((data) => setLearnings(data.learnings))
       .catch((err) => setError(err.message));
   }, []);
 
@@ -49,28 +56,54 @@ export default function Profile() {
 
   return (
     <Layout title="Profile">
-      {error && <p className="mb-4 border-2 border-black p-3 font-bold">{error}</p>}
+      <div className="space-y-10">
+        <ErrorMessage message={error} />
 
-      {!profile && !error && <p className="text-gray-500">Loading...</p>}
+        {!profile && !error && <p className="text-muted">Loading...</p>}
 
-      {profile && (
-        <>
-          <dl className="divide-y divide-gray-200 border-y border-gray-200">
-            <ProfileRow label="Username" value={profile.username} />
-            <ProfileRow label="Level" value={profile.level} />
-            <ProfileRow label="Total check-ins" value={profile.total_ticks} />
-            <ProfileRow label="Joined" value={formatDate(profile.created_at)} />
-          </dl>
+        {profile && (
+          <section>
+            <dl className="divide-y divide-line rounded-lg border border-line bg-surface">
+              <ProfileRow label="Username">{profile.username}</ProfileRow>
+              <ProfileRow label="Level">
+                <LevelBadge level={profile.level} size={28} />
+                {profile.level}
+              </ProfileRow>
+              <ProfileRow label="Total check-ins">{profile.total_ticks}</ProfileRow>
+              <ProfileRow label="Joined">{formatDate(profile.created_at)}</ProfileRow>
+            </dl>
+          </section>
+        )}
 
-          <button
-            onClick={handleLogout}
-            disabled={loggingOut}
-            className="mt-8 w-full bg-black py-2 font-bold text-white disabled:opacity-50"
-          >
+        {learnings && (
+          <section>
+            <h2 className="mb-3 text-lg font-bold">What I learned</h2>
+            {learnings.length === 0 ? (
+              <p className="text-sm text-muted">
+                Nothing here yet. Complete a weekly preparedness task to save what you learned.
+              </p>
+            ) : (
+              <ul className="space-y-3">
+                {learnings.map((item, index) => (
+                  <li key={index} className="rounded-lg border border-line bg-surface p-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-bold">{item.title}</h3>
+                      <span className="text-sm text-muted">{formatDate(item.completed_at)}</span>
+                    </div>
+                    <p className="mt-2 whitespace-pre-line text-muted">{item.answer}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {profile && (
+          <Button onClick={handleLogout} disabled={loggingOut} className="w-full">
             {loggingOut ? "Logging out..." : "Log out"}
-          </button>
-        </>
-      )}
+          </Button>
+        )}
+      </div>
     </Layout>
   );
 }
