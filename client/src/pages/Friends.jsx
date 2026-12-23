@@ -118,7 +118,7 @@ export default function Friends() {
                           <th className="py-2 pr-3 font-medium">#</th>
                           <th className="py-2 pr-3 font-medium">User</th>
                           <th className="py-2 pr-3 text-right font-medium">Level</th>
-                          <th className="py-2 text-right font-medium">Total ticks</th>
+                          <th className="py-2 text-right font-medium">Total check-ins</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-line">
