@@ -27,12 +27,12 @@ Son güncelleme: 23 Aralık
 
 **`main`de olanlar**
 - `levels.js`: seviye tablosu (`LEVELS`) ve `updatePeriod`
-- `seed.js`: veritabanını sıfırlayan ve demo kullanıcısı + arkadaşlarını + geçmiş haftalardan örnek `social_completions` kayıtlarını oluşturan betik
+- `seed.js`: veritabanını sıfırlayan ve demo kullanıcısı + arkadaşlarını + geçmiş haftalık ve ekstra `social_completions` kayıtlarını oluşturan betik
 - `routes/tasks.js`: `GET /api/today`, `POST /api/tasks`, `PUT /api/tasks/:id`, `POST /api/tasks/:id/complete`, `DELETE /api/tasks/:id/complete`
-- `dates.js` ve `routes/demo.js`: demo modu (`advanceDay(days)`, `GET /api/demo/status`, `POST /api/demo/next-day`, `POST /api/demo/set-level`) ve `getWeekStart(date)`
-- `client/src/components/DemoPanel.jsx`: sağ alt köşede koyu temalı demo paneli (`+1 day`, `+7 days`, `Go to level`)
-- `routes/social.js`: haftalık afet görevi API'si (`GET /api/social`, `POST /api/social/weekly`)
-- `client/src/pages/Today.jsx`: koyu temalı Bugün sayfası (`LevelBadge`, dönem ilerlemesi, görev ekleme/düzenleme, tik atma/kaldırma, dönem sonucu mesajı, haftalık afet görevi kartı)
+- `dates.js` ve `routes/demo.js`: demo modu (`advanceDay(days)`, `GET /api/demo/status`, `POST /api/demo/next-day`, `POST /api/demo/set-level`, `POST /api/demo/next-awareness-day`) ve `getWeekStart(date)`
+- `client/src/components/DemoPanel.jsx`: sağ alt köşede koyu temalı demo paneli (`+1 day`, `+7 days`, `Next awareness day`, `Go to level`)
+- `routes/social.js`: haftalık afet görevi, farkındalık günleri ve günlük 2 ekstra görev API'si (`GET /api/social`, `POST /api/social/weekly`, `POST /api/social/extra/:key`)
+- `client/src/pages/Today.jsx`: koyu temalı Bugün sayfası (`LevelBadge`, dönem ilerlemesi, görev ekleme/düzenleme, tik atma/kaldırma, dönem sonucu mesajı, farkındalık günü kartı, haftalık afet görevi kartı, Extra tasks bölümü ve `Celebration` tetiklemesi)
 - 2. aşama: `routes/tasks.js`, `seed.js`, `routes/demo.js`, `routes/social.js`, `DemoPanel.jsx` ve `Today.jsx` tamamen İngilizce
 
 **Üzerinde çalışılan**
@@ -42,7 +42,7 @@ Son güncelleme: 23 Aralık
 - Test listesi, hata düzeltme ve sunum provası (25-26 Aralık)
 
 **Beklediği**
-- Arda'nın `DemoPanel.jsx` bileşenini `Layout.jsx`'e eklemesi
+- Yok
 
 ## Arda
 
