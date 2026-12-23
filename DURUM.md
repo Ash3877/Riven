@@ -61,12 +61,15 @@ Son güncelleme: 23 Aralık
 - Leaderboard API'si (`server/routes/friends.js`): `GET /api/leaderboard`
 - Arkadaşlar sayfası (`client/src/pages/Friends.jsx`): sıralama tablosu, kullanıcı adıyla arkadaş ekleme, gelen/gönderilen istekler ve arkadaşlar listesi
 - 2. aşama: `friends.js`, `Layout.jsx` ve `Friends.jsx` dosyalarındaki tüm arayüz yazıları ve hata mesajları İngilizceye çevrildi
+- 2. aşama: koyu tema renk sınıfları (`client/src/index.css`), ortak bileşenlerin (`Layout`, `Button`, `Input`, `ErrorMessage`) ve `Friends.jsx`'in koyu temaya geçmesi, üst menüye `About` bağlantısı ve `LevelBadge.jsx` (leaderboard ve arkadaş listelerinde rozetler)
 
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- 2. aşama: koyu tema renk sınıfları (`client/src/index.css`), ortak bileşenler ve `Friends.jsx` koyu tema geçişi, `LevelBadge`, menüye `About` ve `DemoPanel` eklenmesi (24 Aralık)
+- Fırat'ın `DemoPanel.jsx` bileşeni `main`'e gelince `Layout.jsx`'e eklemek
+- Test listesi, hata düzeltme ve sunum provası (25-26 Aralık)
 
 **Beklediği**
-- Rozet SVG'leri (`client/public/levels/`, Alper) ve `DemoPanel.jsx` (Fırat) — renk sınıfları ve koyu temaya bunları beklemeden başlanabilir
+- `client/src/components/DemoPanel.jsx` (Fırat): `Layout.jsx`'e eklemek için
+- `client/public/levels/` rozet SVG'leri (Alper): rozetleri görsel olarak kontrol etmek için
