@@ -8,25 +8,15 @@ Son güncelleme: 23 Aralık
 
 **`main`de olanlar**
 - Repo, `AGENTS.md`, `README.md`, `.gitignore`
-- Server iskeleti: `index.js`, `db.js`, `schema.sql`, `auth.js` (`requireLogin`), `dates.js` (`getToday`, `addDays`)
-- Route dosyaları `index.js`'e bağlı, bilinmeyen `/api` adresleri JSON 404 dönüyor
-- Client iskeleti: Vite, React Router, Tailwind, `api.js`, sayfa yolları
-- Sunum için tek adres: Express `client/dist` klasörünü sunuyor, README hazır
-- Kayıt, giriş, çıkış, beni hatırla: `POST /api/register`, `/api/login`, `/api/logout`, `GET /api/me`
-- Giriş ve Kayıt sayfaları
-- Giriş yapmamış kullanıcı `/login`'e yönlendiriliyor (`RequireLogin.jsx`)
-- Profil: `PATCH /api/me` ve Profil sayfası
-- Tutorial: 3 bilgi ekranı ve ilk iki görevin seçilmesi
-
-- 2. aşama planı `AGENTS.md`'de: İngilizce site, koyu tema, demo paneli, About, haftalık afet görevi
-- 2. aşama iskeleti: `social_completions` tablosu, `socialTasks.js` (1 görevle), boş `routes/social.js` (`index.js`'e bağlı)
+- Server ve client iskeleti, `requireLogin`, `dates.js`, `api.js`, sunum modu
+- Kayıt, giriş, çıkış, beni hatırla, Profil, Tutorial
+- 2. aşama: plan, `social_completions` tablosu, 21 haftalık afet görevi (`socialTasks.js`), İngilizce çeviri ve terim sözlüğü, 10 seviye rozeti (`public/levels/`), About sayfası, `GET /api/me/learnings` ve Profil'de "What I learned", sayfalarımın koyu teması
 
 **Üzerinde çalışılan**
-- Yok
+- 2. aşama, ikinci kısım: `AGENTS.md`'de ayrıntılar, `socialTasks.js`'e `AWARENESS_DAYS` (6) ve `EXTRA_TASKS` (10)
 
 **Sırada**
-- Kendi dosyalarımı İngilizceye çevirmek
-- About sayfası, afet görevi içerikleri, rozet SVG'leri, "What I learned"
+- `GET /api/me/stats`, Profil'de Stats ve Achievements (24 Aralık)
 
 **Beklediği**
 - Yok

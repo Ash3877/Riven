@@ -231,6 +231,9 @@ Bütün cevaplar JSON'dur. Hatalar uygun HTTP koduyla `{ "error": "English messa
 | `GET /api/social` | 2. aşama: bu haftanın afet görevi ve tamamlanıp tamamlanmadığı |
 | `POST /api/social/weekly` | 2. aşama: `{ answer }` ile bu haftanın afet görevini tamamlar |
 | `GET /api/me/learnings` | 2. aşama: kullanıcının afet görevlerine yazdığı cevaplar, en yeni en üstte |
+| `GET /api/me/stats` | 2. aşama (ikinci kısım): istatistikler ve başarılar |
+| `POST /api/social/extra/:key` | 2. aşama (ikinci kısım): bugünün ekstra görevlerinden birini tamamlar |
+| `POST /api/demo/next-awareness-day` | 2. aşama (ikinci kısım), sadece demo modunda: bugünü bir sonraki farkındalık gününe ileri alır |
 
 Kontroller:
 - Kullanıcı adı 3-20 karakter, sadece harf, rakam ve `_` içerir. Şifre en az 8 karakter, görev adı 1-60 karakter.
@@ -322,6 +325,23 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - **`GET /api/me/learnings`** (Alper, `account.js`, hazır): `{ learnings: [{ title, answer, completed_at }] }`, en yeni en üstte. Başlık `socialTasks.js`'ten `key` ile bulunur.
 - **`client/src/components/DemoPanel.jsx`** (Fırat, hazır): `<DemoPanel />` prop almaz; `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (eklendi).
 
+**2. aşama, ikinci kısım arayüzleri** (henüz yok, yazan kişi "hazır" yapar)
+
+- **`server/socialTasks.js`, yeni listeler** (Alper, sadece veri, hazır: 6 farkındalık günü, 10 ekstra görev):
+  - `export const AWARENESS_DAYS = [{ key, month, day, title, description, sourceName, sourceUrl }]`: her yıl aynı tarihte olan farkındalık günleri. `month` 1-12, `day` 1-31 sayıdır.
+  - `export const EXTRA_TASKS = [{ key, title, description, sourceName, sourceUrl }]`: isteğe bağlı küçük sosyal sorumluluk görevleri.
+- **Bugünün ekstra görevleri** (Fırat): her gün listeden sırayla 2 görev seçilir. `n` = `2026-01-05`'ten bugüne geçen gün sayısı; görevler `EXTRA_TASKS[(2 * n) % length]` ve `EXTRA_TASKS[(2 * n + 1) % length]`. Herkes aynı gün aynı görevleri görür.
+- **`GET /api/social`, yeni alanlar** (Fırat): mevcut `weekly`'ye ek olarak
+  - `awareness`: bugün bir farkındalık günüyse `{ key, title, description, source_name, source_url }`, değilse `null`. Sadece bilgi kartıdır, tamamlanmaz.
+  - `extras`: `[{ key, title, description, source_name, source_url, completed }]` (bugünün 2 görevi).
+- **`POST /api/social/extra/:key`** (Fırat): `:key` bugünün ekstra görevlerinden biri değilse `400`, bugün zaten tamamlandıysa `409`. Kayıt `social_completions`'a `type = 'extra'`, `period = bugün`, `answer = NULL` ile yazılır. Cevap (`201`): `{ key, completed_at }`. Geri alma yoktur.
+- **`POST /api/demo/next-awareness-day`** (Fırat, `routes/demo.js`): `AWARENESS_DAYS` içinden bugünden **sonraki** en yakın tarihi bulur, gün farkı kadar `advanceDay(fark)` çağırır. Cevap: `{ today }`. (`next-day`'deki 1-30 sınırı burada yoktur.)
+- **`GET /api/me/stats`** (Alper, `account.js`): `{ total_ticks, current_streak, longest_streak, weekly_done, extra_done, achievements: [{ key, title, description, unlocked }] }`
+  - Seri (streak): en az bir check-in yapılan gün sayılır. `current_streak` bugünden (bugün henüz check-in yoksa dünden) geriye kesintisiz gün sayısıdır.
+  - Başarılar kaydedilmez, her istekte bu sayılardan ve `level`'dan hesaplanır.
+- **`client/src/components/Celebration.jsx`** (Arda): `<Celebration show={celebrate} onDone={() => setCelebrate(false)} />`. `show` true olunca yaklaşık 2 saniyelik bir kutlama efekti çizer (sadece CSS animasyonu, paket yok), bitince `onDone`'u çağırır. Animasyonun `@keyframes`'i `index.css`'te durur.
+- **Kutlamanın tetiklenmesi** (Fırat, `Today.jsx`): bir check-in'den sonra bugünün **bütün** görevleri tamamlanmışsa `setCelebrate(true)`. Sayfa ilk açıldığında zaten hepsi tamamsa kutlama çıkmaz.
+
 ## Giriş ve "beni hatırla"
 
 - Şifre `bcryptjs` ile hash'lenir, düz metin olarak saklanmaz ve hiçbir cevapta dönmez.
@@ -334,9 +354,9 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 
 1. **Giriş / Kayıt:** sade bir form. Riven'ın ne olduğunu anlatan tek cümle.
 2. **Tutorial:** ilk girişte 3 kısa ekran. (1) Görevlerini seç. (2) Her gün tik at. (3) İstikrarlı ol, seviye atla. Ardından ilk iki görev seçilir.
-3. **Bugün (ana sayfa):** seviye, görev listesi, dönem ilerleme çubuğu, gereken oran, kalan gün. Dönem bittiyse sonuç mesajı, eksik görev varsa görev ekleme formu.
+3. **Bugün (ana sayfa):** seviye, görev listesi, dönem ilerleme çubuğu, gereken oran, kalan gün. Dönem bittiyse sonuç mesajı, eksik görev varsa görev ekleme formu. 2. aşamada: haftalık afet görevi kartı; ikinci kısımda farkındalık günü kartı (sadece o gün, en üstte), "Extra tasks" bölümü (2 görev, "Done" butonu) ve bütün görevler tamamlanınca kutlama.
 4. **Arkadaşlar:** kullanıcı adıyla ekleme, gelen ve gönderilen istekler, leaderboard.
-5. **Profil:** kullanıcı adı, seviye, toplam tik, katılma tarihi, çıkış butonu. 2. aşamada "What I learned" (Öğrendiklerim) bölümü eklenir.
+5. **Profil:** kullanıcı adı, seviye, toplam tik, katılma tarihi, çıkış butonu. 2. aşamada "What I learned" (Öğrendiklerim) bölümü eklenir; ikinci kısımda "Stats" (sayılar) ve "Achievements" (kilitli / açık başarılar) bölümleri.
 6. **About (2. aşama):** `/about`, giriş yapmadan da açılır. Riven'ın ne olduğu, amacı, nasıl kullanıldığı ve özellikleri. Giriş sayfasından ve üst menüden bağlantı verilir.
 
 Her sayfada yükleniyor, hata ve boş liste durumları görünmeli.
@@ -377,10 +397,11 @@ Seviye atlamak en az 7 gün sürdüğü için sunumda zamanı ilerletmemiz gerek
 - 2. aşamada bu buton, giriş yapılmış her sayfada sağ alt köşede duran küçük bir **demo paneline** (`DemoPanel`) taşınır. Panelde: "+1 day", "+7 days" ve "Go to level" (1-10).
 - "Go to level": kullanıcının seviyesini seçilen seviye yapar, görev sayısı eksikse "Demo task 1", "Demo task 2" gibi görevler ekler, `period_result` NULL ve `period_start` bugün olur. Sadece mevcut seviyeden yükseğe gidilebilir (görev silme olmadığı için). Geri dönmek için `npm run seed`.
 - Panelde bir işlem yapılınca sayfa yenilenir (`window.location.reload()`), böylece her sayfa yeni tarihi ve seviyeyi gösterir.
+- İkinci kısımda panele "Next awareness day" düğmesi eklenir: farkındalık günü kartını sunumda göstermek için.
 
 `npm run seed` veritabanını sıfırlar ve şunları oluşturur:
 - `demo` kullanıcısı (şifre: `riven123`): 2. seviye, dönemin 7. ve son günü, bugüne kadar 10 tik, bugün henüz tik yok, tutorial tamamlanmış.
-- 2. aşamada seed `social_completions` tablosunu da temizler (yoksa `users` silinemez) ve `demo` için geçmiş haftalardan 1-2 "What I learned" kaydı ekler.
+- 2. aşamada seed `social_completions` tablosunu da temizler (yoksa `users` silinemez) ve `demo` için geçmiş haftalardan 1-2 "What I learned" kaydı ekler. İkinci kısımda geçmiş günlerden birkaç ekstra görev kaydı da ekler, böylece Profil'deki istatistikler boş görünmez.
 - Farklı seviyelerde 3 arkadaş ve `demo` kullanıcısına gelmiş 1 bekleyen istek.
 
 Sunum akışı: `demo` ile gir, bir görevi işaretle (11/14, %75 geçildi), "Sonraki güne geç", 3. seviyeye çıkış ve yeni görev ekranı.
@@ -429,7 +450,7 @@ Kapsam (önce bunlar):
 4. About sayfası
 5. Haftalık afet görevi ve Profil'de "What I learned"
 
-Sonra, vakit kalırsa: farkındalık günleri, ekstra sosyal görevler, profilde başarı istatistikleri, günün bütün görevleri tamamlanınca kısa bir kutlama animasyonu. Bunlar kapsama alınınca bu dosyaya ayrıntılarıyla yazılır.
+Bu beşi bitti ve `main`de. İkinci kısım aşağıda.
 
 | Kişi | 2. aşama işleri | Dosyalar |
 |---|---|---|
@@ -448,6 +469,18 @@ Sonra, vakit kalırsa: farkındalık günleri, ekstra sosyal görevler, profilde
 Sıra önemli: önce İngilizceye çeviri birleştirilir, sonra yeni özellikler İngilizce olarak yazılır. Böylece aynı satırlar iki kez değişmez ve çakışma çıkmaz.
 
 Güvenlik kuralı: Cuma öğleden sonraya kadar bitmeyen bir özelliğin Pull Request'i birleştirilmez. Çalışan proje her zaman `main`de güvende kalır.
+
+### 2. aşama, ikinci kısım (24 Aralık)
+
+Hiçbiri seviye sistemine dokunmaz. Ayrıntılar "2. aşama, ikinci kısım arayüzleri" bölümünde.
+
+| Kişi | İşler | Dosyalar |
+|---|---|---|
+| Alper | `AWARENESS_DAYS` ve `EXTRA_TASKS` içerikleri (resmi kaynaklı), `GET /api/me/stats`, Profil'de Stats ve Achievements | `socialTasks.js`, `account.js`, `pages/Profile.jsx` |
+| Fırat | `GET /api/social`'a `awareness` ve `extras`, `POST /api/social/extra/:key`, `POST /api/demo/next-awareness-day` ve paneldeki düğme, Bugün sayfasında farkındalık kartı, Extra tasks bölümü ve kutlamanın tetiklenmesi, seed | `routes/social.js`, `routes/demo.js`, `components/DemoPanel.jsx`, `pages/Today.jsx`, `seed.js` |
+| Arda | `Celebration.jsx` ve animasyonu, `Layout`'ta `<main>`'e `pb-40` (demo paneli telefonda içeriği kapatmasın) | `components/Celebration.jsx`, `index.css`, `components/Layout.jsx` |
+
+Sıra: Alper önce `socialTasks.js`'e iki listeyi en az birer örnekle ekler ve birleştirir, Fırat bunu bekler (içerik sonra çoğalır). Arda'nın `Celebration` bileşeni birleşince Fırat onu `Today.jsx`'e bağlar. Birbirini beklemeden başlanabilir: Fırat önce demo endpoint'ini ve seçme mantığını yazabilir.
 
 Bağımlılıklar (2. aşama):
 - Sayfaların yeni temaya geçmesi Arda'nın renk sınıflarına bağlıdır. Arda'nınki birleşene kadar sayfalar eski renklerle kalır, sonra herkes kendi sayfasını yeni sınıflara geçirir.
@@ -477,3 +510,10 @@ Bağımlılıklar (1. aşama):
 - [ ] Bu haftanın afet görevi Bugün sayfasında görünüyor, kaynağı tıklanabiliyor. Boş veya çok kısa cevapla tamamlanamıyor.
 - [ ] Tamamlanan afet görevinin cevabı Profil'deki "What I learned" bölümünde görünüyor.
 - [ ] About sayfası giriş yapmadan açılıyor.
+
+2. aşama, ikinci kısım:
+- [ ] Profil'de istatistikler doğru: toplam check-in, şu anki ve en uzun seri, tamamlanan afet ve ekstra görev sayısı.
+- [ ] Başarılar kilitli / açık olarak görünüyor ve koşulu sağlanınca açılıyor.
+- [ ] Bugün sayfasında her gün 2 ekstra görev var, "Done" ile tamamlanıyor, yenileyince tamamlanmış kalıyor.
+- [ ] Demo panelindeki "Next awareness day" ile farkındalık günü kartı gösterilebiliyor; başka günlerde kart görünmüyor.
+- [ ] Günün son görevi işaretlenince kutlama animasyonu çıkıyor ve kendiliğinden kayboluyor.
