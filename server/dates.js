@@ -23,8 +23,8 @@ export function getToday() {
   return addDays(realToday, dayOffset);
 }
 
-// Demo modunda bugünü 1 gün ileri alır ve yeni tarihi döner.
-export function advanceDay() {
-  dayOffset += 1;
+// Demo modunda bugünü verilen gün sayısı kadar (varsayılan 1) ileri alır ve yeni tarihi döner.
+export function advanceDay(days = 1) {
+  dayOffset += days;
   return getToday();
 }

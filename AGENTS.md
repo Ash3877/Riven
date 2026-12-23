@@ -269,7 +269,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 **`server/dates.js`** (hazır)
 - `getToday()`: bugün, İstanbul saatine göre, `"YYYY-MM-DD"` (demo modunda ilerletilen gün farkını ekler).
 - `addDays(date, days)`: `"YYYY-MM-DD"` alır, `"YYYY-MM-DD"` döner. `days` negatif olabilir.
-- `advanceDay()`: demo modunda bugünü 1 gün ileri alır ve yeni tarihi döner.
+- `advanceDay(days = 1)`: demo modunda bugünü verilen gün sayısı kadar ileri alır ve yeni tarihi döner.
 
 **`server/levels.js`** (hazır)
 - `LEVELS`: 1–10 arası seviye tablosu. Her seviye `{ taskCount, days, requiredRate }` taşır (10. seviyede `days` ve `requiredRate` `null`). Kullanımı: `LEVELS[user.level].taskCount`
