@@ -30,27 +30,27 @@ export default function Register() {
     <main className="mx-auto max-w-sm px-6 py-16">
       <h1 className="text-3xl font-bold">Riven</h1>
       <p className="mt-2 text-gray-600">
-        Günlük görevlerini koy, her gün tik at, istikrarlı ol ve seviye atla.
+        Set your daily tasks, check them off every day, stay consistent and level up.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-4">
-        <h2 className="text-xl font-bold">Kayıt ol</h2>
+        <h2 className="text-xl font-bold">Sign up</h2>
 
         {error && <p className="border-2 border-black p-3 font-bold">{error}</p>}
 
         <label className="flex flex-col gap-1">
-          Kullanıcı adı
+          Username
           <input
             value={username}
             onChange={(event) => setUsername(event.target.value)}
             autoComplete="username"
             className="border border-gray-300 px-3 py-2"
           />
-          <span className="text-sm text-gray-500">3-20 karakter: harf, rakam ve _</span>
+          <span className="text-sm text-gray-500">3-20 characters: letters, digits and _</span>
         </label>
 
         <label className="flex flex-col gap-1">
-          Şifre
+          Password
           <input
             type="password"
             value={password}
@@ -58,7 +58,7 @@ export default function Register() {
             autoComplete="new-password"
             className="border border-gray-300 px-3 py-2"
           />
-          <span className="text-sm text-gray-500">En az 8 karakter</span>
+          <span className="text-sm text-gray-500">At least 8 characters</span>
         </label>
 
         <button
@@ -66,14 +66,14 @@ export default function Register() {
           disabled={loading}
           className="bg-black py-2 font-bold text-white disabled:opacity-50"
         >
-          {loading ? "Kayıt olunuyor..." : "Kayıt ol"}
+          {loading ? "Signing up..." : "Sign up"}
         </button>
       </form>
 
       <p className="mt-6 text-sm">
-        Zaten hesabın var mı?{" "}
+        Already have an account?{" "}
         <Link to="/login" className="font-bold underline">
-          Giriş yap
+          Log in
         </Link>
       </p>
     </main>

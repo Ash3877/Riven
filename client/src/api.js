@@ -13,7 +13,7 @@ export async function api(path, options = {}) {
     });
   } catch {
     // fetch sadece sunucuya hiç ulaşılamazsa hata verir (server kapalıysa gibi).
-    throw new Error("Sunucuya ulaşılamadı");
+    throw new Error("Could not reach the server");
   }
 
   // Sunucumuz her zaman JSON döner. Yine de JSON gelmezse boş nesneyle devam ediyoruz.
@@ -26,7 +26,7 @@ export async function api(path, options = {}) {
 
   // 200-299 dışındaki kodlar (400, 401, 404...) hata demektir.
   if (!response.ok) {
-    throw new Error(data.error || "Bir hata oluştu");
+    throw new Error(data.error || "Something went wrong");
   }
   return data;
 }

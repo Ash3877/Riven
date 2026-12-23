@@ -8,16 +8,16 @@ import ErrorMessage from "../components/ErrorMessage.jsx";
 // Tutorial'ın 3 bilgi ekranı. Sırayla gösterilir, en sonda görev seçme formu gelir.
 const STEPS = [
   {
-    title: "Görevlerini seç",
-    text: "Her gün yapmak istediğin küçük işleri belirle. Örneğin \"1 saat ders çalış\" veya \"30 dk hareket et\". 1. seviyede 2 görevle başlarsın.",
+    title: "Choose your tasks",
+    text: "Pick small things you want to do every day, like \"Study for 1 hour\" or \"Move for 30 minutes\". At level 1 you start with 2 tasks.",
   },
   {
-    title: "Her gün tik at",
-    text: "Bir görevi o gün yaptıysan tik at. Tik sadece bugün için atılır, geçmiş günler sonradan değiştirilemez.",
+    title: "Check in every day",
+    text: "If you did a task today, check it off. You can only check in for today; past days cannot be changed later.",
   },
   {
-    title: "İstikrarlı ol, seviye atla",
-    text: "Her seviyenin bir dönemi var. Dönem sonunda yeterli tik attıysan seviye atlarsın. Seviye arttıkça görev sayısı ve gereken istikrar da artar.",
+    title: "Stay consistent, level up",
+    text: "Every level has a period. If you have enough check-ins at the end of the period, you level up. Higher levels need more tasks and more consistency.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function Tutorial() {
     // İki görev arka arkaya gönderilir. Biri boşsa ilki kaydedilip ikincisi hata
     // vermesin diye, göndermeden önce ikisini de kontrol ediyoruz.
     if (firstTask.trim() === "" || secondTask.trim() === "") {
-      setError("İki görevin de adını yazmalısın");
+      setError("Please name both tasks");
       return;
     }
 
@@ -69,11 +69,11 @@ export default function Tutorial() {
         <div className="mt-10 flex gap-3">
           {step > 0 && (
             <Button variant="secondary" onClick={() => setStep(step - 1)}>
-              Geri
+              Back
             </Button>
           )}
           <Button className="flex-1" onClick={() => setStep(step + 1)}>
-            İleri
+            Next
           </Button>
         </div>
       </main>
@@ -83,35 +83,35 @@ export default function Tutorial() {
   // Görev seçme formu
   return (
     <main className="mx-auto max-w-sm px-6 py-16">
-      <h1 className="text-3xl font-bold">İlk iki görevin</h1>
+      <h1 className="text-3xl font-bold">Your first two tasks</h1>
       <p className="mt-2 text-gray-600">
-        Her gün yapacağın iki görevi yaz. İkisini de kaydedince ilk dönemin bugün başlar.
+        Write two tasks you will do every day. Once both are saved, your first period starts today.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-4">
         <ErrorMessage message={error} />
 
         <Input
-          label="1. görev"
+          label="Task 1"
           value={firstTask}
           onChange={(event) => setFirstTask(event.target.value)}
-          placeholder="Örn: 1 saat ders çalış"
+          placeholder="e.g. Study for 1 hour"
           maxLength={60}
         />
         <Input
-          label="2. görev"
+          label="Task 2"
           value={secondTask}
           onChange={(event) => setSecondTask(event.target.value)}
-          placeholder="Örn: 30 dk hareket et"
+          placeholder="e.g. Move for 30 minutes"
           maxLength={60}
         />
 
         <div className="flex gap-3">
           <Button variant="secondary" onClick={() => setStep(STEPS.length - 1)}>
-            Geri
+            Back
           </Button>
           <Button type="submit" disabled={loading} className="flex-1">
-            {loading ? "Kaydediliyor..." : "Başla"}
+            {loading ? "Saving..." : "Start"}
           </Button>
         </div>
       </form>

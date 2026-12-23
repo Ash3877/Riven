@@ -7,7 +7,7 @@ export function requireLogin(req, res, next) {
   // Girişte token "token" adlı cookie'ye yazılır.
   const token = req.cookies.token;
   if (!token) {
-    return res.status(401).json({ error: "Bu sayfa için giriş yapmalısın" });
+    return res.status(401).json({ error: "You need to log in" });
   }
 
   // expires_at ISO biçiminde (toISOString) saklanır, bu yüzden metin olarak karşılaştırılabilir.
@@ -17,7 +17,7 @@ export function requireLogin(req, res, next) {
     .prepare("SELECT user_id FROM sessions WHERE token = ? AND expires_at > ?")
     .get(token, now);
   if (!session) {
-    return res.status(401).json({ error: "Oturumun sona erdi, tekrar giriş yap" });
+    return res.status(401).json({ error: "Your session has expired, please log in again" });
   }
 
   // password_hash bilerek seçilmiyor, hiçbir cevaba karışmasın.

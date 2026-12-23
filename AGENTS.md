@@ -62,6 +62,7 @@ Kod kuralları:
 - Değişken ve fonksiyon adları İngilizce.
 - Ekrandaki bütün yazılar ve sunucunun hata mesajları İngilizce.
 - Kod yorumları Türkçe, çünkü kodu bizim anlatabilmemiz gerekiyor.
+- Ekrandaki terimler her sayfada aynı çevrilir: Bugün → Today, Arkadaşlar → Friends, Profil → Profile, görev → task, tik → check-in (tik atmak → check in), seviye → level, dönem → period, seviye atlamak → level up, istek → request, kullanıcı adı → username, şifre → password, giriş yap → Log in, kayıt ol → Sign up, çıkış yap → Log out, yükleniyor → Loading...
 - Yorumlar kısa olsun ve kodun neden öyle olduğunu anlatsın.
 
 ## Klasör yapısı
