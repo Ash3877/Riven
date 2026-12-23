@@ -16,7 +16,7 @@ export default function RequireLogin({ children }) {
   }, []);
 
   if (status === "loading") {
-    return <p className="p-6 text-gray-500">Yükleniyor...</p>;
+    return <p className="p-6 text-gray-500">Loading...</p>;
   }
   if (status === "out") {
     // replace: geri tuşuna basınca korumalı sayfaya dönüp tekrar buraya düşmesin.

@@ -38,7 +38,7 @@ if (isDemo) {
 
 // Yukarıdaki route'ların hiçbirine uymayan /api istekleri. HTML yerine JSON hata dönsün.
 app.use("/api", (req, res) => {
-  res.status(404).json({ error: "Böyle bir adres yok" });
+  res.status(404).json({ error: "Not found" });
 });
 
 // Sunum için: build edilmiş React dosyaları (client/dist) de buradan sunulur.
@@ -53,8 +53,8 @@ app.get("/{*path}", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server çalışıyor: http://localhost:${PORT}`);
+  console.log(`Server running: http://localhost:${PORT}`);
   if (isDemo) {
-    console.log("Demo modu açık");
+    console.log("Demo mode is on");
   }
 });

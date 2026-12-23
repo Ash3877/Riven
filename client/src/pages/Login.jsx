@@ -32,16 +32,16 @@ export default function Login() {
     <main className="mx-auto max-w-sm px-6 py-16">
       <h1 className="text-3xl font-bold">Riven</h1>
       <p className="mt-2 text-gray-600">
-        Günlük görevlerini koy, her gün tik at, istikrarlı ol ve seviye atla.
+        Set your daily tasks, check them off every day, stay consistent and level up.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-4">
-        <h2 className="text-xl font-bold">Giriş yap</h2>
+        <h2 className="text-xl font-bold">Log in</h2>
 
         {error && <p className="border-2 border-black p-3 font-bold">{error}</p>}
 
         <label className="flex flex-col gap-1">
-          Kullanıcı adı
+          Username
           <input
             value={username}
             onChange={(event) => setUsername(event.target.value)}
@@ -51,7 +51,7 @@ export default function Login() {
         </label>
 
         <label className="flex flex-col gap-1">
-          Şifre
+          Password
           <input
             type="password"
             value={password}
@@ -66,14 +66,14 @@ export default function Login() {
           disabled={loading}
           className="bg-black py-2 font-bold text-white disabled:opacity-50"
         >
-          {loading ? "Giriş yapılıyor..." : "Giriş yap"}
+          {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
 
       <p className="mt-6 text-sm">
-        Hesabın yok mu?{" "}
+        Don't have an account?{" "}
         <Link to="/register" className="font-bold underline">
-          Kayıt ol
+          Sign up
         </Link>
       </p>
     </main>

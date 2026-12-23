@@ -40,15 +40,15 @@ router.post("/api/register", (req, res) => {
   if (typeof username !== "string" || !USERNAME_PATTERN.test(username)) {
     return res
       .status(400)
-      .json({ error: "Kullanıcı adı 3-20 karakter olmalı, sadece harf, rakam ve _ içerebilir" });
+      .json({ error: "Username must be 3-20 characters and contain only letters, digits and _" });
   }
   if (typeof password !== "string" || password.length < 8) {
-    return res.status(400).json({ error: "Şifre en az 8 karakter olmalı" });
+    return res.status(400).json({ error: "Password must be at least 8 characters" });
   }
 
   const existing = db.prepare("SELECT id FROM users WHERE username = ?").get(username);
   if (existing) {
-    return res.status(409).json({ error: "Bu kullanıcı adı alınmış" });
+    return res.status(409).json({ error: "This username is already taken" });
   }
 
   // Şifrenin kendisi değil, hash'i saklanır. 10: hash'in kaç tur hesaplanacağı (yavaşlık = güvenlik).
@@ -66,7 +66,7 @@ router.post("/api/login", (req, res) => {
   const { username, password } = req.body ?? {};
 
   if (typeof username !== "string" || typeof password !== "string") {
-    return res.status(400).json({ error: "Kullanıcı adı ve şifre gerekli" });
+    return res.status(400).json({ error: "Username and password are required" });
   }
 
   const user = db
@@ -76,7 +76,7 @@ router.post("/api/login", (req, res) => {
   // Kullanıcı yoksa da şifre yanlışsa da aynı mesaj: hangisinin yanlış olduğunu söylemiyoruz,
   // yoksa biri hangi kullanıcı adlarının var olduğunu deneyerek öğrenebilirdi.
   if (!user || !bcrypt.compareSync(password, user.password_hash)) {
-    return res.status(401).json({ error: "Kullanıcı adı veya şifre yanlış" });
+    return res.status(401).json({ error: "Wrong username or password" });
   }
 
   startSession(res, user.id);
@@ -121,7 +121,7 @@ router.patch("/api/me", requireLogin, (req, res) => {
   } else if (body.period_result === null) {
     db.prepare("UPDATE users SET period_result = NULL WHERE id = ?").run(req.user.id);
   } else {
-    return res.status(400).json({ error: "Geçersiz istek" });
+    return res.status(400).json({ error: "Invalid request" });
   }
 
   res.json({ ok: true });
