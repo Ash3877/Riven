@@ -4,7 +4,7 @@ Herkes sadece kendi bölümünü günceller. Güncelleme Pull Request açmadan �
 
 ## Alper
 
-Son güncelleme: 21 Aralık
+Son güncelleme: 23 Aralık
 
 **`main`de olanlar**
 - Repo, `AGENTS.md`, `README.md`, `.gitignore`
@@ -18,11 +18,15 @@ Son güncelleme: 21 Aralık
 - Profil: `PATCH /api/me` ve Profil sayfası
 - Tutorial: 3 bilgi ekranı ve ilk iki görevin seçilmesi
 
+- 2. aşama planı `AGENTS.md`'de: İngilizce site, koyu tema, demo paneli, About, haftalık afet görevi
+- 2. aşama iskeleti: `social_completions` tablosu, `socialTasks.js` (1 görevle), boş `routes/social.js` (`index.js`'e bağlı)
+
 **Üzerinde çalışılan**
 - Yok
 
 **Sırada**
-- Birleştirme ve hata düzeltme (22 Aralık)
+- Kendi dosyalarımı İngilizceye çevirmek
+- About sayfası, afet görevi içerikleri, rozet SVG'leri, "What I learned"
 
 **Beklediği**
 - Yok

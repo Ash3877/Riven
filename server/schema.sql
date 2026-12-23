@@ -38,3 +38,16 @@ CREATE TABLE IF NOT EXISTS friendships (
   status       TEXT NOT NULL DEFAULT 'pending',   -- pending veya accepted
   UNIQUE (requester_id, receiver_id)
 );
+
+-- 2. aşama: kullanıcının tamamladığı sosyal görevler.
+-- Görevlerin kendisi (başlık, kaynak) socialTasks.js'te durur, burada sadece kim neyi tamamladı tutulur.
+CREATE TABLE IF NOT EXISTS social_completions (
+  id           INTEGER PRIMARY KEY,
+  user_id      INTEGER NOT NULL REFERENCES users(id),
+  type         TEXT NOT NULL,      -- weekly (sonra: awareness, extra)
+  task_key     TEXT NOT NULL,      -- socialTasks.js içindeki görevin key'i
+  period       TEXT NOT NULL,      -- weekly: o haftanın pazartesisi
+  answer       TEXT,               -- weekly: "What did you learn?" cevabı
+  completed_at TEXT NOT NULL,      -- getToday() tarihi
+  UNIQUE (user_id, type, task_key, period)
+);

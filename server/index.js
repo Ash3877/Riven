@@ -6,6 +6,7 @@ import accountRoutes from "./routes/account.js";
 import tasksRoutes from "./routes/tasks.js";
 import friendsRoutes from "./routes/friends.js";
 import demoRoutes from "./routes/demo.js";
+import socialRoutes from "./routes/social.js";
 
 const app = express();
 const PORT = 3000;
@@ -28,6 +29,7 @@ app.get("/api/health", (req, res) => {
 app.use(accountRoutes);
 app.use(tasksRoutes);
 app.use(friendsRoutes);
+app.use(socialRoutes);
 
 // Normal modda demo endpoint'leri hiç yoktur.
 if (isDemo) {
