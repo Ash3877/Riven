@@ -69,7 +69,7 @@ const demoId = createUserWithData({
   level: 2,
   periodStart: addDays(today, -6),
   createdAt: addDays(today, -14),
-  taskTitles: ["1 saat ders çalış", "30 dk hareket et"],
+  taskTitles: ["Study for 1 hour", "Exercise for 30 minutes"],
   tickCount: 10,
 });
 
@@ -80,11 +80,11 @@ const zeynepId = createUserWithData({
   periodStart: addDays(today, -5),
   createdAt: addDays(today, -45),
   taskTitles: [
-    "1 saat ders çalış",
-    "30 dk yürüyüş",
-    "20 sayfa kitap oku",
-    "2 litre su iç",
-    "Erken uyu",
+    "Study for 1 hour",
+    "Walk for 30 minutes",
+    "Read 20 pages",
+    "Drink 2L of water",
+    "Sleep early",
   ],
   tickCount: 25,
 });
@@ -94,7 +94,7 @@ const keremId = createUserWithData({
   level: 3,
   periodStart: addDays(today, -4),
   createdAt: addDays(today, -25),
-  taskTitles: ["Algoritma sorusu çöz", "30 dk spor yap", "İngilizce pratik"],
+  taskTitles: ["Solve an algorithm problem", "Work out for 30 minutes", "Practice English"],
   tickCount: 12,
 });
 
@@ -103,7 +103,7 @@ const elifId = createUserWithData({
   level: 1,
   periodStart: addDays(today, -3),
   createdAt: addDays(today, -5),
-  taskTitles: ["Notları tekrar et", "15 dk esneme"],
+  taskTitles: ["Review lecture notes", "Stretch for 15 minutes"],
   tickCount: 6,
 });
 
@@ -113,7 +113,7 @@ const mertId = createUserWithData({
   level: 2,
   periodStart: addDays(today, -3),
   createdAt: addDays(today, -12),
-  taskTitles: ["Kod pratiği yap", "Kitap oku"],
+  taskTitles: ["Practice coding", "Read a book"],
   tickCount: 5,
 });
 
@@ -123,5 +123,5 @@ insertFriendship.run(keremId, demoId, "accepted");
 insertFriendship.run(demoId, elifId, "accepted");
 insertFriendship.run(mertId, demoId, "pending");
 
-console.log("Veritabanı sıfırlandı ve örnek veriler yüklendi.");
-console.log("Demo hesap: demo / riven123");
+console.log("Database reset and sample data loaded.");
+console.log("Demo account: demo / riven123");
