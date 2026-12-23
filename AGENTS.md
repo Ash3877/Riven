@@ -320,7 +320,7 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 - **`GET /api/social`** (Fırat): `{ weekly: { key, title, description, source_name, source_url, week_start, week_end, completed, answer } }`
 - **`POST /api/social/weekly`** (Fırat): `{ answer }`. Cevap boşlukları silindikten sonra 10-500 karakter olmalı. Aynı hafta ikinci kez tamamlanamaz (`409`).
 - **`GET /api/me/learnings`** (Alper, `account.js`): `{ learnings: [{ title, answer, completed_at }] }`, en yeni en üstte. Başlık `socialTasks.js`'ten `key` ile bulunur.
-- **`client/src/components/DemoPanel.jsx`** (Fırat): `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
+- **`client/src/components/DemoPanel.jsx`** (Fırat, hazır): `<DemoPanel />` prop almaz; `GET /api/demo/status` 404 dönerse hiçbir şey çizmez. `Layout` onu her sayfada çizer (Arda bir satır ekler).
 
 ## Giriş ve "beni hatırla"
 
