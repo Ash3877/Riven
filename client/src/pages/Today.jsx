@@ -5,6 +5,7 @@ import Button from "../components/Button.jsx";
 import Input from "../components/Input.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import LevelBadge from "../components/LevelBadge.jsx";
+import Celebration from "../components/Celebration.jsx";
 
 // "2026-12-21" -> "21 December 2026"
 function formatDate(date) {
@@ -18,10 +19,15 @@ function formatDate(date) {
 export default function Today() {
   const [data, setData] = useState(null);
   const [weekly, setWeekly] = useState(null);
+  const [awareness, setAwareness] = useState(null);
+  const [extras, setExtras] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // Günün bütün görevleri bir check-in ile tamamlandığında kutlama animasyonu açılır.
+  const [celebrate, setCelebrate] = useState(false);
 
   // Yeni görev ekleme formu için state
   const [newTitle, setNewTitle] = useState("");
@@ -35,7 +41,11 @@ export default function Today() {
   const [weeklyError, setWeeklyError] = useState("");
   const [weeklyBusy, setWeeklyBusy] = useState(false);
 
-  // Günlük görevler ve haftalık afet görevi birlikte yüklenir.
+  // Günlük ekstra görev tamamlama için state
+  const [extraBusyKey, setExtraBusyKey] = useState(null);
+  const [extraError, setExtraError] = useState("");
+
+  // Günlük görevler ve sosyal görevler (haftalık, farkındalık günü, ekstra) birlikte yüklenir.
   async function loadToday() {
     setError("");
     try {
@@ -45,8 +55,12 @@ export default function Today() {
       ]);
       setData(todayResult);
       setWeekly(socialResult.weekly);
+      setAwareness(socialResult.awareness || null);
+      setExtras(socialResult.extras || []);
+      return todayResult;
     } catch (err) {
       setError(err.message);
+      return null;
     } finally {
       setLoading(false);
     }
@@ -78,6 +92,7 @@ export default function Today() {
       return;
     }
 
+    const isCheckingIn = !task.completed;
     setActionError("");
     setBusy(true);
 
@@ -85,7 +100,17 @@ export default function Today() {
       await api(`/tasks/${task.id}/complete`, {
         method: task.completed ? "DELETE" : "POST",
       });
-      await loadToday();
+      const updatedToday = await loadToday();
+
+      // Sadece yeni bir check-in sonrası günün bütün görevleri tamamlandıysa kutlama çıkar.
+      if (
+        isCheckingIn &&
+        updatedToday &&
+        updatedToday.tasks.length > 0 &&
+        updatedToday.tasks.every((item) => item.completed)
+      ) {
+        setCelebrate(true);
+      }
     } catch (err) {
       setActionError(err.message);
     } finally {
@@ -157,6 +182,20 @@ export default function Today() {
     }
   }
 
+  async function handleCompleteExtra(key) {
+    setExtraError("");
+    setExtraBusyKey(key);
+
+    try {
+      await api(`/social/extra/${key}`, { method: "POST" });
+      await loadToday();
+    } catch (err) {
+      setExtraError(err.message);
+    } finally {
+      setExtraBusyKey(null);
+    }
+  }
+
   if (loading) {
     return (
       <Layout title="Today">
@@ -184,6 +223,8 @@ export default function Today() {
 
   return (
     <Layout title="Today">
+      <Celebration show={celebrate} onDone={() => setCelebrate(false)} />
+
       <div className="space-y-6">
         {/* Dönem sonucu mesajı (geçti / kaldı) */}
         {data.period_result && (
@@ -265,6 +306,28 @@ export default function Today() {
             </div>
           )}
         </section>
+
+        {/* Sadece farkındalık günlerinde görünen bilgi kartı */}
+        {awareness && (
+          <section className="space-y-2 rounded-lg border border-accent bg-surface p-5">
+            <p className="text-xs font-bold uppercase tracking-wide text-accent">
+              Awareness day
+            </p>
+            <h2 className="text-lg font-bold text-text">{awareness.title}</h2>
+            <p className="text-sm text-muted">{awareness.description}</p>
+            <p className="text-xs text-muted">
+              Source:{" "}
+              <a
+                href={awareness.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline hover:text-accent-hover"
+              >
+                {awareness.source_name}
+              </a>
+            </p>
+          </section>
+        )}
 
         {/* Eksik görev varsa görev ekleme formu */}
         {missingTaskCount > 0 && (
@@ -457,6 +520,70 @@ export default function Today() {
                 </Button>
               </form>
             )}
+          </section>
+        )}
+
+        {/* Günlük isteğe bağlı 2 ekstra sosyal görev */}
+        {extras.length > 0 && (
+          <section className="space-y-4 rounded-lg border border-line bg-surface p-5">
+            <div>
+              <h2 className="text-lg font-bold text-text">Extra tasks</h2>
+              <p className="text-xs text-muted">
+                Optional daily actions for social impact. They do not affect your level.
+              </p>
+            </div>
+
+            <ErrorMessage message={extraError} />
+
+            <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface-2">
+              {extras.map((extra) => (
+                <li
+                  key={extra.key}
+                  className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between"
+                >
+                  <div className="space-y-1">
+                    <p
+                      className={
+                        extra.completed
+                          ? "text-sm font-bold text-muted line-through"
+                          : "text-sm font-bold text-text"
+                      }
+                    >
+                      {extra.title}
+                    </p>
+                    <p className="text-xs text-muted">{extra.description}</p>
+                    <p className="text-xs text-muted">
+                      Source:{" "}
+                      <a
+                        href={extra.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent underline hover:text-accent-hover"
+                      >
+                        {extra.source_name}
+                      </a>
+                    </p>
+                  </div>
+
+                  <div className="shrink-0">
+                    {extra.completed ? (
+                      <span className="inline-block rounded-full border border-success px-3 py-1 text-xs font-bold text-success">
+                        Done
+                      </span>
+                    ) : (
+                      <Button
+                        variant="secondary"
+                        disabled={extraBusyKey === extra.key}
+                        onClick={() => handleCompleteExtra(extra.key)}
+                        className="px-3 py-1.5 text-xs"
+                      >
+                        {extraBusyKey === extra.key ? "Saving..." : "Done"}
+                      </Button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
       </div>

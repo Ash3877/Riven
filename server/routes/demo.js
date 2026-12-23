@@ -3,9 +3,11 @@ import db from "../db.js";
 import { requireLogin } from "../auth.js";
 import { getToday, advanceDay } from "../dates.js";
 import { LEVELS, updatePeriod } from "../levels.js";
+import { AWARENESS_DAYS } from "../socialTasks.js";
 
 // Fırat: sadece demo modunda bağlanır (bkz. index.js).
-// GET /api/demo/status, POST /api/demo/next-day, POST /api/demo/set-level
+// GET /api/demo/status, POST /api/demo/next-day, POST /api/demo/set-level,
+// POST /api/demo/next-awareness-day
 const router = Router();
 
 // Demo panelinin açık olup olmadığını ve güncel demo tarihini / seviyesini döner.
@@ -80,6 +82,33 @@ router.post("/api/demo/set-level", requireLogin, (req, res) => {
     period_start: today,
     added_tasks: missingCount,
   });
+});
+
+// Bugünden sonraki en yakın farkındalık gününü bulur ve o tarihe kadar ilerletir.
+router.post("/api/demo/next-awareness-day", requireLogin, (req, res) => {
+  const today = getToday();
+  const year = Number(today.slice(0, 4));
+
+  // Her farkındalık günü için bugünden kesinlikle sonra olan en yakın tarihi hesapla.
+  let nearestDate = null;
+  for (const item of AWARENESS_DAYS) {
+    const mm = String(item.month).padStart(2, "0");
+    const dd = String(item.day).padStart(2, "0");
+    let candidate = `${year}-${mm}-${dd}`;
+    if (candidate <= today) {
+      candidate = `${year + 1}-${mm}-${dd}`;
+    }
+    if (!nearestDate || candidate < nearestDate) {
+      nearestDate = candidate;
+    }
+  }
+
+  const from = new Date(today + "T00:00:00Z");
+  const to = new Date(nearestDate + "T00:00:00Z");
+  const diffDays = Math.round((to - from) / (24 * 60 * 60 * 1000));
+
+  const newToday = advanceDay(diffDays);
+  res.json({ today: newToday });
 });
 
 export default router;
