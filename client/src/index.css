@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/* 2. aşama koyu tema renkleri: bütün sayfalarda renk kodu yerine bu sınıflar kullanılır. */
+@theme {
+  --color-bg: #1e1f22;
+  --color-surface: #2b2d31;
+  --color-surface-2: #313338;
+  --color-line: #3f4147;
+  --color-text: #f2f3f5;
+  --color-muted: #b5bac1;
+  --color-accent: #5865f2;
+  --color-accent-hover: #4752c4;
+  --color-danger: #f23f43;
+  --color-success: #23a55a;
+}
+
+/* Sayfa zemini ve ana yazı rengi bütün sayfalarda (Layout olmayanlar dahil) koyu tema olur. */
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}

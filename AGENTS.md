@@ -292,26 +292,26 @@ Bir kişinin yazıp başkalarının kullandığı fonksiyon ve biçimler. Başka
 **Sayfa yolları** (`client/src/App.jsx`, hazır)
 - `/` Bugün, `/login`, `/register`, `/tutorial`, `/friends`, `/profile`. Her sayfa `client/src/pages/` içinde kendi dosyasındadır.
 
-**`client/src/components/Layout.jsx`** (Arda, hazır)
-- Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi ve üst menüsü (`Bugün`, `Arkadaşlar`, `Profil`).
-- Kullanımı: `<Layout title="Profil">...içerik...</Layout>` (`title` isteğe bağlıdır; verilmezse `<h1>` çizilmez).
+**`client/src/components/Layout.jsx`** (Arda, hazır — 2. aşama koyu tema)
+- Giriş yapılmış sayfaların (`Today`, `Friends`, `Profile`) ortak çerçevesi ve koyu temalı üst menüsü (`Today`, `Friends`, `Profile`, `About`).
+- Kullanımı: `<Layout title="Profile">...içerik...</Layout>` (`title` isteğe bağlıdır; verilmezse `<h1>` çizilmez).
 
-**`client/src/components/Button.jsx`** (Arda, hazır)
-- Siyah dolgulu ana buton (`variant="primary"`, varsayılan) veya beyaz zeminli siyah çerçeveli ikincil buton (`variant="secondary"`).
+**`client/src/components/Button.jsx`** (Arda, hazır — 2. aşama koyu tema)
+- `accent` dolgulu ana buton (`variant="primary"`, varsayılan) veya `surface-2` zeminli ikincil buton (`variant="secondary"`).
 - Varsayılan `type="button"`'dır; form gönderen butonlarda `type="submit"` verilir.
-- Kullanımı: `<Button type="submit" disabled={loading}>Kaydet</Button>` veya `<Button variant="secondary" onClick={...}>İptal</Button>`.
+- Kullanımı: `<Button type="submit" disabled={loading}>Save</Button>` veya `<Button variant="secondary" onClick={...}>Cancel</Button>`.
 
-**`client/src/components/Input.jsx`** (Arda, hazır)
-- Etiketli (`label`), ince gri çerçeveli metin kutusu ve isteğe bağlı alt açıklama (`hint`).
-- Kullanımı: `<Input label="Kullanıcı adı" value={username} onChange={(e) => setUsername(e.target.value)} hint="3-20 karakter" />`.
+**`client/src/components/Input.jsx`** (Arda, hazır — 2. aşama koyu tema)
+- Etiketli (`label`), `surface-2` zeminli metin kutusu ve isteğe bağlı alt açıklama (`hint`).
+- Kullanımı: `<Input label="Username" value={username} onChange={(e) => setUsername(e.target.value)} hint="3-20 characters" />`.
 
-**`client/src/components/ErrorMessage.jsx`** (Arda, hazır)
-- Kalın yazılı, siyah çerçeveli hata kutusu. `message` boşsa hiçbir şey çizmez.
+**`client/src/components/ErrorMessage.jsx`** (Arda, hazır — 2. aşama koyu tema)
+- `danger` renkli çerçeve ve kalın yazılı hata kutusu. `message` boşsa hiçbir şey çizmez.
 - Kullanımı: `<ErrorMessage message={error} />`.
 
 **2. aşama arayüzleri** (henüz yok, yazan kişi "hazır" yapar)
 
-- **Renk sınıfları** (Arda, `client/src/index.css`): sayfalarda renk kodu yazılmaz, Tasarım bölümündeki sınıflar kullanılır: `bg-bg`, `bg-surface`, `text-muted`, `bg-accent` gibi.
+- **Renk sınıfları** (Arda, `client/src/index.css`, hazır): `@theme` içinde tanımlı; sayfalarda renk kodu yazılmaz, Tasarım bölümündeki sınıflar kullanılır: `bg-bg`, `bg-surface`, `bg-surface-2`, `border-line`, `text-text`, `text-muted`, `bg-accent`, `hover:bg-accent-hover`, `border-danger`, `text-danger`, `text-success` gibi.
 - **`client/src/components/LevelBadge.jsx`** (Arda): `<LevelBadge level={3} />` seviyenin rozetini çizer. İsteğe bağlı `size` prop'u (piksel).
 - **`server/socialTasks.js`** (Alper, sadece veri): `export const WEEKLY_TASKS = [{ key, title, description, sourceName, sourceUrl }]` (21 görev, kaynaklar: e-Devlet, Ready.gov, WHO). `key` hiç değişmez, veritabanında bu tutulur.
 - **`getWeekStart(date)`** (Fırat, `server/dates.js`): verilen tarihin haftasının pazartesisini `"YYYY-MM-DD"` olarak döner.
