@@ -76,6 +76,12 @@ export default function Login() {
           Sign up
         </Link>
       </p>
+
+      <p className="mt-2 text-sm">
+        <Link to="/about" className="underline">
+          What is Riven?
+        </Link>
+      </p>
     </main>
   );
 }

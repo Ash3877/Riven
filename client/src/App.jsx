@@ -6,14 +6,16 @@ import Tutorial from "./pages/Tutorial.jsx";
 import Today from "./pages/Today.jsx";
 import Friends from "./pages/Friends.jsx";
 import Profile from "./pages/Profile.jsx";
+import About from "./pages/About.jsx";
 
 // Hangi adreste hangi sayfanın görüneceği.
-// Giriş ve Kayıt dışındaki sayfalar giriş ister, RequireLogin ile sarılır.
+// Giriş, Kayıt ve About dışındaki sayfalar giriş ister, RequireLogin ile sarılır.
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/about" element={<About />} />
       <Route
         path="/"
         element={
