@@ -4,6 +4,7 @@ import Layout from "../components/Layout.jsx";
 import Button from "../components/Button.jsx";
 import Input from "../components/Input.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
+import LevelBadge from "../components/LevelBadge.jsx";
 
 // "2026-12-21" -> "21 December 2026"
 function formatDate(date) {
@@ -16,6 +17,7 @@ function formatDate(date) {
 
 export default function Today() {
   const [data, setData] = useState(null);
+  const [weekly, setWeekly] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
@@ -28,11 +30,21 @@ export default function Today() {
   const [editingId, setEditingId] = useState(null);
   const [editingTitle, setEditingTitle] = useState("");
 
+  // Haftalık afet görevi cevabı için state
+  const [weeklyAnswer, setWeeklyAnswer] = useState("");
+  const [weeklyError, setWeeklyError] = useState("");
+  const [weeklyBusy, setWeeklyBusy] = useState(false);
+
+  // Günlük görevler ve haftalık afet görevi birlikte yüklenir.
   async function loadToday() {
     setError("");
     try {
-      const result = await api("/today");
-      setData(result);
+      const [todayResult, socialResult] = await Promise.all([
+        api("/today"),
+        api("/social"),
+      ]);
+      setData(todayResult);
+      setWeekly(socialResult.weekly);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -126,24 +138,29 @@ export default function Today() {
     }
   }
 
-  async function handleNextDay() {
-    setActionError("");
-    setBusy(true);
+  async function handleCompleteWeekly(event) {
+    event.preventDefault();
+    setWeeklyError("");
+    setWeeklyBusy(true);
 
     try {
-      await api("/demo/next-day", { method: "POST" });
+      await api("/social/weekly", {
+        method: "POST",
+        body: { answer: weeklyAnswer },
+      });
+      setWeeklyAnswer("");
       await loadToday();
     } catch (err) {
-      setActionError(err.message);
+      setWeeklyError(err.message);
     } finally {
-      setBusy(false);
+      setWeeklyBusy(false);
     }
   }
 
   if (loading) {
     return (
       <Layout title="Today">
-        <p className="text-gray-600">Loading...</p>
+        <p className="text-muted">Loading...</p>
       </Layout>
     );
   }
@@ -167,11 +184,23 @@ export default function Today() {
 
   return (
     <Layout title="Today">
-      <div className="space-y-8">
+      <div className="space-y-6">
         {/* Dönem sonucu mesajı (geçti / kaldı) */}
         {data.period_result && (
-          <div className="flex flex-wrap items-center justify-between gap-4 border-2 border-black p-4">
-            <p className="font-bold">
+          <div
+            className={
+              data.period_result === "passed"
+                ? "flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-success bg-surface p-4"
+                : "flex flex-wrap items-center justify-between gap-4 rounded-lg border-2 border-danger bg-surface p-4"
+            }
+          >
+            <p
+              className={
+                data.period_result === "passed"
+                  ? "font-bold text-success"
+                  : "font-bold text-danger"
+              }
+            >
               {data.period_result === "passed"
                 ? `Congratulations! You completed the period and reached level ${data.level}.`
                 : `You did not reach the required ${data.required_rate}% rate this period. Your level was kept and a new period has started.`}
@@ -185,48 +214,51 @@ export default function Today() {
         {/* İşlem hatası (tik, görev ekleme, düzenleme vb.) */}
         <ErrorMessage message={actionError} />
 
-        {/* Seviye ve dönem ilerleme özeti */}
-        <section className="space-y-4 border border-gray-200 p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-bold">Level {data.level}</h2>
-            <span className="text-sm text-gray-600">{formatDate(data.today)}</span>
+        {/* Seviye, rozet ve dönem ilerleme özeti */}
+        <section className="space-y-4 rounded-lg border border-line bg-surface p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <LevelBadge level={data.level} size={32} />
+              <h2 className="text-xl font-bold text-text">Level {data.level}</h2>
+            </div>
+            <span className="text-sm text-muted">{formatDate(data.today)}</span>
           </div>
 
           {data.period_days === null ? (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted">
               You have reached the final level. Keep checking in on your daily tasks.
             </p>
           ) : data.period_start === null ? (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted">
               Add {missingTaskCount} more {missingTaskCount === 1 ? "task" : "tasks"} to start the
               new period.
             </p>
           ) : (
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span>
+                <span className="text-text">
                   Period progress:{" "}
                   <strong>
                     {data.period_ticks} / {data.max_ticks} check-ins
                   </strong>{" "}
-                  ({progressPercent}%)
+                  <span className="text-muted">({progressPercent}%)</span>
                 </span>
-                <span className="text-gray-600">
+                <span className="text-muted">
                   {data.days_left === 1
                     ? "Last day (1 day left)"
                     : `${data.days_left} days left`}
                 </span>
               </div>
 
-              {/* Siyah-gri ilerleme çubuğu */}
-              <div className="h-2.5 w-full bg-gray-200">
+              {/* Koyu tema ilerleme çubuğu */}
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
                 <div
-                  className="h-full bg-black transition-all"
+                  className="h-full rounded-full bg-accent transition-all"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
 
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-muted">
                 Required to level up: {data.required_rate}% (at least {data.min_ticks} /{" "}
                 {data.max_ticks} check-ins)
               </p>
@@ -236,9 +268,9 @@ export default function Today() {
 
         {/* Eksik görev varsa görev ekleme formu */}
         {missingTaskCount > 0 && (
-          <section className="space-y-3 border border-black p-5">
-            <h2 className="text-lg font-bold">Add new task</h2>
-            <p className="text-sm text-gray-600">
+          <section className="space-y-3 rounded-lg border border-accent bg-surface p-5">
+            <h2 className="text-lg font-bold text-text">Add new task</h2>
+            <p className="text-sm text-muted">
               Level {data.level} requires {data.required_tasks} tasks ({data.tasks.length} /{" "}
               {data.required_tasks}). The new period starts as soon as all tasks are added.
             </p>
@@ -263,15 +295,15 @@ export default function Today() {
         )}
 
         {/* Günlük görev listesi */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold">Daily tasks</h2>
+        <section className="space-y-3 rounded-lg border border-line bg-surface p-5">
+          <h2 className="text-lg font-bold text-text">Daily tasks</h2>
 
           {data.tasks.length === 0 ? (
-            <p className="border border-gray-200 p-4 text-sm text-gray-600">
+            <p className="rounded-lg border border-line bg-surface-2 p-4 text-sm text-muted">
               You have no tasks yet. Add your first task above.
             </p>
           ) : (
-            <ul className="divide-y divide-gray-200 border border-gray-200">
+            <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface-2">
               {data.tasks.map((task) => {
                 const isEditing = editingId === task.id;
 
@@ -310,13 +342,13 @@ export default function Today() {
                           onClick={() => handleToggleTask(task)}
                           className="flex flex-1 cursor-pointer items-center gap-3 text-left disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          {/* Tamamlanan görev siyah dolgulu kutu, tamamlanmayan beyaz kutu */}
+                          {/* Tamamlanan görev accent dolgulu kutu, tamamlanmayan surface zeminli kutu */}
                           <span
                             aria-hidden="true"
                             className={
                               task.completed
-                                ? "flex h-5 w-5 shrink-0 items-center justify-center border border-black bg-black text-xs font-bold text-white"
-                                : "flex h-5 w-5 shrink-0 items-center justify-center border border-black bg-white"
+                                ? "flex h-5 w-5 shrink-0 items-center justify-center rounded border border-accent bg-accent text-xs font-bold text-text"
+                                : "flex h-5 w-5 shrink-0 items-center justify-center rounded border border-line bg-surface"
                             }
                           >
                             {task.completed ? "✓" : ""}
@@ -325,8 +357,8 @@ export default function Today() {
                           <span
                             className={
                               task.completed
-                                ? "text-gray-500 line-through"
-                                : "text-black"
+                                ? "text-muted line-through"
+                                : "text-text"
                             }
                           >
                             {task.title}
@@ -352,21 +384,79 @@ export default function Today() {
           )}
 
           {data.period_start === null && data.tasks.length > 0 && (
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-muted">
               You cannot check in until all required tasks are added.
             </p>
           )}
         </section>
 
-        {/* Sadece demo modunda görünür */}
-        {data.is_demo && (
-          <section className="flex flex-wrap items-center justify-between gap-4 border border-gray-300 bg-gray-50 p-4">
-            <p className="text-sm text-gray-700">
-              <strong>Demo mode</strong> · Current date: {formatDate(data.today)}
-            </p>
-            <Button disabled={busy} onClick={handleNextDay}>
-              Next day
-            </Button>
+        {/* Haftalık afet hazırlığı görevi kartı */}
+        {weekly && (
+          <section className="space-y-4 rounded-lg border border-line bg-surface p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-accent">
+                  Weekly preparedness task
+                </p>
+                <p className="text-xs text-muted">
+                  {formatDate(weekly.week_start)} – {formatDate(weekly.week_end)}
+                </p>
+              </div>
+              {weekly.completed && (
+                <span className="rounded-full border border-success px-2.5 py-0.5 text-xs font-bold text-success">
+                  Completed
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-lg font-bold text-text">{weekly.title}</h2>
+              <p className="text-sm text-muted">{weekly.description}</p>
+              <p className="text-xs text-muted">
+                Source:{" "}
+                <a
+                  href={weekly.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent underline hover:text-accent-hover"
+                >
+                  {weekly.source_name}
+                </a>
+              </p>
+            </div>
+
+            {weekly.completed ? (
+              <div className="space-y-1 rounded-lg border border-line bg-surface-2 p-4">
+                <p className="text-xs font-bold uppercase tracking-wide text-muted">
+                  What I learned
+                </p>
+                <p className="text-sm text-text">{weekly.answer}</p>
+              </div>
+            ) : (
+              <form onSubmit={handleCompleteWeekly} className="space-y-3">
+                <ErrorMessage message={weeklyError} />
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-text">What did you learn?</span>
+                  <textarea
+                    rows={3}
+                    maxLength={500}
+                    value={weeklyAnswer}
+                    onChange={(event) => setWeeklyAnswer(event.target.value)}
+                    disabled={weeklyBusy}
+                    placeholder="Write what you learned or checked (10-500 characters)..."
+                    className="w-full rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-50"
+                  />
+                  <span className="text-xs text-muted">
+                    {weeklyAnswer.trim().length} / 500 characters (minimum 10)
+                  </span>
+                </label>
+
+                <Button type="submit" disabled={weeklyBusy}>
+                  {weeklyBusy ? "Saving..." : "Complete weekly task"}
+                </Button>
+              </form>
+            )}
           </section>
         )}
       </div>
