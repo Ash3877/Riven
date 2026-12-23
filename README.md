@@ -1,17 +1,38 @@
 # Riven
 
-Oyunlaştırılmış kişisel gelişim sitesi: günlük görevlerini koy, her gün tik at, istikrarlı ol ve seviye atla.
+A gamified personal development web app: set your daily tasks, check in every day, stay consistent and level up.
 
-"Web Application Development" dersi projesi. Ekip: Alper, Fırat, Arda.
+Built by Alper, Fırat and Arda for the "Web Application Development" course.
 
-## Gerekenler
+## Features
 
-- [Node.js](https://nodejs.org) 22.13 veya üstü (biz 26 kullanıyoruz)
+- **Daily tasks and check-ins:** you can only check in for today, so past days can't be filled in later.
+- **10 levels with badges:** each level has a period (7-21 days) and a required consistency rate (70-90%). Higher levels ask for more tasks. If a period goes badly you keep your level and a new period starts.
+- **Friends and leaderboard:** add friends by username; the leaderboard shows only you and your accepted friends.
+- **Weekly preparedness task:** every Monday a new disaster preparedness task appears, based on official sources (e-Devlet, Ready.gov, WHO). You write what you learned to complete it.
+- **Profile:** stats (check-ins, streaks, completed tasks), achievements and a "What I learned" list.
+- **Remember me:** you stay logged in for 30 days, even after closing the browser.
+- **Demo mode:** a small panel to move time forward and jump between levels during a presentation.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, React Router, Tailwind CSS |
+| Backend | Node.js, Express |
+| Database | SQLite through Node's built-in `node:sqlite` module |
+| Other | `bcryptjs` (password hashing), `cookie-parser` (session cookie) |
+
+JavaScript only (ES modules). SQL queries are written by hand with `?` parameters.
+
+## Requirements
+
+- [Node.js](https://nodejs.org) 22.13 or newer (we use 26)
 - [Git](https://git-scm.com)
 
-## Kurulum
+## Setup
 
-Bir kere yapılır.
+Only needed once.
 
 ```
 git clone https://github.com/Ash3877/Riven.git
@@ -24,30 +45,11 @@ cd ../client
 npm install
 ```
 
-Veritabanı (`server/riven.db`) server ilk açıldığında kendiliğinden oluşur.
+The database (`server/riven.db`) is created automatically the first time the server starts.
 
-## Geliştirirken çalıştırma
+## Running for presentation
 
-İki terminal açılır.
-
-1. terminal, Express (API):
-```
-cd server
-npm run dev
-```
-
-2. terminal, React:
-```
-cd client
-npm run dev
-```
-
-Tarayıcıda http://localhost:5173 açılır. React `/api` isteklerini 3000 portundaki Express'e aktarır.
-Kod kaydedilince ikisi de kendiliğinden yenilenir.
-
-## Sunum için çalıştırma
-
-Tek terminal ve tek adres yeter.
+One terminal and one address.
 
 ```
 cd client
@@ -58,10 +60,91 @@ npm run seed
 npm run demo
 ```
 
-Tarayıcıda http://localhost:3000 açılır.
+Then open http://localhost:3000.
 
-- `npm run build`: React kodunu `client/dist` klasörüne derler. Express bu klasörü sunar.
-- `npm run seed`: veritabanındaki bütün kayıtları siler ve örnek verileri doldurur. Tarayıcıdaki eski oturumlar da silindiği için seed'den sonra yeniden giriş yapılır.
-- `npm run demo`: server'ı demo modunda açar, Bugün sayfasında "Sonraki güne geç" butonu görünür. Demo modu olmadan açmak için `npm start`.
+- `npm run build` compiles the React app into `client/dist`. Express serves this folder.
+- `npm run seed` deletes all records and fills the database with sample data. Old sessions are deleted too, so log in again after seeding.
+- `npm run demo` starts the server in demo mode. To start without demo mode, use `npm start`.
 
-Demo hesabı: kullanıcı adı `demo`, şifre `riven123`.
+### Sample accounts
+
+All sample accounts use the password `riven123`.
+
+| Username | Description |
+|---|---|
+| `demo` | Level 2, last day of the period with 10 / 14 check-ins (one more check-in passes the level). Has friends, one incoming request and two "What I learned" entries. |
+| `zeynep`, `kerem`, `elif` | Friends of `demo` at different levels |
+| `mert` | Sent a friend request to `demo` |
+
+### Demo panel
+
+In demo mode a panel appears in the bottom right corner of every page after login:
+
+- **+1 day / +7 days:** moves "today" forward. Periods end, levels change and a new weekly task appears exactly as they would in real time.
+- **Go to level:** moves the logged-in user to a higher level and adds the tasks that level needs.
+
+The time shift is kept in memory, so restarting the server returns to the real date. Run `npm run seed` to start over.
+
+### Presentation flow
+
+1. Log in as `demo` / `riven123`.
+2. Check in one task: 11 / 14 check-ins, which meets the 75% requirement.
+3. Press **+1 day**: the period ends, "Congratulations!" appears and the user reaches level 3.
+4. Level 3 needs 3 tasks, so add a new task. The new period starts right away.
+5. Complete the weekly preparedness task and see it under "What I learned" on the profile.
+6. Use **Go to level 6** to show a higher level and its badge.
+7. Show the Friends page (leaderboard, incoming request) and the About page.
+
+## Running during development
+
+Two terminals.
+
+Terminal 1, Express API:
+```
+cd server
+npm run dev
+```
+
+Terminal 2, React:
+```
+cd client
+npm run dev
+```
+
+Then open http://localhost:5173. Vite forwards `/api` requests to Express on port 3000. Both restart automatically when code is saved.
+
+## Project structure
+
+```
+server/
+  index.js          starts Express, connects the route files, serves client/dist
+  db.js             opens the SQLite database and runs schema.sql
+  schema.sql        tables: users, sessions, tasks, completions, friendships, social_completions
+  auth.js           requireLogin middleware (checks the session cookie)
+  dates.js          today's date in Europe/Istanbul time (plus the demo shift)
+  levels.js         level table and end-of-period check
+  socialTasks.js    weekly tasks, awareness days and extra tasks with their sources
+  seed.js           sample data
+  routes/           account, tasks, friends, social, demo (demo only in demo mode)
+client/
+  public/levels/    level badges (SVG)
+  src/api.js        small fetch helper
+  src/App.jsx       page routes
+  src/pages/        Login, Register, Tutorial, Today, Friends, Profile, About
+  src/components/   Layout, Button, Input, ErrorMessage, LevelBadge, DemoPanel
+```
+
+## How it works
+
+- **Sessions:** on login the server creates a random token, stores it in the `sessions` table and sends it in an `httpOnly` cookie. Passwords are hashed with bcrypt and never returned.
+- **Dates:** the server decides what "today" is, never the browser. Dates are stored as `YYYY-MM-DD` text in Europe/Istanbul time.
+- **Levels:** there is no background job. Every request to the today, task and check-in endpoints first checks whether the current period has ended and updates the level if needed.
+- **Nothing is stored twice:** progress, total check-ins, streaks, leaderboard order and achievements are calculated from the `completions` table when needed.
+
+## Team
+
+| | Area |
+|---|---|
+| Alper | Accounts, login and sessions, profile, tutorial, About page, badges, content of the social tasks |
+| Fırat | Tasks and check-ins, levels, demo mode, weekly task API, Today page, sample data |
+| Arda | Friends and leaderboard, shared design and components, dark theme |
