@@ -9,8 +9,11 @@ Built by Alper, Fırat and Arda for the "Web Application Development" course.
 - **Daily tasks and check-ins:** you can only check in for today, so past days can't be filled in later.
 - **10 levels with badges:** each level has a period (7-21 days) and a required consistency rate (70-90%). Higher levels ask for more tasks. If a period goes badly you keep your level and a new period starts.
 - **Friends and leaderboard:** add friends by username; the leaderboard shows only you and your accepted friends.
+- **Celebration:** a short confetti animation when all of today's tasks are checked in.
 - **Weekly preparedness task:** every Monday a new disaster preparedness task appears, based on official sources (e-Devlet, Ready.gov, WHO). You write what you learned to complete it.
-- **Profile:** stats (check-ins, streaks, completed tasks), achievements and a "What I learned" list.
+- **Extra tasks:** two optional social responsibility actions every day (for example "Throw away less food"), based on UN ActNow, WHO and Ready.gov. They don't affect your level.
+- **Awareness days:** on international days such as World Water Day or the International Day for Disaster Risk Reduction, a card with information and its source appears on the Today page.
+- **Profile:** stats (check-ins, current and longest streak, completed tasks), 10 achievements and a "What I learned" list.
 - **Remember me:** you stay logged in for 30 days, even after closing the browser.
 - **Demo mode:** a small panel to move time forward and jump between levels during a presentation.
 
@@ -72,7 +75,7 @@ All sample accounts use the password `riven123`.
 
 | Username | Description |
 |---|---|
-| `demo` | Level 2, last day of the period with 10 / 14 check-ins (one more check-in passes the level). Has friends, one incoming request and two "What I learned" entries. |
+| `demo` | Level 2, last day of the period with 10 / 14 check-ins (one more check-in passes the level). Has friends, one incoming request, two "What I learned" entries and a few completed extra tasks. |
 | `zeynep`, `kerem`, `elif` | Friends of `demo` at different levels |
 | `mert` | Sent a friend request to `demo` |
 
@@ -82,18 +85,21 @@ In demo mode a panel appears in the bottom right corner of every page after logi
 
 - **+1 day / +7 days:** moves "today" forward. Periods end, levels change and a new weekly task appears exactly as they would in real time.
 - **Go to level:** moves the logged-in user to a higher level and adds the tasks that level needs.
+- **Next awareness day:** jumps to the next awareness day so its card can be shown. This can move time forward by months, so the current period will end without check-ins. Use it last.
 
 The time shift is kept in memory, so restarting the server returns to the real date. Run `npm run seed` to start over.
 
 ### Presentation flow
 
 1. Log in as `demo` / `riven123`.
-2. Check in one task: 11 / 14 check-ins, which meets the 75% requirement.
-3. Press **+1 day**: the period ends, "Congratulations!" appears and the user reaches level 3.
-4. Level 3 needs 3 tasks, so add a new task. The new period starts right away.
-5. Complete the weekly preparedness task and see it under "What I learned" on the profile.
-6. Use **Go to level 6** to show a higher level and its badge.
-7. Show the Friends page (leaderboard, incoming request) and the About page.
+2. Check in both tasks: 12 / 14 check-ins, which meets the 75% requirement, and the celebration appears.
+3. Complete the weekly preparedness task and one of the extra tasks.
+4. Open the Profile: the new answer is under "What I learned", and the stats and achievements have changed.
+5. Back on Today, press **+1 day**: the period ends, "Congratulations!" appears and the user reaches level 3.
+6. Level 3 needs 3 tasks, so add a new task. The new period starts right away.
+7. Use **Go to level 6** to show a higher level and its badge.
+8. Show the Friends page (leaderboard, incoming request) and the About page.
+9. Finally, press **Next awareness day** to show an awareness day card.
 
 ## Running during development
 
