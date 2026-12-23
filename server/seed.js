@@ -1,10 +1,12 @@
 import bcrypt from "bcryptjs";
 import db from "./db.js";
-import { getToday, addDays } from "./dates.js";
+import { getToday, addDays, getWeekStart } from "./dates.js";
+import { getWeeklyTask } from "./routes/social.js";
 
 // Veritabanını temizle. Foreign key kuralları açık olduğu için
 // önce alt tablolar, en son users tablosu silinir.
 db.exec(`
+  DELETE FROM social_completions;
   DELETE FROM completions;
   DELETE FROM tasks;
   DELETE FROM sessions;
@@ -122,6 +124,40 @@ insertFriendship.run(demoId, zeynepId, "accepted");
 insertFriendship.run(keremId, demoId, "accepted");
 insertFriendship.run(demoId, elifId, "accepted");
 insertFriendship.run(mertId, demoId, "pending");
+
+// 4. demo kullanıcısına geçmiş 2 haftadan örnek "What I learned" kayıtları ekle.
+// Bu hafta boş bırakılır ki sunumda Bugün sayfasındaki afet görevi doldurulabilsin.
+const SAMPLE_ANSWERS = {
+  "shut-off-utilities":
+    "I located the main gas valve, water shut-off valve, and electrical breaker panel at home and learned how to turn each off safely.",
+  "smoke-alarm":
+    "I tested every smoke alarm at home and noted when the batteries should be replaced.",
+  "assembly-area":
+    "I looked up our nearest AFAD emergency assembly area on e-Devlet and walked the route from home.",
+  "emergency-kit":
+    "I put together a checklist for a home emergency kit with water, a flashlight, batteries, and first aid supplies.",
+};
+
+const insertSocialCompletion = db.prepare(
+  `INSERT INTO social_completions (user_id, type, task_key, period, answer, completed_at)
+   VALUES (?, 'weekly', ?, ?, ?, ?)`
+);
+
+const thisWeekStart = getWeekStart(today);
+for (const weeksAgo of [1, 2]) {
+  const pastWeekStart = addDays(thisWeekStart, -7 * weeksAgo);
+  const pastTask = getWeeklyTask(pastWeekStart);
+  const answer =
+    SAMPLE_ANSWERS[pastTask.key] ||
+    `I reviewed the official ${pastTask.sourceName} guide for "${pastTask.title}" and noted the main steps to follow.`;
+  insertSocialCompletion.run(
+    demoId,
+    pastTask.key,
+    pastWeekStart,
+    answer,
+    addDays(pastWeekStart, 3)
+  );
+}
 
 console.log("Database reset and sample data loaded.");
 console.log("Demo account: demo / riven123");
