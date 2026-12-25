@@ -7,9 +7,11 @@ import Today from "./pages/Today.jsx";
 import Friends from "./pages/Friends.jsx";
 import Profile from "./pages/Profile.jsx";
 import About from "./pages/About.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 // Hangi adreste hangi sayfanın görüneceği.
 // Giriş, Kayıt ve About dışındaki sayfalar giriş ister, RequireLogin ile sarılır.
+// En sondaki "*" yolu, yukarıdakilerin hiçbirine uymayan adresleri yakalar.
 export default function App() {
   return (
     <Routes>
@@ -48,6 +50,7 @@ export default function App() {
           </RequireLogin>
         }
       />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
