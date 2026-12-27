@@ -1,6 +1,6 @@
 # Riven
 
-A gamified personal development web app: set your daily tasks, check in every day, stay consistent and level up.
+A gamified habit app for disaster preparedness and social awareness. Set your daily tasks, check in every day, stay consistent and level up, while a weekly preparedness task based on official sources turns what you know into what you do.
 
 Built by Alper, Fırat and Arda for the "Web Application Development" course.
 
