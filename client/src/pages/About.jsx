@@ -45,7 +45,8 @@ export default function About() {
     <main className="mx-auto max-w-2xl px-6 py-16">
       <h1 className="text-4xl font-bold">Riven</h1>
       <p className="mt-3 text-lg text-muted">
-        A gamified personal development app. Build daily habits, stay consistent and level up.
+        A gamified habit app for disaster preparedness and social awareness. Build daily habits,
+        stay consistent and level up.
       </p>
 
       <div className="mt-8 flex flex-wrap items-end gap-3">
